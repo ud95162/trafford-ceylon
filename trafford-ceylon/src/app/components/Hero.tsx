@@ -5,14 +5,14 @@ import Link from "next/link";
 export default function HeroSection() {
   return (
     <section className="w-full">
-      <div className="grid grid-cols-2 h-[300px] sm:h-[350px] md:h-[400px] lg:h-[500px]">
+      <div className="grid grid-cols-2 h-[300px] sm:h-[350px] md:h-[400px] lg:h-[520px]">
         {/* Left Column - Background with Text */}
         <div className="relative w-full h-full">
           <Image
             src="/hero1.png" // Replace with your left image
             alt="Tea Leaves"
             fill
-            className="object-cover opacity-60"
+            className="object-cover "
           />
           <div className="absolute inset-0 flex flex-col items-start justify-end text-left px-4 pl-6 pb-15 md:pb-24 md:pl-10  lg:pl-24">
             <h1 className="text-[#3A6802] font-bold text-sm md:text-2xl lg:text-4xl mb-4">
