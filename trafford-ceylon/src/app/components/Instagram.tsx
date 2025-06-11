@@ -1,19 +1,35 @@
 "use client";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const images = [
   "/ig1.png", "/ig2.png", "/ig3.png", "/ig4.png", "/ig5.png",
   "/ig6.png", "/ig7.png", "/ig8.png", "/ig9.png", "/ig10.png",
   "/ig11.png", "/ig12.png", "/ig13.png", "/ig14.png", "/ig15.png",
-  "/ig16.png", "/ig17.png", "/ig18.png",
+  "/ig16.png", "/ig17.png", "/ig18.png","/ig19.png",
 ];
-
-const IMAGES_PER_PAGE = 15;
 
 export default function InstagramGridSlider() {
   const [currentPage, setCurrentPage] = useState(0);
-  const totalPages = Math.ceil(images.length / IMAGES_PER_PAGE);
+  const [imagesPerPage, setImagesPerPage] = useState(15);
+
+  // Detect screen width to update image count
+  useEffect(() => {
+    const updateImagesPerPage = () => {
+      const width = window.innerWidth;
+      if (width < 1024) {
+        setImagesPerPage(9); // 3x3 on mobile/tab
+      } else {
+        setImagesPerPage(15); // 5x3 on desktop
+      }
+    };
+
+    updateImagesPerPage();
+    window.addEventListener("resize", updateImagesPerPage);
+    return () => window.removeEventListener("resize", updateImagesPerPage);
+  }, []);
+
+  const totalPages = Math.ceil(images.length / imagesPerPage);
 
   const nextPage = () => {
     setCurrentPage((prev) => (prev + 1) % totalPages);
@@ -23,11 +39,10 @@ export default function InstagramGridSlider() {
     setCurrentPage((prev) => (prev - 1 + totalPages) % totalPages);
   };
 
-  // Loop fill logic
   const getCurrentImages = () => {
-    const startIndex = currentPage * IMAGES_PER_PAGE;
+    const startIndex = currentPage * imagesPerPage;
     const result = [];
-    for (let i = 0; i < IMAGES_PER_PAGE; i++) {
+    for (let i = 0; i < imagesPerPage; i++) {
       const index = (startIndex + i) % images.length;
       result.push(images[index]);
     }
@@ -43,18 +58,15 @@ export default function InstagramGridSlider() {
           Follow Us on Instagram
         </h2>
 
-        {/* Arrow + Grid Layout */}
         <div className="relative flex items-center justify-center gap-6">
-          {/* Left Arrow */}
           <button
             onClick={prevPage}
-            className="w-10 h-10 rounded-full text-[#3A6802] transition flex items-center justify-center text-5xl"
+            className="w-10 h-10  rounded-full text-[#3A6802] transition flex items-center justify-center text-5xl"
           >
             ‹
           </button>
 
-          {/* Image Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-10 w-full max-w-6xl">
+          <div className="grid grid-cols-3 lg:grid-cols-5 gap-6 w-full max-w-6xl">
             {currentImages.map((src, i) => (
               <div
                 key={i}
@@ -70,7 +82,6 @@ export default function InstagramGridSlider() {
             ))}
           </div>
 
-          {/* Right Arrow */}
           <button
             onClick={nextPage}
             className="w-10 h-10  rounded-full text-[#3A6802] transition flex items-center justify-center text-5xl"
@@ -79,7 +90,6 @@ export default function InstagramGridSlider() {
           </button>
         </div>
 
-        {/* Dots */}
         <div className="mt-12 flex justify-center gap-2">
           {Array.from({ length: totalPages }).map((_, idx) => (
             <div
