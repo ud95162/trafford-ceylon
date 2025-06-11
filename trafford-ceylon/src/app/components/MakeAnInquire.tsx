@@ -45,7 +45,7 @@ export default function InquireSection() {
               {item.hasButton && (
                 <div className="mt-4 hidden md:block ">
                   <Link href="/inquiry">
-                    <button className="bg-[#3A6802] text-white text-sm px-6 py-2 rounded-full hover:bg-[#305904] transition">
+                    <button className="bg-[#3A6802] text-white text-lg px-6 py-2 rounded-full hover:bg-[#305904] transition">
                       Make An Inquiry
                     </button>
                   </Link>
@@ -58,7 +58,7 @@ export default function InquireSection() {
         {/* Button for mobile - shown after all cards */}
         <div className="mt-8  md:hidden">
           <Link href="/inquiry">
-            <button className="bg-[#3A6802] text-white text-sm px-6 py-2 rounded-full hover:bg-[#305904] transition">
+            <button className="bg-[#3A6802] text-white text-md px-6 py-3 rounded-full hover:bg-[#305904] transition">
               Make An Inquiry
             </button>
           </Link>
