@@ -1,0 +1,267 @@
+import React from "react";
+export const Footer = () => {
+  return (
+    <footer className="bg-[#3A6802] text-white">
+      <div className="max-w-7xl mx-auto px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Left Column - Information and Customer Service */}
+        <div className="space-y-8">
+          <div>
+            <h3 className="text-xl font-semibold mb-4 font-[Times]">
+              INFORMATION
+            </h3>
+            <ul className="space-y-2 pl-3">
+              <li>
+                <a href="#" className="hover:text-yellow-300">
+                  About Us
+                </a>
+              </li>
+              <li>
+                <a href="#" className="hover:text-yellow-300">
+                  Our Teas
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-xl font-semibold font-[Times] mb-4">
+              CUSTOMER SERVICE
+            </h3>
+            <ul className="space-y-2 pl-3">
+              <li>
+                <a href="#" className="hover:text-yellow-300">
+                  FAQS
+                </a>
+              </li>
+              <li>
+                <a href="#" className="hover:text-yellow-300">
+                  Wholesale
+                </a>
+              </li>
+              <li>
+                <a href="#" className="hover:text-yellow-300">
+                  Delivery
+                </a>
+              </li>
+              <li>
+                <a href="#" className="hover:text-yellow-300">
+                  Shipping
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-xl font-semibold font-[Times] mb-4">
+              FOLLOW US
+            </h3>
+            <ul className="space-y-2 pl-3">
+              <li>
+                <a href="#" className="hover:text-yellow-300">
+                  Instagram
+                </a>
+              </li>
+              <li>
+                <a href="#" className="hover:text-yellow-300">
+                  Facebook
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-xl font-semibold font-[Times] mb-4">EMAIL</h3>
+            <ul className="space-y-2 pl-3">
+              <li>
+                <a
+                  href="mailto:wholesale@traffordceylon.com"
+                  className="hover:text-yellow-300"
+                >
+                  wholesale@traffordceylon.com
+                </a>
+              </li>
+              <li>
+                <a
+                  href="mailto:info@traffordceylon.com"
+                  className="hover:text-yellow-300"
+                >
+                  info@traffordceylon.com
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Middle Column - Contact Information */}
+        <div className="space-y-8">
+          <div>
+            <h3 className="text-xl font-semibold font-[Times] mb-4">MOBILE</h3>
+            <ul className="space-y-2 pl-2">
+              <li>+94 70 722 5955</li>
+              <li>+94 70 733 5955</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-xl font-semibold font-[Times] mb-4">
+              WHATSAPP
+            </h3>
+            <p className="pl-3">+94 70 366 0278</p>
+          </div>
+
+          <div>
+            <h3 className="text-xl font-semibold font-[Times] mb-4">OFFICE</h3>
+            <ul className="space-y-2 pl-3">
+              <li>+1 562 615 5561</li>
+              <li>1800 322 0616</li>
+              <li>1800 322 0616</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-xl font-semibold font-[Times] mb-4">ADDRESS</h3>
+            <div className="space-y-4 pl-3">
+              <p>
+                167 Madison Avenue
+                <br />
+                New York NY 10016
+                <br />
+                United States
+              </p>
+              <p>
+                85 Sri Dhammadara Road
+                <br />
+                Ratmalana 10390
+                <br />
+                Sri Lanka
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Column - Contact Form */}
+        <div className="lg:col-span-1">
+          <h3 className="text-xl font-semibold font-[Times] mb-6">
+            SEND YOUR INQUIRY
+          </h3>
+          <form className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label
+                  htmlFor="name"
+                  className="block text-sm font-[Times] mb-1"
+                >
+                  Your Name
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  placeholder="John Tyler"
+                  className="w-full px-3 py-2 rounded bg-white text-gray-800"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="company"
+                  className="block font-[Times] text-sm mb-1"
+                >
+                  Company
+                </label>
+                <input
+                  type="text"
+                  id="company"
+                  placeholder="Company Name"
+                  className="w-full px-3 py-2 rounded bg-white text-gray-800"
+                />
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label
+                  htmlFor="email"
+                  className="block font-[Times] text-sm mb-1"
+                >
+                  Email Address
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="john@gmail.com"
+                  className="w-full px-3 py-2 rounded bg-white text-gray-800"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="phone"
+                  className="block font-[Times] text-sm mb-1"
+                >
+                  Phone Number
+                </label>
+                <input
+                  type="tel"
+                  id="phone"
+                  placeholder="+94 71 123 1234"
+                  className="w-full px-3 py-2 rounded bg-white text-gray-800"
+                />
+              </div>
+            </div>
+            <div>
+              <label
+                htmlFor="inquiry"
+                className="block font-[Times] text-sm mb-1"
+              >
+                Nature of Inquiry
+              </label>
+              <select
+                id="inquiry"
+                className="w-full px-3 py-2 rounded bg-white text-gray-800"
+              >
+                <option value="">Select nature of inquiry</option>
+                <option value="wholesale">Wholesale</option>
+                <option value="retail">Retail</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label
+                htmlFor="message"
+                className="block font-[Times] text-sm mb-1"
+              >
+                Message
+              </label>
+              <textarea
+                id="message"
+                rows={4}
+                placeholder="Type your message here..."
+                className="w-full px-3 py-2 rounded bg-white text-gray-800"
+              ></textarea>
+            </div>
+            {/* Button aligned right-bottom */}
+            <div className="flex justify-end mt-6 ">
+              <button className="border-2 border-[#E2CB29] text-[#E2CB29] font-medium py-2 px-6 rounded-full hover:scale-105 transition duration-200">
+                Submit
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      {/* Copyright Bar */}
+      <div className="bg-[#E2CB29] py-4">
+        <div className="max-w-7xl mx-auto text-[#7D7D7D] px-4 flex flex-col md:flex-row justify-between items-center text-sm">
+          <p>Copyright 2025 Trafford Ceylon Inc © All Rights Reserved</p>
+          <div className="flex gap-4 mt-2 md:mt-0">
+            <a href="#" className="hover:underline">
+              Cookie Policy
+            </a>
+            <a href="#" className="hover:underline">
+              Refund & Return Policy
+            </a>
+            <a href="#" className="hover:underline">
+              Back to Top
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};

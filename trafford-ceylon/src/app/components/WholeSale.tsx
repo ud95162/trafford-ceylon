@@ -55,7 +55,7 @@ const TeaWholesaleComponent = () => {
 
               {/* Button aligned right-bottom */}
               <div className="flex justify-end mt-6">
-                <button className="border border-[#E2CB29] text-[#E2CB29] font-medium py-2 px-6 rounded-full hover:bg-[#fdf9d5] transition duration-200">
+                <button className="border-2 border-[#E2CB29] text-[#E2CB29] font-medium py-2 px-6 rounded-full hover:scale-110 transition duration-200">
                   Read More
                 </button>
               </div>
