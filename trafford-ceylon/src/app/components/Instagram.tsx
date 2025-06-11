@@ -23,10 +23,18 @@ export default function InstagramGridSlider() {
     setCurrentPage((prev) => (prev - 1 + totalPages) % totalPages);
   };
 
-  const currentImages = images.slice(
-    currentPage * IMAGES_PER_PAGE,
-    (currentPage + 1) * IMAGES_PER_PAGE
-  );
+  // Loop fill logic
+  const getCurrentImages = () => {
+    const startIndex = currentPage * IMAGES_PER_PAGE;
+    const result = [];
+    for (let i = 0; i < IMAGES_PER_PAGE; i++) {
+      const index = (startIndex + i) % images.length;
+      result.push(images[index]);
+    }
+    return result;
+  };
+
+  const currentImages = getCurrentImages();
 
   return (
     <section className="bg-white py-16 px-4 sm:px-6 lg:px-10 font-[Times]">
@@ -40,26 +48,24 @@ export default function InstagramGridSlider() {
           {/* Left Arrow */}
           <button
             onClick={prevPage}
-            className="w-30 h-10 rounded-full text-[#3A6802] transition flex items-center justify-center text-5xl"
+            className="w-10 h-10 rounded-full text-[#3A6802] transition flex items-center justify-center text-5xl"
           >
             ‹
           </button>
 
           {/* Image Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 w-full max-w-6xl">
-            {Array.from({ length: IMAGES_PER_PAGE }).map((_, i) => (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-10 w-full max-w-6xl">
+            {currentImages.map((src, i) => (
               <div
                 key={i}
                 className="relative aspect-square bg-gray-100 rounded-md overflow-hidden"
               >
-                {currentImages[i] && (
-                  <Image
-                    src={currentImages[i]}
-                    alt={`Instagram ${i + 1}`}
-                    fill
-                    className="object-cover"
-                  />
-                )}
+                <Image
+                  src={src}
+                  alt={`Instagram ${i + 1}`}
+                  fill
+                  className="object-cover"
+                />
               </div>
             ))}
           </div>
@@ -67,14 +73,14 @@ export default function InstagramGridSlider() {
           {/* Right Arrow */}
           <button
             onClick={nextPage}
-            className="w-30 h-10 rounded-full text-[#3A6802]  transition flex items-center justify-center text-5xl"
+            className="w-10 h-10  rounded-full text-[#3A6802] transition flex items-center justify-center text-5xl"
           >
             ›
           </button>
         </div>
 
         {/* Dots */}
-        <div className="mt-6 flex justify-center gap-2">
+        <div className="mt-12 flex justify-center gap-2">
           {Array.from({ length: totalPages }).map((_, idx) => (
             <div
               key={idx}
