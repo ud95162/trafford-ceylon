@@ -9,16 +9,16 @@ export default function CeylonBlackTeaSection() {
           
    
            {/* Main Content Container */}
-           <div className="flex flex-col md:flex-row items-start gap-8 lg:gap-12">
+           <div className="flex flex-col md:flex-row items-start lg:gap-12">
              {/* Image Section */}
              <div className="w-full md:w-2/3 lg:w-1/2 flex justify-center lg:justify-start">
-               <div className="p-6 sm:p-8 max-w-md w-full">
+               <div className="p-6 sm:p-8 max-w-lg w-full md:mt-8 lg:mt-1 md:h-[350px]">
                  <Image
                    width={500}
                    height={300}
                    src="/healthbenefit.png" // Make sure this file exists in /public
                    alt="Tea product collection"
-                   className="rounded-lg object-cover"
+                   className="rounded-lg object-cover h-full"
                  />
                </div>
              </div>
