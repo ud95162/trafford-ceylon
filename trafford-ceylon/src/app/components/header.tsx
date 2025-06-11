@@ -137,7 +137,7 @@ export default function Header() {
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="mt-4 border-t border-[#2d5002] pt-4">
+          <div className="mt-4 border-t border-[#2d5002] pt-4 font-[Times]">
             {/* Navigation Links */}
             <nav className="flex flex-col gap-4 text-white">
               {["Home", "Our Teas", "Wholesale", "About Us", "Contact Us"].map(
@@ -145,7 +145,7 @@ export default function Header() {
                   <a
                     key={i}
                     href="#"
-                    className={`hover:underline py-2 border-b border-[#2d5002] last:border-b-0 transition-all duration-300 ${
+                    className={`hover:underline text-xl md:text-2xl py-2 border-b border-[#2d5002] last:border-b-0 transition-all duration-300 ${
                       item === "Home" ? "text-[#E2CB29] underline" : ""
                     }`}
                     onClick={() => setIsMenuOpen(false)}
@@ -157,8 +157,8 @@ export default function Header() {
             </nav>
 
             {/* Search Bar */}
-            <div className="mt-4 pt-4 border-t border-[#2d5002]">
-              <div className={`flex items-center bg-white px-4 rounded-full shadow-sm transition-all duration-300 ease-in-out ${
+            <div className="mt-4 pt-4 border-t border-[#2d5002] md:px-16">
+              <div className={`flex items-center bg-white px-4 py-5 rounded-full shadow-sm transition-all duration-300 ease-in-out ${
                 isScrolled ? "py-1.5" : "py-2"
               }`}>
                 <svg
