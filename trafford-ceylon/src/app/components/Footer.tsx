@@ -157,7 +157,7 @@ export const Footer = () => {
                   type="text"
                   id="name"
                   placeholder="John Tyler"
-                  className="w-full px-3 py-2 rounded bg-white text-gray-800"
+                  className="w-full px-3 py-3 rounded bg-white text-gray-800"
                 />
               </div>
               <div>
@@ -171,7 +171,7 @@ export const Footer = () => {
                   type="text"
                   id="company"
                   placeholder="Company Name"
-                  className="w-full px-3 py-2 rounded bg-white text-gray-800"
+                  className="w-full px-3 py-3 rounded bg-white text-gray-800"
                 />
               </div>
             </div>
@@ -187,7 +187,7 @@ export const Footer = () => {
                   type="email"
                   id="email"
                   placeholder="john@gmail.com"
-                  className="w-full px-3 py-2 rounded bg-white text-gray-800"
+                  className="w-full px-3 py-3 rounded bg-white text-gray-800"
                 />
               </div>
               <div>
@@ -201,7 +201,7 @@ export const Footer = () => {
                   type="tel"
                   id="phone"
                   placeholder="+94 71 123 1234"
-                  className="w-full px-3 py-2 rounded bg-white text-gray-800"
+                  className="w-full px-3 py-3 rounded bg-white text-gray-800"
                 />
               </div>
             </div>
@@ -214,7 +214,7 @@ export const Footer = () => {
               </label>
               <select
                 id="inquiry"
-                className="w-full px-3 py-2 rounded bg-white text-gray-800"
+                className="w-full px-3 py-3 rounded bg-white text-gray-800"
               >
                 <option value="">Select nature of inquiry</option>
                 <option value="wholesale">Wholesale</option>
@@ -233,7 +233,7 @@ export const Footer = () => {
                 id="message"
                 rows={4}
                 placeholder="Type your message here..."
-                className="w-full px-3 py-2 rounded bg-white text-gray-800"
+                className="w-full px-3 py-3 rounded bg-white text-gray-800"
               ></textarea>
             </div>
             {/* Button aligned right-bottom */}
