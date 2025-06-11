@@ -7,6 +7,7 @@ import InquireSection from './components/MakeAnInquire'
 import CeylonBlackTeaSection from './components/HealthBenefit'
 import CraftedSection from './components/CraftedSection'
 import BrandSection from './components/BrandSection'
+import TestimonialSection from './components/CustomerReviews'
 
 const page = () => {
   return (
@@ -19,6 +20,7 @@ const page = () => {
     <CeylonBlackTeaSection />
     <CraftedSection />
     <BrandSection />
+    <TestimonialSection />
     </>
   )
 }
