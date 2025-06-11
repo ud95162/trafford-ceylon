@@ -52,7 +52,7 @@ export default function WhyChooseUs() {
           {features.map((feature, index) => (
             <div
               key={index}
-              className="bg-white shadow-sm rounded-md p-6 text-center border border-dashed border-gray-200"
+              className="bg-white shadow-sm rounded-md p-6 text-center "
             >
               <div className="relative w-50 h-26 mx-auto mb-4">
                 <Image
@@ -65,7 +65,7 @@ export default function WhyChooseUs() {
               <h3 className="text-[#3A6802] font-semibold text-md mb-2">
                 {feature.title}
               </h3>
-              <p className="text-gray-700 text-sm text-justify">{feature.description}</p>
+              <p className="text-gray-700 text-md sm:text-[19px] text-justify">{feature.description}</p>
             </div>
           ))}
         </div>

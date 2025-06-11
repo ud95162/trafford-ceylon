@@ -39,8 +39,8 @@ export default function OfferSection() {
                   className="object-cover"
                 />
               </div>
-              <h3 className="text-[#3A6802] font-bold text-lg mb-2">{offer.title}</h3>
-              <p className="text-gray-700 text-sm sm:text-base max-w-xs">{offer.description}</p>
+              <h3 className="text-[#3A6802] font-bold text-xl mb-2">{offer.title}</h3>
+              <p className="text-gray-700 text-md sm:text-[19px] max-w-xs ">{offer.description}</p>
             </div>
           ))}
         </div>
