@@ -50,6 +50,29 @@ export default function InstagramGridSlider() {
   };
 
   const currentImages = getCurrentImages();
+  useEffect(() => {
+  const updateImagesPerPage = () => {
+    const width = window.innerWidth;
+    if (width < 1024) {
+      setImagesPerPage(9);
+    } else {
+      setImagesPerPage(15);
+    }
+  };
+
+  updateImagesPerPage();
+  window.addEventListener("resize", updateImagesPerPage);
+  return () => window.removeEventListener("resize", updateImagesPerPage);
+}, []);
+
+useEffect(() => {
+  const interval = setInterval(() => {
+    nextPage();
+  }, 5000);
+
+  return () => clearInterval(interval);
+}, );
+
 
   return (
     <section className="bg-white py-16 px-4 sm:px-6 lg:px-10 font-[Times]">
