@@ -8,6 +8,7 @@ import CeylonBlackTeaSection from './components/HealthBenefit'
 import CraftedSection from './components/CraftedSection'
 import BrandSection from './components/BrandSection'
 import TestimonialSection from './components/CustomerReviews'
+import InstagramSlider from './components/Instagram'
 
 const page = () => {
   return (
@@ -21,6 +22,7 @@ const page = () => {
     <CraftedSection />
     <BrandSection />
     <TestimonialSection />
+    <InstagramSlider />
     </>
   )
 }
