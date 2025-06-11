@@ -44,18 +44,25 @@ export default function Header() {
         isScrolled ? "py-1" : "py-1"
       }`}>
         {/* Left Navigation */}
-        <nav className="flex gap-6 text-white text-m items-center justify-start">
+        <nav className="flex gap-6 text-white text-md items-center justify-start">
           {["Home", "Our Teas", "Wholesale", "About Us", "Contact Us"].map(
             (item, i) => (
               <a
-                key={i}
-                href="#"
-                className={`hover:underline underline-offset-8  transition-all  duration-300 ${
-                  item === "Home" ? "text-[#E2CB29] underline " : ""
-                }`}
-              >
-                {item}
-              </a>
+  key={i}
+  href={
+    item === "Home"
+      ? "/"
+      : item === "Our Teas"
+      ? "/our-teas"
+      : "#"
+  }
+  className={`hover:underline underline-offset-8 transition-all duration-300 ${
+    item === "Home" ? "text-[#E2CB29] underline" : ""
+  }`}
+>
+  {item}
+</a>
+
             )
           )}
         </nav>
@@ -139,19 +146,25 @@ export default function Header() {
         {isMenuOpen && (
           <div className="mt-4 border-t border-[#2d5002] pt-4 font-[Times]">
             {/* Navigation Links */}
-            <nav className="flex flex-col gap-4 text-white">
+            <nav className="flex flex-col gap-4 md:text-2xl text-white">
               {["Home", "Our Teas", "Wholesale", "About Us", "Contact Us"].map(
                 (item, i) => (
-                  <a
-                    key={i}
-                    href="#"
-                    className={`hover:underline text-xl md:text-2xl py-2 border-b border-[#2d5002] last:border-b-0 transition-all duration-300 ${
-                      item === "Home" ? "text-[#E2CB29] underline" : ""
-                    }`}
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    {item}
-                  </a>
+                 <a
+  key={i}
+  href={
+    item === "Home"
+      ? "/"
+      : item === "Our Teas"
+      ? "/our-teas"
+      : "#"
+  }
+  className={`hover:underline underline-offset-8 transition-all duration-300 ${
+    item === "Home" ? "text-[#E2CB29] underline" : ""
+  }`}
+>
+  {item}
+</a>
+
                 )
               )}
             </nav>
