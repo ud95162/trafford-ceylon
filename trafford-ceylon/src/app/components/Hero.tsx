@@ -9,13 +9,13 @@ export default function HeroSection() {
         {/* Left Column - Background with Text */}
         <div className="relative w-full h-full">
           <Image
-            src="/hero1.png" // Replace with your left image
+            src="/hero1.png"
             alt="Tea Leaves"
             fill
             className="object-cover "
           />
           <div className="absolute inset-0 flex flex-col items-start justify-end text-left px-4 pl-6 pb-15 md:pb-24 md:pl-10  lg:pl-24">
-            <h1 className="text-[#3A6802] font-bold text-sm md:text-2xl lg:text-4xl mb-4">
+            <h1 className="text-[#3A6802] font-bold text-sm md:text-2xl lg:text-4xl mb-4 font-[Times]">
               Discover Your Perfect Blend
             </h1>
             <Link href="/our-teas">

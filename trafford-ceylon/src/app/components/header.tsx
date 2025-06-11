@@ -17,7 +17,7 @@ export default function Header() {
 
         {/* Top Yellow Bar */}
       <div className="bg-[#E2CB29] text-white h-10 flex items-center justify-center px-6 text-sm leading-none relative">
-        <span className="font-medium flex items-center h-full">
+        <span className="font-medium flex items-center h-full font-serif">
           AWAKEN YOUR SENSES
         </span>
         <div className="flex items-center gap-3 h-full absolute right-6">
@@ -27,7 +27,7 @@ export default function Header() {
         </div>
       </div>
       {/* Desktop View - Green Bar */}
-      <div className="bg-[#3A6802] px-6 py-4 hidden lg:grid grid-cols-3 items-center">
+      <div className="bg-[#3A6802] px-6 py-4 hidden lg:grid grid-cols-3 items-center font-serif">
         {/* Left Navigation */}
         <nav className="flex gap-6 text-white text-m items-center justify-start">
           {["Home", "Our Teas", "Wholesale", "About Us", "Contact Us"].map(
