@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 
 const products = [
   { name: "English Breakfast", description: "20 Tea Bags", image: "/tea1.png" },
@@ -18,6 +19,13 @@ const products = [
 ];
 
 export default function TeaGrid() {
+    const [selectedFilter, setSelectedFilter] = useState("Popularity");
+
+    const filteredProducts =
+    selectedFilter === "Popularity"
+        ? products
+        : products.filter((product) => product.name === selectedFilter);
+
   return (
     <section className="justify-end mb-20">
       {/* Top Right Content */}
@@ -27,7 +35,7 @@ export default function TeaGrid() {
             Showing All {products.length} Results
           </span>
           <div className="relative">
-            <select className="appearance-none text-sm px-2  pr-10 py-2 bg-gray-100 rounded-full outline-none">
+            <select className="appearance-none text-sm px-2  pr-10 py-2 bg-gray-100 rounded-full outline-none"  value={selectedFilter} onChange={(e) => setSelectedFilter(e.target.value)}>
               <option>Popularity</option>
               <option>English Breakfast</option>
               <option>BOP Fannings</option>
@@ -57,35 +65,33 @@ export default function TeaGrid() {
       </div>
       <div className="bg-white py-3 px-12 sm:px-15 lg:px-56 font-[Times]">
         <div className="max-w-7xl mx-auto text-center">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-16 gap-y-12">
-            {products.map((product, i) => (
-              <div
-                key={i}
-                className="border border-yellow-300 rounded-xl p-6 text-center shadow-sm hover:shadow-md transition duration-300"
-              >
-                <div className="h-[250px] flex items-center justify-center overflow-hidden mb-4">
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    width={270}
-                    height={250}
-                    className="object-contain transition-transform duration-300 hover:scale-110"
-                    loading="lazy"
-                  />
-                </div>
+         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-16 gap-y-12">
+  {filteredProducts.map((product, i) => (
+    <div
+      key={i}
+      className="border border-yellow-300 rounded-xl p-6 text-center shadow-sm hover:shadow-md transition duration-300"
+    >
+      <div className="h-[250px] flex items-center justify-center overflow-hidden mb-4">
+        <Image
+          src={product.image}
+          alt={product.name}
+          width={270}
+          height={250}
+          className="object-contain transition-transform duration-300 hover:scale-110"
+          loading="lazy"
+        />
+      </div>
+      <h3 className="text-lg font-bold text-[#3A6802] mb-1">
+        {product.name}
+      </h3>
+      <p className="text-xs text-gray-600 mb-5">{product.description}</p>
+      <button className="bg-[#3A6802] text-white text-sm py-1 px-5 rounded-full hover:bg-[#2b5000] transition">
+        Quick View
+      </button>
+    </div>
+  ))}
+</div>
 
-                <h3 className="text-lg font-bold text-[#3A6802] mb-1">
-                  {product.name}
-                </h3>
-                <p className="text-xs text-gray-600 mb-5">
-                  {product.description}
-                </p>
-                <button className="bg-[#3A6802] text-white text-sm py-1 px-5 rounded-full hover:bg-[#2b5000] transition">
-                  Quick View
-                </button>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>
