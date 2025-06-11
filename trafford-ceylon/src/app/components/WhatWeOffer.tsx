@@ -28,7 +28,7 @@ export default function OfferSection() {
         </h2>
 
         {/* Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
           {offers.map((offer, index) => (
             <div key={index} className="flex flex-col items-center text-center">
               <div className="w-full aspect-[4/3] relative rounded-lg overflow-hidden shadow-md mb-4">
