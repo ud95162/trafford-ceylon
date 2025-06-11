@@ -1,10 +1,10 @@
 import React from "react";
 export const Footer = () => {
   return (
-    <footer className="bg-[#3A6802] text-white">
-      <div className="max-w-7xl mx-auto px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <footer className="bg-[#3A6802] text-white relative">
+      <div className="max-w-[95%] mx-auto px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_1fr_2fr] gap-8 sm:items-center">
         {/* Left Column - Information and Customer Service */}
-        <div className="space-y-8">
+        <div className="space-y-8 text-center md:text-left">
           <div>
             <h3 className="text-xl font-semibold mb-4 font-[Times]">
               INFORMATION
@@ -93,7 +93,7 @@ export const Footer = () => {
         </div>
 
         {/* Middle Column - Contact Information */}
-        <div className="space-y-8">
+        <div className="space-y-8 text-center md:text-left">
           <div>
             <h3 className="text-xl font-semibold font-[Times] mb-4">MOBILE</h3>
             <ul className="space-y-2 pl-2">
@@ -140,11 +140,11 @@ export const Footer = () => {
         </div>
 
         {/* Right Column - Contact Form */}
-        <div className="lg:col-span-1">
+      <div className="md:col-span-2 lg:col-span-1">
           <h3 className="text-xl font-semibold font-[Times] mb-6">
             SEND YOUR INQUIRY
           </h3>
-          <form className="space-y-4">
+          <form className="space-y-8">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label

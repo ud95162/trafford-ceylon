@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export default function HeroSection() {
   return (
-    <section className="w-full mt-40 md:mt-40 lg:mt-52">
+    <section className="w-full ">
       <div className="grid grid-cols-2 h-[300px] sm:h-[350px] md:h-[400px] lg:h-[520px]">
         {/* Left Column - Background with Text */}
         <div className="relative w-full h-full">

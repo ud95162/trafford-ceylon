@@ -24,7 +24,7 @@ export default function Header() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm transition-all duration-300 ease-in-out ">
+    <header className="sticky  top-0 left-0 right-0 z-50 bg-white shadow-sm transition-all duration-300 ease-in-out ">
       {/* Top Yellow Bar */}
       <div className={`bg-[#E2CB29] text-white flex items-center justify-center px-6 text-sm leading-none relative transition-all duration-300 ease-in-out ${
         isScrolled ? "h-8" : "h-10"
@@ -41,7 +41,7 @@ export default function Header() {
       
       {/* Desktop View - Green Bar */}
       <div className={`bg-[#3A6802] px-6 hidden lg:grid grid-cols-3 items-center font-serif transition-all duration-300 ease-in-out ${
-        isScrolled ? "py-1" : "py-4"
+        isScrolled ? "py-1" : "py-1"
       }`}>
         {/* Left Navigation */}
         <nav className="flex gap-6 text-white text-m items-center justify-start">
@@ -50,8 +50,8 @@ export default function Header() {
               <a
                 key={i}
                 href="#"
-                className={`hover:underline transition-all duration-300 ${
-                  item === "Home" ? "text-[#E2CB29] underline" : ""
+                className={`hover:underline underline-offset-8  transition-all  duration-300 ${
+                  item === "Home" ? "text-[#E2CB29] underline " : ""
                 }`}
               >
                 {item}
