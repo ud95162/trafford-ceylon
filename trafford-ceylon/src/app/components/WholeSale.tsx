@@ -7,7 +7,7 @@ const TeaWholesaleComponent = () => {
     <div className="bg-white py-20 px-4 sm:px-6 lg:px-8 font-[Times]">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#3A6802] text-center mb-8 sm:mb-12 font-[Times]">
+        <h1 className="text-4xl sm:text-5xl lg:text-5xl  font-bold text-[#3A6802] text-center mb-8 sm:mb-12 font-[Times]">
           Your Wholesale Tea Partner
         </h1>
 

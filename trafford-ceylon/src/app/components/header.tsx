@@ -24,7 +24,7 @@ export default function Header() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm transition-all duration-300 ease-in-out">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm transition-all duration-300 ease-in-out ">
       {/* Top Yellow Bar */}
       <div className={`bg-[#E2CB29] text-white flex items-center justify-center px-6 text-sm leading-none relative transition-all duration-300 ease-in-out ${
         isScrolled ? "h-8" : "h-10"
@@ -41,7 +41,7 @@ export default function Header() {
       
       {/* Desktop View - Green Bar */}
       <div className={`bg-[#3A6802] px-6 hidden lg:grid grid-cols-3 items-center font-serif transition-all duration-300 ease-in-out ${
-        isScrolled ? "py-2" : "py-4"
+        isScrolled ? "py-1" : "py-4"
       }`}>
         {/* Left Navigation */}
         <nav className="flex gap-6 text-white text-m items-center justify-start">
@@ -52,7 +52,7 @@ export default function Header() {
                 href="#"
                 className={`hover:underline transition-all duration-300 ${
                   item === "Home" ? "text-[#E2CB29] underline" : ""
-                } ${isScrolled ? "text-sm" : ""}`}
+                }`}
               >
                 {item}
               </a>
@@ -65,8 +65,8 @@ export default function Header() {
           <Image
             src="/logo.png"
             alt="TRAFFORD CEYLON"
-            width={isScrolled ? 100 : 130}
-            height={isScrolled ? 30 : 40}
+            width={isScrolled ? 70 : 130}
+            height={isScrolled ? 22 : 40}
             className="transition-all duration-300 ease-in-out"
           />
         </div>
@@ -74,7 +74,7 @@ export default function Header() {
         {/* Search Bar */}
         <div className="flex justify-end">
           <div className={`flex items-center bg-white px-4 rounded-full shadow-sm transition-all duration-300 ease-in-out ${
-            isScrolled ? "py-1.5 w-72" : "py-2 w-80"
+            isScrolled ? "py-1 w-72" : "py-2 w-80"
           }`}>
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -95,13 +95,9 @@ export default function Header() {
             <input
               type="text"
               placeholder="Search..."
-              className={`ml-2 outline-none w-full text-gray-600 transition-all duration-300 ${
-                isScrolled ? "text-xs" : "text-sm"
-              }`}
+              className="ml-2 outline-none w-full text-sm text-gray-600"
             />
-            <select className={`ml-2 text-gray-700 bg-transparent outline-none transition-all duration-300 ${
-              isScrolled ? "text-xs" : "text-sm"
-            }`}>
+            <select className="ml-2 text-gray-700 text-sm bg-transparent outline-none">
               <option>All</option>
               <option>Tea</option>
             </select>
@@ -111,7 +107,7 @@ export default function Header() {
 
       {/* Mobile/Tablet View */}
       <div className={`bg-[#3A6802] px-6 lg:hidden transition-all duration-300 ease-in-out ${
-        isScrolled ? "py-2" : "py-4"
+        isScrolled ? "py-1" : "py-4"
       }`}>
         {/* Mobile Header Bar */}
         <div className="flex justify-between items-center">
@@ -132,8 +128,8 @@ export default function Header() {
             <Image
               src="/logo.png"
               alt="TRAFFORD CEYLON"
-              width={isScrolled ? 70 : 90}
-              height={isScrolled ? 22 : 28}
+              width={isScrolled ? 50 : 90}
+              height={isScrolled ? 16 : 28}
               className="transition-all duration-300 ease-in-out"
             />
           </div>
@@ -151,7 +147,7 @@ export default function Header() {
                     href="#"
                     className={`hover:underline py-2 border-b border-[#2d5002] last:border-b-0 transition-all duration-300 ${
                       item === "Home" ? "text-[#E2CB29] underline" : ""
-                    } ${isScrolled ? "text-sm" : ""}`}
+                    }`}
                     onClick={() => setIsMenuOpen(false)}
                   >
                     {item}

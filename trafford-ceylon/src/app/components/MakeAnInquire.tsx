@@ -22,7 +22,7 @@ export default function InquireSection() {
   return (
     <section className="bg-white py-16 px-4 sm:px-6 lg:px-8 font-[Times]">
       <div className="max-w-6xl mx-auto text-center">
-        <h2 className="text-3xl sm:text-4xl font-bold text-[#3A6802] mb-12">
+        <h2 className="text-4xl sm:text-5xl lg:text-5xl  font-bold text-[#3A6802] mb-12">
           Make an Inquire
         </h2>
 

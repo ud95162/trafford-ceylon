@@ -44,7 +44,7 @@ export default function WhyChooseUs() {
   return (
     <section className="bg-white py-20 px-4 sm:px-6 lg:px-8 font-[Times]">
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#3A6802] text-center mb-14">
+        <h2 className="text-4xl sm:text-5xl lg:text-5xl  font-bold text-[#3A6802] text-center mb-14">
           Why Choose Us?
         </h2>
 
