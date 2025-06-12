@@ -1,6 +1,7 @@
 "use client";
 
 import { useParams, useRouter } from "next/navigation";
+import { useState } from "react";
 import Image from "next/image";
 
 const products = [
@@ -172,6 +173,8 @@ export default function ProductPage() {
   const nextProduct =
     currentIndex < products.length - 1 ? products[currentIndex + 1] : null;
 
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   const router = useRouter();
   const goToProduct = (id: string) => {
     router.push(`/our-teas/${id}`);
@@ -236,16 +239,24 @@ export default function ProductPage() {
 
       {/* Product Section */}
       <div className="flex flex-col lg:flex-row lg:gap-12">
-        <div className="relative w-full lg:w-1/3">
+        <div
+          className="relative w-full lg:w-1/3 cursor-pointer"
+          onClick={() => setIsModalOpen(true)}
+        >
           <Image
             src={product.image}
             alt={product.name}
             width={600}
             height={400}
-            className="mx-auto"
+            className="mx-auto hover:scale-110 transition-transform duration-300 rounded-md object-cover"
+            title="Click to Zoom"
           />
           {/* Icon bottom-left */}
-          <div className="absolute bottom-9 left-4 w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center shadow-md cursor-pointer">
+          <div
+            className="absolute bottom-9 left-4 w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center shadow-md cursor-pointer"
+            onClick={() => setIsModalOpen(true)}
+            title="Zoom"
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               className="w-6 h-6 text-gray-700"
@@ -254,8 +265,21 @@ export default function ProductPage() {
               stroke="currentColor"
               strokeWidth={2}
             >
-              <rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" strokeWidth={1} fill="none"/>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v8m4-4H8" />
+              <rect
+                x="4"
+                y="4"
+                width="16"
+                height="16"
+                rx="4"
+                stroke="currentColor"
+                strokeWidth={1}
+                fill="none"
+              />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M12 8v8m4-4H8"
+              />
             </svg>
           </div>
         </div>
@@ -288,6 +312,32 @@ export default function ProductPage() {
           </div>
         </div>
       </div>
+      {/* Modal */}
+      {isModalOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-[rgba(0,0,0,0.4)] flex items-center justify-center p-4"
+          onClick={() => setIsModalOpen(false)}
+        >
+          <div
+            className="relative bg-white rounded-xl p-0 shadow-lg max-w-[110vw] max-h-[110vh] overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Image
+              src={product.image}
+              alt={product.name}
+              width={600}
+              height={300}
+              className="rounded-md object-contain"
+            />
+            <button
+              onClick={() => setIsModalOpen(false)}
+              className="absolute top-2 right-2 bg-white rounded-full w-8 h-8 flex items-center justify-center text-gray-800 shadow"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
