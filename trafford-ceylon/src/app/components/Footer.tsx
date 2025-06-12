@@ -140,7 +140,7 @@ export const Footer = () => {
         </div>
 
         {/* Right Column - Contact Form */}
-      <div className="md:col-span-2 lg:col-span-1">
+        <div className="md:col-span-2 lg:col-span-1">
           <h3 className="text-xl font-semibold font-[Times] mb-6">
             SEND YOUR INQUIRY
           </h3>
