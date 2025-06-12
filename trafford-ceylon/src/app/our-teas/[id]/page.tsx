@@ -190,20 +190,46 @@ export default function ProductPage() {
           &lt; Go Back
         </button>
 
-        <div className="flex gap-2">
+        <div className="flex gap-3">
           <button
             onClick={() => prevProduct && goToProduct(prevProduct.id)}
             disabled={!prevProduct}
-            className="w-10 h-10 rounded-full text-[#3A6802] transition flex items-center justify-center text-3xl disabled:opacity-30"
+            className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition disabled:opacity-40"
           >
-            ‹
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="w-4 h-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M15 19l-7-7 7-7"
+              />
+            </svg>
           </button>
           <button
             onClick={() => nextProduct && goToProduct(nextProduct.id)}
             disabled={!nextProduct}
-            className="w-10 h-10 rounded-full text-[#3A6802] transition flex items-center justify-center text-3xl disabled:opacity-30"
+            className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition disabled:opacity-40"
           >
-            ›
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="w-4 h-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M9 5l7 7-7 7"
+              />
+            </svg>
           </button>
         </div>
       </div>
