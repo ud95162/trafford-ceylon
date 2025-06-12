@@ -7,12 +7,20 @@ import { Mail, Instagram, Phone } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 
+const navigationLinks = [
+  { name: "Home", href: "/" },
+  { name: "Our Teas", href: "/our-teas" },
+  { name: "Wholesale", href: "/wholesale" },
+  { name: "About Us", href: "/about" },
+  { name: "Contact Us", href: "/contact" },
+];
+
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
 
-   useEffect(() => {
+  useEffect(() => {
     if (pathname !== "/") {
       setIsScrolled(true);
       return;
@@ -30,7 +38,6 @@ export default function Header() {
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
-
 
   return (
     <header className="sticky  top-0 left-0 right-0 z-50 bg-white shadow-sm transition-all duration-300 ease-in-out ">
@@ -67,25 +74,17 @@ export default function Header() {
       >
         {/* Left Navigation */}
         <nav className="flex gap-6 text-white text-md items-center justify-start">
-          {["Home", "Our Teas", "Wholesale", "About Us", "Contact Us"].map(
-            (item, i) => (
-              <a
-                key={i}
-                href={
-                  item === "Home"
-                    ? "/"
-                    : item === "Our Teas"
-                    ? "/our-teas"
-                    : "#"
-                }
-                className={`hover:underline underline-offset-8 transition-all duration-300 ${
-                  item === "Home" ? "text-[#E2CB29] underline" : ""
-                }`}
-              >
-                {item}
-              </a>
-            )
-          )}
+          {navigationLinks.map((link, i) => (
+            <a
+              key={i}
+              href={link.href}
+              className={`hover:underline underline-offset-8 transition-all duration-300 ${
+                link.name === "Home" ? "text-[#E2CB29] underline" : ""
+              }`}
+            >
+              {link.name}
+            </a>
+          ))}
         </nav>
 
         {/* Logo */}
@@ -166,16 +165,15 @@ export default function Header() {
           {/* Logo */}
           <div className="flex justify-center">
             <Link href="/">
-            <Image
-              src="/logo.png"
-              alt="TRAFFORD CEYLON"
-              width={isScrolled ? 50 : 90}
-              height={isScrolled ? 16 : 28}
-              className="transition-all duration-300 ease-in-out"
-            />
+              <Image
+                src="/logo.png"
+                alt="TRAFFORD CEYLON"
+                width={isScrolled ? 50 : 90}
+                height={isScrolled ? 16 : 28}
+                className="transition-all duration-300 ease-in-out"
+              />
             </Link>
           </div>
-          
         </div>
 
         {/* Mobile Menu */}
@@ -192,6 +190,8 @@ export default function Header() {
                         ? "/"
                         : item === "Our Teas"
                         ? "/our-teas"
+                        : item === "Wholesale"
+                        ? "/wholesale"
                         : "#"
                     }
                     className={`hover:underline underline-offset-8 transition-all duration-300 ${
