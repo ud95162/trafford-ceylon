@@ -20,7 +20,7 @@ const products = [
     flavorProfile:
       "A full-bodied, brisk and malty cup with a bold black tea flavor. Rich aroma, ideal with milk.",
     packaging:
-      "20 tea bags packed in foil pouches for freshness. Each carton holds 20x2g tea bags."
+      "20 tea bags packed in foil pouches for freshness. Each carton holds 20x2g tea bags.",
   },
   {
     id: "earl-gray",
@@ -37,7 +37,7 @@ const products = [
     flavorProfile:
       "Smooth and elegant with the fragrant citrus flavor of bergamot. Lightly aromatic and floral.",
     packaging:
-      "Individually wrapped tea bags in a 20-count box. Hygienic foil wrap maintains aroma."
+      "Individually wrapped tea bags in a 20-count box. Hygienic foil wrap maintains aroma.",
   },
   {
     id: "bop-fannings",
@@ -54,7 +54,7 @@ const products = [
     flavorProfile:
       "Bold, robust and intense with a quick brewing time. Full-bodied with a strong astringent finish.",
     packaging:
-      "Premium tea bags in moisture-resistant packaging. 20 individually sealed bags for optimal freshness."
+      "Premium tea bags in moisture-resistant packaging. 20 individually sealed bags for optimal freshness.",
   },
   {
     id: "earl-gray-25",
@@ -71,7 +71,7 @@ const products = [
     flavorProfile:
       "Classic Earl Gray with enhanced bergamot oil for a more pronounced citrus flavor. Aromatic and refreshing.",
     packaging:
-      "Economy pack with 25 tea bags in protective foil wrapping. Larger box format for frequent tea drinkers."
+      "Economy pack with 25 tea bags in protective foil wrapping. Larger box format for frequent tea drinkers.",
   },
   {
     id: "english-breakfast-25",
@@ -88,7 +88,7 @@ const products = [
     flavorProfile:
       "Traditional morning blend with full-bodied strength and malty undertones. Perfect wake-up tea.",
     packaging:
-      "Value pack containing 25 individually wrapped tea bags. Sturdy cardboard box with easy-open design."
+      "Value pack containing 25 individually wrapped tea bags. Sturdy cardboard box with easy-open design.",
   },
   {
     id: "bop-fannings-25",
@@ -105,7 +105,7 @@ const products = [
     flavorProfile:
       "Extra strong and brisk with rapid brewing characteristics. Rich, dark liquor with powerful tea flavor.",
     packaging:
-      "Bulk pack of 25 premium tea bags. Double-sealed packaging ensures maximum flavor retention."
+      "Bulk pack of 25 premium tea bags. Double-sealed packaging ensures maximum flavor retention.",
   },
   {
     id: "lemon-ginger-25",
@@ -122,7 +122,7 @@ const products = [
     flavorProfile:
       "Zesty lemon with warming ginger spice. Refreshing citrus notes balanced with gentle heat and aromatic herbs.",
     packaging:
-      "Herbal tea bags in airtight foil sachets. 25-count box with vibrant design reflecting natural ingredients."
+      "Herbal tea bags in airtight foil sachets. 25-count box with vibrant design reflecting natural ingredients.",
   },
   {
     id: "irish-breakfast-25",
@@ -139,7 +139,7 @@ const products = [
     flavorProfile:
       "Rich, malty and robust with stronger character than English Breakfast. Deep copper color with hearty flavor.",
     packaging:
-      "Premium blend in 25 individually wrapped tea bags. Traditional Irish-themed packaging with quality seal."
+      "Premium blend in 25 individually wrapped tea bags. Traditional Irish-themed packaging with quality seal.",
   },
   {
     id: "cardamom-cinnamon-chai-25",
@@ -156,7 +156,7 @@ const products = [
     flavorProfile:
       "Warm spices with sweet cinnamon and exotic cardamom. Aromatic chai blend with authentic Indian flavors.",
     packaging:
-      "Spice-infused tea bags in protective wrapping. 25-count chai box with traditional spice artwork design."
+      "Spice-infused tea bags in protective wrapping. 25-count chai box with traditional spice artwork design.",
   },
   {
     id: "lemon-ginger",
@@ -173,7 +173,7 @@ const products = [
     flavorProfile:
       "Natural ginger root warmth with bright lemon peel freshness. Cleansing and digestive with citrus finish.",
     packaging:
-      "Compact 20-bag box with natural ingredient imagery. Individual foil wraps preserve essential oils."
+      "Compact 20-bag box with natural ingredient imagery. Individual foil wraps preserve essential oils.",
   },
   {
     id: "irish-breakfast",
@@ -190,7 +190,7 @@ const products = [
     flavorProfile:
       "Bold Assam strength with Ceylon smoothness. Malty, full-bodied with excellent morning vigor.",
     packaging:
-      "Standard 20-count box with heritage Irish breakfast design. Quality tea bags in moisture-proof wrapping."
+      "Standard 20-count box with heritage Irish breakfast design. Quality tea bags in moisture-proof wrapping.",
   },
   {
     id: "cardamom-cinnamon-chai",
@@ -207,10 +207,9 @@ const products = [
     flavorProfile:
       "Authentic chai spices with Ceylon black tea base. Warming cardamom and sweet cinnamon create perfect balance.",
     packaging:
-      "Traditional chai packaging with 20 spice-blend tea bags. Aromatic seal maintains authentic spice fragrance."
+      "Traditional chai packaging with 20 spice-blend tea bags. Aromatic seal maintains authentic spice fragrance.",
   },
 ];
-
 
 export default function ProductPage() {
   const params = useParams();
@@ -229,15 +228,15 @@ export default function ProductPage() {
     router.push(`/our-teas/${id}`);
   };
 
-  
-const [flavorProfileOpen, setFlavorProfileOpen] = useState(false);
-const [packagingOpen, setPackagingOpen] = useState(false);
+  const [flavorProfileOpen, setFlavorProfileOpen] = useState(false);
+  const [packagingOpen, setPackagingOpen] = useState(false);
 
-const relatedProducts = [
-  ...products.slice(currentIndex + 1),
-  ...products.slice(0, currentIndex)
-].filter(p => p.id !== product?.id).slice(0, 14);
-
+  const relatedProducts = [
+    ...products.slice(currentIndex + 1),
+    ...products.slice(0, currentIndex),
+  ]
+    .filter((p) => p.id !== product?.id)
+    .slice(0, 14);
 
   if (!product) return <div>Product not found</div>;
 
@@ -374,8 +373,10 @@ const relatedProducts = [
 
       {/* Description Section */}
       <div className="mt-0 md:px-8 lg:px-24 border-t border-gray-200 pt-8">
-        <h2 className="text-3xl font-bold text-[#3A6802] mb-4  text-center md:text-left">Description</h2>
-        
+        <h2 className="text-3xl font-bold text-[#3A6802] mb-4  text-center md:text-left">
+          Description
+        </h2>
+
         {/* Flavor Profile Dropdown */}
         <div className="border border-gray-200 rounded-lg mb-4">
           <button
@@ -385,7 +386,7 @@ const relatedProducts = [
             <span className="font-medium text-gray-800">FLAVOR PROFILE</span>
             <svg
               className={`w-5 h-5 text-gray-500 transition-transform ${
-                flavorProfileOpen ? 'rotate-180' : ''
+                flavorProfileOpen ? "rotate-180" : ""
               }`}
               fill="none"
               stroke="currentColor"
@@ -414,10 +415,12 @@ const relatedProducts = [
             onClick={() => setPackagingOpen(!packagingOpen)}
             className="w-full flex items-center justify-between p-4 text-left hover:bg-gray-50"
           >
-            <span className="font-medium text-gray-800">PACKAGING AND LOADABILITY</span>
+            <span className="font-medium text-gray-800">
+              PACKAGING AND LOADABILITY
+            </span>
             <svg
               className={`w-5 h-5 text-gray-500 transition-transform ${
-                packagingOpen ? 'rotate-180' : ''
+                packagingOpen ? "rotate-180" : ""
               }`}
               fill="none"
               stroke="currentColor"
@@ -441,13 +444,18 @@ const relatedProducts = [
         </div>
       </div>
 
-       {/* Related Products Section */}
+      {/* Related Products Section */}
       {relatedProducts.length > 0 && (
-        <div className="mt-20">
-          <h2 className="text-2xl font-bold text-[#3A6802] mb-8 text-center">Related Products</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        <div className="mt-20 md:px-8 lg:px-24">
+          <h2 className="text-3xl font-bold  text-[#3A6802] mb-8 text-center md:text-left">
+            Related Products
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 max-w-5xl mx-auto">
             {relatedProducts.map((item) => (
-              <div key={item.id} className="border border-yellow-100 rounded-xl p-6 text-center shadow-sm hover:shadow-md transition">
+              <div
+                key={item.id}
+                className="border border-yellow-100 rounded-xl p-6 text-center shadow-sm hover:shadow-md transition"
+              >
                 <Image
                   src={item.image}
                   alt={item.name}
@@ -455,7 +463,9 @@ const relatedProducts = [
                   height={200}
                   className="mx-auto mb-4 object-contain"
                 />
-                <h3 className="text-lg font-semibold text-[#3A6802]">{item.name}</h3>
+                <h3 className="text-lg font-semibold text-[#3A6802]">
+                  {item.name}
+                </h3>
                 <p className="text-sm text-gray-500 mb-3">{item.description}</p>
                 <button
                   onClick={() => goToProduct(item.id)}
