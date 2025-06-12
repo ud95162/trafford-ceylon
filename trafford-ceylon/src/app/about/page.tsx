@@ -21,7 +21,7 @@ export default function AboutUS() {
         </div>
       </section>
 
-      {/* Content Image Section */}
+      {/* Welcome to Trafford Ceylon Section */}
       <section className="px-6 md:px-12 lg:px-30 py-16 bg-white font-[Times]">
         <h2 className="text-3xl md:text-4xl font-bold text-[#3A6802] mb-10 text-center">
           Welcome to Trafford Ceylon
@@ -101,6 +101,41 @@ export default function AboutUS() {
               Ceylon Tea with us, and we hope you&apos;ll find as much joy in
               savoring it as we do in sharing it with you. Join us in this
               journey of taste, aroma, and wellness.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Content Image section */}
+      <section className="px-6 md:px-12 lg:px-30 lg:pl-55 pb-12 border-b border-gray-300 font-[Times]">
+        <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8 lg:gap-0">
+          {/* Left Image */}
+          <div className="w-full md:w-1/3 flex justify-center">
+            <Image
+              src="/about1.png"
+              alt="Our Mission Tea"
+              width={320}
+              height={240}
+              className="max-w-[260px] h-auto rounded-md shadow-md"
+            />
+          </div>
+
+          {/* Right Text */}
+          <div className="w-full lg:w-2/3 text-justify">
+            <h2 className="text-xl md:text-3xl font-bold text-[#3A6802] lg:mb-14 mb-4 text-center md:text-left">
+              Our Mission
+            </h2>
+            <p className="text-gray-800 text-[16px] mb-2">
+              At Trafford Ceylon, we are dedicated to curating an exceptional
+              tea experience that celebrates the heritage and artistry of Ceylon
+              Tea.
+            </p>
+            <p className="text-gray-800 text-[16px]">
+              Sourced from the lush highlands of Sri Lanka, our premium teas are
+              carefully crafted to capture the intricate nuances of flavor and
+              aroma. Beyond a beverage, we offer a journey of discovery,
+              inviting tea enthusiasts to savor the rich cultural tapestry and
+              natural beauty that inspires our craft.
             </p>
           </div>
         </div>
