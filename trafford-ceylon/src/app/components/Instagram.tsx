@@ -91,6 +91,18 @@ export default function InstagramGridSlider() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
+  const handleNextImage = () => {
+    const currentIndex = images.findIndex((img) => img === selectedImage);
+    const nextIndex = (currentIndex + 1) % images.length;
+    setSelectedImage(images[nextIndex]);
+  };
+
+  const handlePrevImage = () => {
+    const currentIndex = images.findIndex((img) => img === selectedImage);
+    const prevIndex = (currentIndex - 1 + images.length) % images.length;
+    setSelectedImage(images[prevIndex]);
+  };
+
   return (
     <section className="bg-white py-16 px-4 sm:px-6 lg:px-10 font-[Times]">
       <div className="max-w-7xl mx-auto text-center">
@@ -117,6 +129,8 @@ export default function InstagramGridSlider() {
                   alt={`Instagram ${i + 1}`}
                   fill
                   className="object-cover cursor-pointer"
+                  title="Click to view"
+                  loading="lazy"
                   onClick={() => {
                     setSelectedImage(src);
                     setIsModalOpen(true);
@@ -158,10 +172,10 @@ export default function InstagramGridSlider() {
           >
             {/* Instagram-style Top Bar */}
             <div className="flex justify-between items-center px-4 pb-4 ">
-              <a  href="https://www.instagram.com/traffordceylon">
-              <span className="font-semibold text-sm tracking-tight text-black">
-                traffordceylon
-              </span>
+              <a href="https://www.instagram.com/traffordceylon">
+                <span className="font-semibold text-sm tracking-tight text-black">
+                  traffordceylon
+                </span>
               </a>
               <div className="flex items-center gap-2">
                 <a
@@ -171,7 +185,7 @@ export default function InstagramGridSlider() {
                   className="text-sm font-semibold text-blue-500 hover:underline"
                 >
                   Follow
-                </a >
+                </a>
                 <a
                   href="https://www.instagram.com"
                   target="_blank"
@@ -179,28 +193,28 @@ export default function InstagramGridSlider() {
                   className="inline-flex"
                 >
                   <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth={1.5}
-                  stroke="currentColor"
-                  className="w-5 h-5"
-                  >
-                  <rect
-                    x="2"
-                    y="2"
-                    width="20"
-                    height="20"
-                    rx="5"
-                    stroke="currentColor"
-                  />
-                  <path
-                    d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
+                    xmlns="http://www.w3.org/2000/svg"
                     fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth={1.5}
                     stroke="currentColor"
-                    strokeWidth="1.5"
-                  />
-                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+                    className="w-5 h-5"
+                  >
+                    <rect
+                      x="2"
+                      y="2"
+                      width="20"
+                      height="20"
+                      rx="5"
+                      stroke="currentColor"
+                    />
+                    <path
+                      d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                    />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
                   </svg>
                 </a>
               </div>
@@ -221,8 +235,7 @@ export default function InstagramGridSlider() {
             </button> */}
             <div className="flex gap-3 items-center justify-center mt-4">
               <button
-                // onClick={() => prevProduct && goToProduct(prevProduct.id)}
-                // disabled={!prevProduct}
+                onClick={handlePrevImage}
                 className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition disabled:opacity-40"
               >
                 <svg
@@ -241,8 +254,7 @@ export default function InstagramGridSlider() {
                 </svg>
               </button>
               <button
-                // onClick={() => nextProduct && goToProduct(nextProduct.id)}
-                // disabled={!nextProduct}
+                onClick={handleNextImage}
                 className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition disabled:opacity-40"
               >
                 <svg
