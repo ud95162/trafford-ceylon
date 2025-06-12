@@ -39,7 +39,84 @@ export default function ContactUS() {
       </section>
 
       <section className="w-full px-6 md:px-12 lg:px-24 pt-4 pb-12 bg-white font-[Times] text-center md:text-left">
-        <div className="flex flex-col lg:flex-row gap-10">
+        {/* tab and mobile column */}
+        <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-y-12 gap-x-16 text-md text-black lg:hidden md:pl-24">
+          {/* Column 1: More Info */}
+          <div className="border-r border-gray-200 pr-4">
+            <h6 className="text-lg font-bold uppercase text-[#3A6802] mb-4">
+              More Information
+            </h6>
+            <ul className="space-y-2 text-md text-black">
+              <li>
+                <a href="#" className="hover:underline">
+                  FAQ
+                </a>
+              </li>
+              <li>
+                <a href="#" className="hover:underline">
+                  Cookie Policy
+                </a>
+              </li>
+              <li>
+                <a href="#" className="hover:underline">
+                  Privacy Policy
+                </a>
+              </li>
+              <li>
+                <a href="/wholesale" className="hover:underline">
+                  Wholesale
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 2: Mobile + WhatsApp */}
+          <div>
+            <h6 className="text-[#3A6802] font-bold uppercase mb-2 text-lg">
+              Mobile
+            </h6>
+            <p>+94 70 722 5955</p>
+            <p>+94 70 733 5955</p>
+            <h6 className="text-[#3A6802] font-bold uppercase mt-6 mb-2 text-lg">
+              WhatsApp
+            </h6>
+            <p>+94 70 366 0278</p>
+          </div>
+
+          {/* Column 3: Email + Office */}
+          <div>
+            <h6 className="text-[#3A6802] font-bold uppercase mb-2 text-lg">
+              Email
+            </h6>
+            <p>wholesale@traffordceylon.com</p>
+            <p>info@traffordceylon.com</p>
+            <h6 className="text-[#3A6802] font-bold uppercase mt-6 mb-2 text-lg">
+              Office
+            </h6>
+            <p>+1 562 615 5561</p>
+            <p>1800 322 0616</p>
+            <p>1800 322 0616</p>
+          </div>
+
+          {/* Column 4: Address */}
+          <div>
+            <h6 className="text-[#3A6802] font-bold mb-2 text-lg">
+              Trafford Ceylon Inc
+            </h6>
+            <p>167 Madison Avenue</p>
+            <p>New York NY 10016</p>
+            <p>United States</p>
+            <h6 className="text-[#3A6802] font-bold mt-6 mb-2 text-lg">
+              Trafford Ceylon Pvt. Ltd
+            </h6>
+            <p>85 Sri Dhammdara Road</p>
+            <p>Ratmalana 10390</p>
+            <p>Sri Lanka</p>
+          </div>
+        </div>
+
+        {/* Desktop Layout */}
+        <div className="hidden lg:flex flex-col lg:flex-row gap-10">
           {/* Left: More Information */}
           <div className="w-full lg:w-1/5 border-r border-gray-200 pr-4">
             <h6 className="text-lg font-bold uppercase text-[#3A6802] mb-4">
@@ -70,7 +147,7 @@ export default function ContactUS() {
           </div>
 
           {/* Right: Contact Info in 3 parts */}
-          <div className="w-full lg:w-2/3 grid md:pl-16 grid-cols-1 md:grid-cols-3 gap-10 text-md text-black ">
+          <div className="w-full lg:w-2/3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 text-md text-black md:pl-16 ">
             {/* Column 1: Phone & WhatsApp */}
             <div>
               <h6 className="text-[#3A6802] font-bold uppercase mb-2 text-lg">
