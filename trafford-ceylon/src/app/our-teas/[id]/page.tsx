@@ -476,7 +476,7 @@ export default function ProductPage() {
           {relatedProducts.map((item) => (
             <div
               key={item.id}
-              className="min-w-[300px] max-w-[300px] flex-shrink-0 scroll-snap-align-start border border-yellow-300 rounded-xl p-6 text-center shadow-sm hover:shadow-md transition bg-white"
+              className="min-w-[260px] max-w-[300px] flex-shrink-0 scroll-snap-align-start border border-yellow-300 rounded-xl p-6 text-center shadow-sm hover:shadow-md transition bg-white"
             >
               <Image
                 src={item.image}
