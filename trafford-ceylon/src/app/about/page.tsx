@@ -151,7 +151,7 @@ export default function AboutUS() {
               alt="Our Mission Tea"
               width={320}
               height={540}
-              className="max-w-[260px] h-full rounded-md shadow-md "
+              className="max-w-[260px] w-[260px] md:w-[190px]  h-full md:h-[340px] rounded-md shadow-md"
             />
           </div>
 
@@ -178,9 +178,9 @@ export default function AboutUS() {
               These values guide us as we strive to share the charm of Ceylon
               Tea with enthusiasts worldwide. They serve as the daily reminder
               of our mission - to honor and preserve the extraordinary heritage
-              of Ceylon Tea.&quot; These principles remind us every day of why we do
-              what we do - to celebrate, preserve, and share the unique heritage
-              of Ceylon Tea.
+              of Ceylon Tea.&quot; These principles remind us every day of why
+              we do what we do - to celebrate, preserve, and share the unique
+              heritage of Ceylon Tea.
             </p>
           </div>
         </div>
