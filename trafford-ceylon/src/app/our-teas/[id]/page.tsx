@@ -236,7 +236,7 @@ export default function ProductPage() {
 
       {/* Product Section */}
       <div className="flex flex-col lg:flex-row lg:gap-12">
-        <div className="w-full lg:w-1/3">
+        <div className="relative w-full lg:w-1/3">
           <Image
             src={product.image}
             alt={product.name}
@@ -244,6 +244,20 @@ export default function ProductPage() {
             height={400}
             className="mx-auto"
           />
+          {/* Icon bottom-left */}
+          <div className="absolute bottom-9 left-4 w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center shadow-md cursor-pointer">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="w-6 h-6 text-gray-700"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" strokeWidth={1} fill="none"/>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v8m4-4H8" />
+            </svg>
+          </div>
         </div>
 
         <div className="w-full lg:w-2/3 md:pr-18 items-center md:items-left">
