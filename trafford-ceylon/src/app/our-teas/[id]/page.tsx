@@ -157,31 +157,69 @@ export default function ProductPage() {
   if (!product) return <div>Product not found</div>;
 
   return (
-    <div className="px-6 py-12 lg:px-32 flex flex-col lg:flex-row items-start gap-12 font-[Times]">
-      <div className="w-full lg:w-1/2">
+  <section className="font-[Times] bg-white px-6 py-12 lg:px-12 min-h-screen">
+    {/* Header Navigation */}
+    <div className="flex justify-between items-center mb-12">
+      <button
+        onClick={() => window.history.back()}
+        className="text-md font-bold text-[#3A6802] hover:underline"
+      >
+        &lt; Go Back
+      </button>
+
+      <div className="flex gap-2">
+        <button
+          onClick={() => window.history.back()}
+          className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200"
+        >
+          &lt;
+        </button>
+        <button
+          onClick={() => window.history.forward()}
+          className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200"
+        >
+          &gt;
+        </button>
+      </div>
+    </div>
+
+    {/* Product Section */}
+    <div className="flex flex-col lg:flex-row lg:gap-12">
+      <div className="w-full lg:w-1/3">
         <Image
           src={product.image}
           alt={product.name}
-          width={400}
+          width={600}
           height={400}
           className="mx-auto"
         />
       </div>
-      <div className="w-full lg:w-1/2">
-        <h1 className="text-3xl font-bold text-[#3A6802] mb-2">{product.name}</h1>
-        <p className="text-sm text-[#3A6802] mb-6">({product.description})</p>
-        <p className="text-gray-700 leading-relaxed mb-6">{product.longDescription}</p>
 
-        <ul className="text-sm text-gray-800 space-y-2 mb-6">
+      <div className="w-full lg:w-2/3 md:pr-18 items-center md:items-left">
+        <h1 className="text-3xl font-bold text-[#3A6802] mb-1 lg:mt-6 text-center md:text-left">
+          {product.name}
+        </h1>
+        <p className="text-md text-center lg:text-left lg:pl-60 text-[#3A6802] mb-6">
+          ( {product.description} )
+        </p>
+        <p className="text-gray-700 text-justify mb-10 leading-relaxed">
+          {product.longDescription}
+        </p>
+
+        <ul className="text-md text-gray-800 space-y-2 mb-6  ">
           <li><strong>Ingredients:</strong> {product.details.ingredients}</li>
           <li><strong>Weight:</strong> {product.details.weight}</li>
           <li>{product.details.note}</li>
         </ul>
 
-        <button className="bg-[#3A6802] text-white px-6 py-2 rounded-full">
-          Contact Us
-        </button>
+        <div className="flex justify-center md:justify-end">
+          <button className="bg-[#3A6802] text-white px-6 py-2 rounded-full hover:bg-[#2c5000] transition">
+            Contact Us
+          </button>
+        </div>
       </div>
     </div>
-  );
+  </section>
+);
+
 }
