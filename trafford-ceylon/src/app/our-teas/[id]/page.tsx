@@ -17,6 +17,10 @@ const products = [
       weight: "40 g (20 x 2 g)",
       note: "Also Available in 25 Tea Bag Option",
     },
+    flavorProfile:
+      "A full-bodied, brisk and malty cup with a bold black tea flavor. Rich aroma, ideal with milk.",
+    packaging:
+      "20 tea bags packed in foil pouches for freshness. Each carton holds 20x2g tea bags."
   },
   {
     id: "earl-gray",
@@ -30,6 +34,10 @@ const products = [
       weight: "40 g (20 x 2 g)",
       note: "Also Available in 25 Tea Bag Option",
     },
+    flavorProfile:
+      "Smooth and elegant with the fragrant citrus flavor of bergamot. Lightly aromatic and floral.",
+    packaging:
+      "Individually wrapped tea bags in a 20-count box. Hygienic foil wrap maintains aroma."
   },
   {
     id: "bop-fannings",
@@ -43,6 +51,10 @@ const products = [
       weight: "40 g (20 x 2 g)",
       note: "Also Available in 25 Tea Bag Option",
     },
+    flavorProfile:
+      "Bold, robust and intense with a quick brewing time. Full-bodied with a strong astringent finish.",
+    packaging:
+      "Premium tea bags in moisture-resistant packaging. 20 individually sealed bags for optimal freshness."
   },
   {
     id: "earl-gray-25",
@@ -56,6 +68,10 @@ const products = [
       weight: "50 g (25 x 2 g)",
       note: "Also Available in 20 Tea Bag Option",
     },
+    flavorProfile:
+      "Classic Earl Gray with enhanced bergamot oil for a more pronounced citrus flavor. Aromatic and refreshing.",
+    packaging:
+      "Economy pack with 25 tea bags in protective foil wrapping. Larger box format for frequent tea drinkers."
   },
   {
     id: "english-breakfast-25",
@@ -69,6 +85,10 @@ const products = [
       weight: "50 g (25 x 2 g)",
       note: "Also Available in 20 Tea Bag Option",
     },
+    flavorProfile:
+      "Traditional morning blend with full-bodied strength and malty undertones. Perfect wake-up tea.",
+    packaging:
+      "Value pack containing 25 individually wrapped tea bags. Sturdy cardboard box with easy-open design."
   },
   {
     id: "bop-fannings-25",
@@ -82,6 +102,10 @@ const products = [
       weight: "50 g (25 x 2 g)",
       note: "Also Available in 20 Tea Bag Option",
     },
+    flavorProfile:
+      "Extra strong and brisk with rapid brewing characteristics. Rich, dark liquor with powerful tea flavor.",
+    packaging:
+      "Bulk pack of 25 premium tea bags. Double-sealed packaging ensures maximum flavor retention."
   },
   {
     id: "lemon-ginger-25",
@@ -95,6 +119,10 @@ const products = [
       weight: "50 g (25 x 2 g)",
       note: "Also Available in 20 Tea Bag Option",
     },
+    flavorProfile:
+      "Zesty lemon with warming ginger spice. Refreshing citrus notes balanced with gentle heat and aromatic herbs.",
+    packaging:
+      "Herbal tea bags in airtight foil sachets. 25-count box with vibrant design reflecting natural ingredients."
   },
   {
     id: "irish-breakfast-25",
@@ -102,12 +130,16 @@ const products = [
     description: "25 Tea Bags",
     image: "/tea8.png",
     longDescription:
-      "A richer and maltier blend than English Breakfast. Bold and energizing, it’s a favorite for strong tea enthusiasts.",
+      "A richer and maltier blend than English Breakfast. Bold and energizing, it's a favorite for strong tea enthusiasts.",
     details: {
       ingredients: "Ceylon and Assam Black Tea Blend",
       weight: "50 g (25 x 2 g)",
       note: "Also Available in 20 Tea Bag Option",
     },
+    flavorProfile:
+      "Rich, malty and robust with stronger character than English Breakfast. Deep copper color with hearty flavor.",
+    packaging:
+      "Premium blend in 25 individually wrapped tea bags. Traditional Irish-themed packaging with quality seal."
   },
   {
     id: "cardamom-cinnamon-chai-25",
@@ -121,6 +153,10 @@ const products = [
       weight: "50 g (25 x 2 g)",
       note: "Also Available in 20 Tea Bag Option",
     },
+    flavorProfile:
+      "Warm spices with sweet cinnamon and exotic cardamom. Aromatic chai blend with authentic Indian flavors.",
+    packaging:
+      "Spice-infused tea bags in protective wrapping. 25-count chai box with traditional spice artwork design."
   },
   {
     id: "lemon-ginger",
@@ -134,6 +170,10 @@ const products = [
       weight: "40 g (20 x 2 g)",
       note: "Also Available in 25 Tea Bag Option",
     },
+    flavorProfile:
+      "Natural ginger root warmth with bright lemon peel freshness. Cleansing and digestive with citrus finish.",
+    packaging:
+      "Compact 20-bag box with natural ingredient imagery. Individual foil wraps preserve essential oils."
   },
   {
     id: "irish-breakfast",
@@ -147,6 +187,10 @@ const products = [
       weight: "40 g (20 x 2 g)",
       note: "Also Available in 25 Tea Bag Option",
     },
+    flavorProfile:
+      "Bold Assam strength with Ceylon smoothness. Malty, full-bodied with excellent morning vigor.",
+    packaging:
+      "Standard 20-count box with heritage Irish breakfast design. Quality tea bags in moisture-proof wrapping."
   },
   {
     id: "cardamom-cinnamon-chai",
@@ -160,8 +204,13 @@ const products = [
       weight: "40 g (20 x 2 g)",
       note: "Also Available in 25 Tea Bag Option",
     },
+    flavorProfile:
+      "Authentic chai spices with Ceylon black tea base. Warming cardamom and sweet cinnamon create perfect balance.",
+    packaging:
+      "Traditional chai packaging with 20 spice-blend tea bags. Aromatic seal maintains authentic spice fragrance."
   },
 ];
+
 
 export default function ProductPage() {
   const params = useParams();
@@ -180,12 +229,16 @@ export default function ProductPage() {
     router.push(`/our-teas/${id}`);
   };
 
+  
+const [flavorProfileOpen, setFlavorProfileOpen] = useState(false);
+const [packagingOpen, setPackagingOpen] = useState(false);
+
   if (!product) return <div>Product not found</div>;
 
   return (
-    <section className="font-[Times] bg-white px-8 py-12 lg:px-15 min-h-screen">
+    <section className="font-[Times] bg-white px-8 pt-5 pb-12 lg:px-15 min-h-screen">
       {/* Header Navigation */}
-      <div className="flex justify-between items-center mb-12">
+      <div className="flex justify-between items-center mb-2">
         <button
           onClick={() => window.history.back()}
           className="text-md font-bold text-[#3A6802] hover:underline"
@@ -238,7 +291,7 @@ export default function ProductPage() {
       </div>
 
       {/* Product Section */}
-      <div className="flex flex-col lg:flex-row lg:gap-12">
+      <div className="flex flex-col lg:flex-row lg:gap-12 pb-5 ">
         <div
           className="relative w-full lg:w-1/3 cursor-pointer"
           onClick={() => setIsModalOpen(true)}
@@ -284,7 +337,7 @@ export default function ProductPage() {
           </div>
         </div>
 
-        <div className="w-full lg:w-2/3 md:pr-18 items-center md:items-left">
+        <div className="w-full lg:w-2/3  md:px-6 lg:pr-18 items-center md:items-left">
           <h1 className="text-3xl sm:text-5xl lg:text-4xl font-bold text-[#3A6802] mb-1 lg:mt-6 text-center md:text-left">
             {product.name}
           </h1>
@@ -312,6 +365,76 @@ export default function ProductPage() {
           </div>
         </div>
       </div>
+
+      {/* Description Section */}
+      <div className="mt-0 md:px-8 lg:px-24 border-t border-gray-200 pt-8">
+        <h2 className="text-3xl font-bold text-[#3A6802] mb-4  text-center md:text-left">Description</h2>
+        
+        {/* Flavor Profile Dropdown */}
+        <div className="border border-gray-200 rounded-lg mb-4">
+          <button
+            onClick={() => setFlavorProfileOpen(!flavorProfileOpen)}
+            className="w-full flex items-center justify-between p-4 text-left hover:bg-gray-100"
+          >
+            <span className="font-medium text-gray-800">FLAVOR PROFILE</span>
+            <svg
+              className={`w-5 h-5 text-gray-500 transition-transform ${
+                flavorProfileOpen ? 'rotate-180' : ''
+              }`}
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M19 9l-7 7-7-7"
+              />
+            </svg>
+          </button>
+          {flavorProfileOpen && (
+            <div className="px-4 pb-4">
+              <p className="text-gray-700 leading-relaxed">
+                {product.flavorProfile}
+              </p>
+            </div>
+          )}
+        </div>
+
+        {/* Packaging and Loadability Dropdown */}
+        <div className="border border-gray-200 rounded-lg">
+          <button
+            onClick={() => setPackagingOpen(!packagingOpen)}
+            className="w-full flex items-center justify-between p-4 text-left hover:bg-gray-50"
+          >
+            <span className="font-medium text-gray-800">PACKAGING AND LOADABILITY</span>
+            <svg
+              className={`w-5 h-5 text-gray-500 transition-transform ${
+                packagingOpen ? 'rotate-180' : ''
+              }`}
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M19 9l-7 7-7-7"
+              />
+            </svg>
+          </button>
+          {packagingOpen && (
+            <div className="px-4 pb-4">
+              <p className="text-gray-700 leading-relaxed">
+                {product.packaging}
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+
       {/* Modal */}
       {isModalOpen && (
         <div
