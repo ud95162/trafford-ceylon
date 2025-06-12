@@ -41,3 +41,18 @@ p, input, textarea, select, button, li {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+.custom-dashed {
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  border-bottom-style: solid; 
+  border-bottom-width: 2px;
+  border-bottom-color: transparent; 
+  border-image: repeating-linear-gradient(
+    to right,
+    #d1dbd6 0 16px,
+    transparent 6px 28px
+  ) 100% 1;
+}
+

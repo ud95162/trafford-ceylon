@@ -108,20 +108,20 @@ export default function AboutUS() {
 
       {/* Content Image section */}
       <section className="px-6 md:px-12 lg:px-30 lg:pl-55 pb-12 border-b border-gray-300 font-[Times]">
-        <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8 lg:gap-0">
+        <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8 lg:gap-8 border-b custom-dashed  pb-4">
           {/* Left Image */}
-          <div className="w-full md:w-1/3 flex justify-center">
+          <div className="w-full md:w-1/4 flex justify-center ">
             <Image
               src="/about1.png"
               alt="Our Mission Tea"
               width={320}
               height={240}
-              className="max-w-[260px] h-auto rounded-md shadow-md"
+              className="max-w-[260px] h-auto rounded-md shadow-md "
             />
           </div>
 
           {/* Right Text */}
-          <div className="w-full lg:w-2/3 text-justify">
+          <div className="w-full text-justify">
             <h2 className="text-xl md:text-3xl font-bold text-[#3A6802] lg:mb-14 mb-4 text-center md:text-left">
               Our Mission
             </h2>
