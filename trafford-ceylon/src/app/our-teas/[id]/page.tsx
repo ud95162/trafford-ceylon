@@ -378,11 +378,14 @@ export default function ProductPage() {
             <li>{product.details.note}</li>
           </ul>
 
-          <div className="flex justify-center md:justify-end">
-            <button className="bg-[#3A6802] text-white px-6 py-2 rounded-full hover:bg-[#2c5000] transition">
+            <div className="flex justify-center md:justify-end">
+            <a
+              href="/contact-us"
+              className="bg-[#3A6802] text-white px-6 py-2 rounded-full hover:bg-[#2c5000] transition"
+            >
               Contact Us
-            </button>
-          </div>
+            </a>
+            </div>
         </div>
       </div>
 
