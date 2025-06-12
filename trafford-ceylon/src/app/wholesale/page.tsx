@@ -66,7 +66,7 @@ export default function WholesaleIntro() {
         </div>
 
         {/* Image Section */}
-        <div className="w-full lg:w-1/3 lg:px-12 hidden lg:block">
+        <div className="w-full lg:w-1/3 lg:px-13 hidden lg:block">
           <Image
             src="/wholesalePagelmg.png"
             alt="Tea sachets and cup"

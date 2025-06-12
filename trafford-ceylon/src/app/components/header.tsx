@@ -12,7 +12,7 @@ const navigationLinks = [
   { name: "Our Teas", href: "/our-teas" },
   { name: "Wholesale", href: "/wholesale" },
   { name: "About Us", href: "/about" },
-  { name: "Contact Us", href: "/contact" },
+  { name: "Contact Us", href: "/contact-us" },
 ];
 
 export default function Header() {
@@ -192,6 +192,8 @@ export default function Header() {
                         ? "/our-teas"
                         : item === "Wholesale"
                         ? "/wholesale"
+                        : item === "Contact Us"
+                        ? "/contact-us"
                         : "#"
                     }
                     className={`hover:underline underline-offset-8 transition-all duration-300 ${
