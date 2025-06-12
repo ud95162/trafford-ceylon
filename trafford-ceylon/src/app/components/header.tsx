@@ -193,7 +193,7 @@ export default function Header() {
                         : item === "Wholesale"
                         ? "/wholesale"
                         : item === "Contact Us"
-                        ? "/contact-us"
+                        ? "/contact-us" 
                         : "#"
                     }
                     className={`hover:underline underline-offset-8 transition-all duration-300 ${

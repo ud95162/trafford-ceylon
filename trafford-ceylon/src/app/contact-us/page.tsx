@@ -27,13 +27,98 @@ export default function ContactUS() {
           Get in Touch with Trafford Ceylon
         </h2>
         <p className="text-gray-800 text-base md:text-lg leading-relaxed mb-6 text-justify">
-          If you have any questions, comments, or suggestions regarding our wholesale tea products,
-          whether for bulk or packaged orders, please don&apos;t hesitate to reach out to us through the
-          contact form. Alternatively, you can also connect with us via phone or email.
+          If you have any questions, comments, or suggestions regarding our
+          wholesale tea products, whether for bulk or packaged orders, please
+          don&apos;t hesitate to reach out to us through the contact form.
+          Alternatively, you can also connect with us via phone or email.
         </p>
         <p className="text-gray-800 text-base md:text-lg">
-          Thank you for choosing our tea company, and we look forward to assisting you soon!
+          Thank you for choosing our tea company, and we look forward to
+          assisting you soon!
         </p>
+      </section>
+
+      <section className="w-full px-6 md:px-12 lg:px-24 pt-4 pb-12 bg-white font-[Times] text-center md:text-left">
+        <div className="flex flex-col lg:flex-row gap-10">
+          {/* Left: More Information */}
+          <div className="w-full lg:w-1/5 border-r border-gray-200 pr-4">
+            <h6 className="text-lg font-bold uppercase text-[#3A6802] mb-4">
+              More Information
+            </h6>
+            <ul className="space-y-2 text-md text-black">
+              <li>
+                <a href="#" className="hover:underline">
+                  FAQ
+                </a>
+              </li>
+              <li>
+                <a href="#" className="hover:underline">
+                  Cookie Policy
+                </a>
+              </li>
+              <li>
+                <a href="#" className="hover:underline">
+                  Privacy Policy
+                </a>
+              </li>
+              <li>
+                <a href="/wholesale" className="hover:underline">
+                  Wholesale
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Right: Contact Info in 3 parts */}
+          <div className="w-full lg:w-2/3 grid md:pl-16 grid-cols-1 md:grid-cols-3 gap-10 text-md text-black ">
+            {/* Column 1: Phone & WhatsApp */}
+            <div>
+              <h6 className="text-[#3A6802] font-bold uppercase mb-2 text-lg">
+                Mobile
+              </h6>
+              <p>+94 70 722 5955</p>
+              <p>+94 70 733 5955</p>
+
+              <h6 className="text-[#3A6802] font-bold uppercase mt-6 mb-2 text-lg">
+                WhatsApp
+              </h6>
+              <p>+94 70 366 0278</p>
+            </div>
+
+            {/* Column 2: Email & Office */}
+            <div>
+              <h6 className="text-[#3A6802] font-bold uppercase mb-2 text-lg">
+                Email
+              </h6>
+              <p>wholesale@traffordceylon.com</p>
+              <p>info@traffordceylon.com</p>
+
+              <h6 className="text-[#3A6802] font-bold uppercase mt-6 mb-2 text-lg">
+                Office
+              </h6>
+              <p>+1 562 615 5561</p>
+              <p>1800 322 0616</p>
+              <p>1800 322 0616</p>
+            </div>
+
+            {/* Column 3: Addresses */}
+            <div>
+              <h6 className="text-[#3A6802] font-bold mb-2 text-lg">
+                Trafford Ceylon Inc
+              </h6>
+              <p>167 Madison Avenue</p>
+              <p>New York NY 10016</p>
+              <p>United States</p>
+
+              <h6 className="text-[#3A6802] font-bold mt-6 mb-2 text-lg">
+                Trafford Ceylon Pvt. Ltd
+              </h6>
+              <p>85 Sri Dhammdara Road</p>
+              <p>Ratmalana 10390</p>
+              <p>Sri Lanka</p>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
   );

@@ -57,7 +57,7 @@ export default function WholesaleIntro() {
               Learn More
             </button>
             <button
-              onClick={() => router.push("/contact")}
+              onClick={() => router.push("/contact-us")}
               className="bg-[#3A6802] text-white px-6 py-2 border-3 border-[#3A6802] rounded-full hover:text-[#2c5000] hover:bg-white transition font-medium"
             >
               Inquire
