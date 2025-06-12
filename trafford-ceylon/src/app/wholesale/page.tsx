@@ -7,12 +7,13 @@ export default function WholesaleIntro() {
 
   return (
     <section className="px-8 md:px-12 lg:px-24 py-16 bg-white font-[Times]">
-      <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#3A6802] mb-10 text-center">
+      <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#3A6802] mb-14 text-center">
         WELCOME TO OUR WORLD OF TEA!
       </h2>
+
       <div className="flex flex-col lg:flex-row items-center gap-10">
-        {/* Image for mobile, tab */}
-        <div className="flex-1 lg:hidden">
+         {/* Image Section */}
+        <div className="w-full lg:hidden px-12 ">
           <Image
             src="/wholesalePagelmg.png"
             alt="Tea sachets and cup"
@@ -22,8 +23,8 @@ export default function WholesaleIntro() {
           />
         </div>
         {/* Text Section */}
-        <div className="flex-1 text-center lg:text-left">
-          <p className="text-gray-700 mb-6 text-base md:text-lg leading-relaxed text-justify">
+        <div className="w-full lg:w-2/3 text-center lg:text-left">
+          <p className="text-gray-700 mb-6 text-md sm:text-[19px] leading-relaxed text-justify">
             As a wholesale tea supplier of premium pure Ceylon tea, Trafford
             Ceylon Pvt. Ltd., based in Sri Lanka, partners with our U.S.-based
             counterpart, Trafford Ceylon Inc., to export and import the finest
@@ -36,18 +37,18 @@ export default function WholesaleIntro() {
             tea partner that you can count on for an unparalleled tea
             experience.
           </p>
-          <p className="text-gray-800 font-medium mt-8">
+
+          <p className="text-gray-800 font-medium mt-12">
             Contact us at{" "}
             <a
               href="mailto:wholesale@traffordceylon.com"
-              className="font-bold cursor-pointer "
+              className="font-bold cursor-pointer"
             >
               wholesale@traffordceylon.com
             </a>{" "}
             for a rewarding longterm partnership.
           </p>
 
-          {/* Buttons */}
           <div className="mt-6 flex flex-wrap gap-4 justify-center lg:justify-end">
             <button
               onClick={() => router.push("/learn-more")}
@@ -63,8 +64,9 @@ export default function WholesaleIntro() {
             </button>
           </div>
         </div>
-        {/* Image */}
-        <div className="flex-1 hidden lg:block">
+
+        {/* Image Section */}
+        <div className="w-full lg:w-1/3 lg:px-12 hidden lg:block">
           <Image
             src="/wholesalePagelmg.png"
             alt="Tea sachets and cup"
