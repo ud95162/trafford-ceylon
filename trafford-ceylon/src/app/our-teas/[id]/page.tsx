@@ -1,0 +1,187 @@
+"use client";
+
+import { useParams } from "next/navigation";
+import Image from "next/image";
+
+const products = [ 
+  {
+    id: "english-breakfast",
+    name: "English Breakfast",
+    description: "20 Tea Bags",
+    image: "/tea1.png",
+    longDescription: "English Breakfast Tea is a non-flavored black tea blend preferred by traditional tea drinkers. It is the most popular blended tea in the tea culture and is made from a blend of black teas. As a result, it tends to be stronger than herbal tea and green tea.",
+    details: {
+      ingredients: "100% Pure Ceylon Black Tea",
+      weight: "40 g (20 x 2 g)",
+      note: "Also Available in 25 Tea Bag Option",
+    },
+  },
+  {
+    id: "earl-gray",
+    name: "Earl Gray",
+    description: "20 Tea Bags",
+    image: "/tea2.png",
+    longDescription: "A refined blend of premium Ceylon black tea with natural bergamot flavor. Perfectly balanced to create a citrusy and floral aroma.",
+    details: {
+      ingredients: "Ceylon Black Tea, Bergamot Extract",
+      weight: "40 g (20 x 2 g)",
+      note: "Also Available in 25 Tea Bag Option",
+    },
+  },
+  {
+    id: "bop-fannings",
+    name: "BOP Fannings",
+    description: "20 Tea Bags",
+    image: "/tea3.png",
+    longDescription: "A strong and brisk tea ideal for those who love a robust cup. BOP Fannings brews quickly and delivers full-bodied flavor.",
+    details: {
+      ingredients: "Broken Orange Pekoe Fannings Black Tea",
+      weight: "40 g (20 x 2 g)",
+      note: "Also Available in 25 Tea Bag Option",
+    },
+  },
+  {
+    id: "earl-gray-25",
+    name: "Earl Gray",
+    description: "25 Tea Bags",
+    image: "/tea4.png",
+    longDescription: "A stronger serving of our classic Earl Gray for those who want a longer lasting citrusy tea experience.",
+    details: {
+      ingredients: "Ceylon Black Tea, Bergamot Oil",
+      weight: "50 g (25 x 2 g)",
+      note: "Also Available in 20 Tea Bag Option",
+    },
+  },
+  {
+    id: "english-breakfast-25",
+    name: "English Breakfast",
+    description: "25 Tea Bags",
+    image: "/tea5.png",
+    longDescription: "The same bold and brisk blend in a larger pack. Ideal for daily morning tea lovers.",
+    details: {
+      ingredients: "100% Pure Ceylon Black Tea",
+      weight: "50 g (25 x 2 g)",
+      note: "Also Available in 20 Tea Bag Option",
+    },
+  },
+  {
+    id: "bop-fannings-25",
+    name: "BOP Fannings",
+    description: "25 Tea Bags",
+    image: "/tea6.png",
+    longDescription: "Enjoy a strong cup with every brew, perfect for those who prefer a quick, intense tea flavor.",
+    details: {
+      ingredients: "Premium BOP Fannings Ceylon Tea",
+      weight: "50 g (25 x 2 g)",
+      note: "Also Available in 20 Tea Bag Option",
+    },
+  },
+  {
+    id: "lemon-ginger-25",
+    name: "Lemon & Ginger",
+    description: "25 Tea Bags",
+    image: "/tea7.png",
+    longDescription: "A warming and invigorating herbal blend of natural lemon and ginger. Ideal for relaxation and digestion.",
+    details: {
+      ingredients: "Lemongrass, Ginger, Natural Flavors",
+      weight: "50 g (25 x 2 g)",
+      note: "Also Available in 20 Tea Bag Option",
+    },
+  },
+  {
+    id: "irish-breakfast-25",
+    name: "Irish Breakfast",
+    description: "25 Tea Bags",
+    image: "/tea8.png",
+    longDescription: "A richer and maltier blend than English Breakfast. Bold and energizing, it’s a favorite for strong tea enthusiasts.",
+    details: {
+      ingredients: "Ceylon and Assam Black Tea Blend",
+      weight: "50 g (25 x 2 g)",
+      note: "Also Available in 20 Tea Bag Option",
+    },
+  },
+  {
+    id: "cardamom-cinnamon-chai-25",
+    name: "Cardamom & Cinnamon Chai",
+    description: "25 Tea Bags",
+    image: "/tea9.png",
+    longDescription: "A spiced tea blend with aromatic cardamom and sweet cinnamon. Perfect with or without milk.",
+    details: {
+      ingredients: "Black Tea, Cinnamon, Cardamom",
+      weight: "50 g (25 x 2 g)",
+      note: "Also Available in 20 Tea Bag Option",
+    },
+  },
+  {
+    id: "lemon-ginger",
+    name: "Lemon & Ginger",
+    description: "20 Tea Bags",
+    image: "/tea10.png",
+    longDescription: "A smaller pack of our revitalizing lemon and ginger tea. Ideal for after-meal freshness.",
+    details: {
+      ingredients: "Ginger Root, Lemon Peel",
+      weight: "40 g (20 x 2 g)",
+      note: "Also Available in 25 Tea Bag Option",
+    },
+  },
+  {
+    id: "irish-breakfast",
+    name: "Irish Breakfast",
+    description: "20 Tea Bags",
+    image: "/tea11.png",
+    longDescription: "A compact pack for daily use. Bold, malty and satisfying.",
+    details: {
+      ingredients: "Strong Assam and Ceylon Tea",
+      weight: "40 g (20 x 2 g)",
+      note: "Also Available in 25 Tea Bag Option",
+    },
+  },
+  {
+    id: "cardamom-cinnamon-chai",
+    name: "Cardamom & Cinnamon Chai",
+    description: "20 Tea Bags",
+    image: "/tea12.png",
+    longDescription: "Same flavorful chai with a warm spice blend, now in a 20-bag format.",
+    details: {
+      ingredients: "Ceylon Black Tea, Cardamom, Cinnamon",
+      weight: "40 g (20 x 2 g)",
+      note: "Also Available in 25 Tea Bag Option",
+    },
+  }
+];
+
+export default function ProductPage() {
+  const params = useParams(); // ✅ safe async access
+  const product = products.find((p) => p.id === params?.id);
+
+  if (!product) return <div>Product not found</div>;
+
+  return (
+    <div className="px-6 py-12 lg:px-32 flex flex-col lg:flex-row items-start gap-12 font-[Times]">
+      <div className="w-full lg:w-1/2">
+        <Image
+          src={product.image}
+          alt={product.name}
+          width={400}
+          height={400}
+          className="mx-auto"
+        />
+      </div>
+      <div className="w-full lg:w-1/2">
+        <h1 className="text-3xl font-bold text-[#3A6802] mb-2">{product.name}</h1>
+        <p className="text-sm text-[#3A6802] mb-6">({product.description})</p>
+        <p className="text-gray-700 leading-relaxed mb-6">{product.longDescription}</p>
+
+        <ul className="text-sm text-gray-800 space-y-2 mb-6">
+          <li><strong>Ingredients:</strong> {product.details.ingredients}</li>
+          <li><strong>Weight:</strong> {product.details.weight}</li>
+          <li>{product.details.note}</li>
+        </ul>
+
+        <button className="bg-[#3A6802] text-white px-6 py-2 rounded-full">
+          Contact Us
+        </button>
+      </div>
+    </div>
+  );
+}
