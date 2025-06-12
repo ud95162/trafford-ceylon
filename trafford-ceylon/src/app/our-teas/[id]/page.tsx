@@ -1,15 +1,16 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
 
-const products = [ 
+const products = [
   {
     id: "english-breakfast",
     name: "English Breakfast",
     description: "20 Tea Bags",
     image: "/tea1.png",
-    longDescription: "English Breakfast Tea is a non-flavored black tea blend preferred by traditional tea drinkers. It is the most popular blended tea in the tea culture and is made from a blend of black teas. As a result, it tends to be stronger than herbal tea and green tea.",
+    longDescription:
+      "English Breakfast Tea is a non-flavored black tea blend preferred by traditional tea drinkers. It is the most popular blended tea in the tea culture and is made from a blend of black teas. As a result, it tends to be stronger than herbal tea and green tea.",
     details: {
       ingredients: "100% Pure Ceylon Black Tea",
       weight: "40 g (20 x 2 g)",
@@ -21,7 +22,8 @@ const products = [
     name: "Earl Gray",
     description: "20 Tea Bags",
     image: "/tea2.png",
-    longDescription: "A refined blend of premium Ceylon black tea with natural bergamot flavor. Perfectly balanced to create a citrusy and floral aroma.",
+    longDescription:
+      "A refined blend of premium Ceylon black tea with natural bergamot flavor. Perfectly balanced to create a citrusy and floral aroma.",
     details: {
       ingredients: "Ceylon Black Tea, Bergamot Extract",
       weight: "40 g (20 x 2 g)",
@@ -33,7 +35,8 @@ const products = [
     name: "BOP Fannings",
     description: "20 Tea Bags",
     image: "/tea3.png",
-    longDescription: "A strong and brisk tea ideal for those who love a robust cup. BOP Fannings brews quickly and delivers full-bodied flavor.",
+    longDescription:
+      "A strong and brisk tea ideal for those who love a robust cup. BOP Fannings brews quickly and delivers full-bodied flavor.",
     details: {
       ingredients: "Broken Orange Pekoe Fannings Black Tea",
       weight: "40 g (20 x 2 g)",
@@ -45,7 +48,8 @@ const products = [
     name: "Earl Gray",
     description: "25 Tea Bags",
     image: "/tea4.png",
-    longDescription: "A stronger serving of our classic Earl Gray for those who want a longer lasting citrusy tea experience.",
+    longDescription:
+      "A stronger serving of our classic Earl Gray for those who want a longer lasting citrusy tea experience.",
     details: {
       ingredients: "Ceylon Black Tea, Bergamot Oil",
       weight: "50 g (25 x 2 g)",
@@ -57,7 +61,8 @@ const products = [
     name: "English Breakfast",
     description: "25 Tea Bags",
     image: "/tea5.png",
-    longDescription: "The same bold and brisk blend in a larger pack. Ideal for daily morning tea lovers.",
+    longDescription:
+      "The same bold and brisk blend in a larger pack. Ideal for daily morning tea lovers.",
     details: {
       ingredients: "100% Pure Ceylon Black Tea",
       weight: "50 g (25 x 2 g)",
@@ -69,7 +74,8 @@ const products = [
     name: "BOP Fannings",
     description: "25 Tea Bags",
     image: "/tea6.png",
-    longDescription: "Enjoy a strong cup with every brew, perfect for those who prefer a quick, intense tea flavor.",
+    longDescription:
+      "Enjoy a strong cup with every brew, perfect for those who prefer a quick, intense tea flavor.",
     details: {
       ingredients: "Premium BOP Fannings Ceylon Tea",
       weight: "50 g (25 x 2 g)",
@@ -81,7 +87,8 @@ const products = [
     name: "Lemon & Ginger",
     description: "25 Tea Bags",
     image: "/tea7.png",
-    longDescription: "A warming and invigorating herbal blend of natural lemon and ginger. Ideal for relaxation and digestion.",
+    longDescription:
+      "A warming and invigorating herbal blend of natural lemon and ginger. Ideal for relaxation and digestion.",
     details: {
       ingredients: "Lemongrass, Ginger, Natural Flavors",
       weight: "50 g (25 x 2 g)",
@@ -93,7 +100,8 @@ const products = [
     name: "Irish Breakfast",
     description: "25 Tea Bags",
     image: "/tea8.png",
-    longDescription: "A richer and maltier blend than English Breakfast. Bold and energizing, it’s a favorite for strong tea enthusiasts.",
+    longDescription:
+      "A richer and maltier blend than English Breakfast. Bold and energizing, it’s a favorite for strong tea enthusiasts.",
     details: {
       ingredients: "Ceylon and Assam Black Tea Blend",
       weight: "50 g (25 x 2 g)",
@@ -105,7 +113,8 @@ const products = [
     name: "Cardamom & Cinnamon Chai",
     description: "25 Tea Bags",
     image: "/tea9.png",
-    longDescription: "A spiced tea blend with aromatic cardamom and sweet cinnamon. Perfect with or without milk.",
+    longDescription:
+      "A spiced tea blend with aromatic cardamom and sweet cinnamon. Perfect with or without milk.",
     details: {
       ingredients: "Black Tea, Cinnamon, Cardamom",
       weight: "50 g (25 x 2 g)",
@@ -117,7 +126,8 @@ const products = [
     name: "Lemon & Ginger",
     description: "20 Tea Bags",
     image: "/tea10.png",
-    longDescription: "A smaller pack of our revitalizing lemon and ginger tea. Ideal for after-meal freshness.",
+    longDescription:
+      "A smaller pack of our revitalizing lemon and ginger tea. Ideal for after-meal freshness.",
     details: {
       ingredients: "Ginger Root, Lemon Peel",
       weight: "40 g (20 x 2 g)",
@@ -129,7 +139,8 @@ const products = [
     name: "Irish Breakfast",
     description: "20 Tea Bags",
     image: "/tea11.png",
-    longDescription: "A compact pack for daily use. Bold, malty and satisfying.",
+    longDescription:
+      "A compact pack for daily use. Bold, malty and satisfying.",
     details: {
       ingredients: "Strong Assam and Ceylon Tea",
       weight: "40 g (20 x 2 g)",
@@ -141,85 +152,102 @@ const products = [
     name: "Cardamom & Cinnamon Chai",
     description: "20 Tea Bags",
     image: "/tea12.png",
-    longDescription: "Same flavorful chai with a warm spice blend, now in a 20-bag format.",
+    longDescription:
+      "Same flavorful chai with a warm spice blend, now in a 20-bag format.",
     details: {
       ingredients: "Ceylon Black Tea, Cardamom, Cinnamon",
       weight: "40 g (20 x 2 g)",
       note: "Also Available in 25 Tea Bag Option",
     },
-  }
+  },
 ];
 
 export default function ProductPage() {
-  const params = useParams(); // ✅ safe async access
+  const params = useParams();
   const product = products.find((p) => p.id === params?.id);
+
+  const currentId = params?.id;
+  const currentIndex = products.findIndex((p) => p.id === currentId);
+  const prevProduct = currentIndex > 0 ? products[currentIndex - 1] : null;
+  const nextProduct =
+    currentIndex < products.length - 1 ? products[currentIndex + 1] : null;
+
+  const router = useRouter();
+  const goToProduct = (id: string) => {
+    router.push(`/our-teas/${id}`);
+  };
 
   if (!product) return <div>Product not found</div>;
 
   return (
-  <section className="font-[Times] bg-white px-6 py-12 lg:px-12 min-h-screen">
-    {/* Header Navigation */}
-    <div className="flex justify-between items-center mb-12">
-      <button
-        onClick={() => window.history.back()}
-        className="text-md font-bold text-[#3A6802] hover:underline"
-      >
-        &lt; Go Back
-      </button>
-
-      <div className="flex gap-2">
+    <section className="font-[Times] bg-white px-6 py-12 lg:px-12 min-h-screen">
+      {/* Header Navigation */}
+      <div className="flex justify-between items-center mb-12">
         <button
           onClick={() => window.history.back()}
-          className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200"
+          className="text-md font-bold text-[#3A6802] hover:underline"
         >
-          &lt;
+          &lt; Go Back
         </button>
-        <button
-          onClick={() => window.history.forward()}
-          className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200"
-        >
-          &gt;
-        </button>
-      </div>
-    </div>
 
-    {/* Product Section */}
-    <div className="flex flex-col lg:flex-row lg:gap-12">
-      <div className="w-full lg:w-1/3">
-        <Image
-          src={product.image}
-          alt={product.name}
-          width={600}
-          height={400}
-          className="mx-auto"
-        />
-      </div>
-
-      <div className="w-full lg:w-2/3 md:pr-18 items-center md:items-left">
-        <h1 className="text-3xl sm:text-5xl lg:text-4xl font-bold text-[#3A6802] mb-1 lg:mt-6 text-center md:text-left">
-          {product.name}
-        </h1>
-        <p className="text-base md:text-2xl lg:text-base text-center lg:text-left lg:pl-60 text-[#3A6802] mb-6">
-          ( {product.description} )
-        </p>
-        <p className="text-gray-700 text-justify mb-10 leading-relaxed text-base md:text-xl lg:text-base">
-          {product.longDescription}
-        </p>
-
-        <ul className=" text-gray-800 space-y-2 mb-6 text-base md:text-xl lg:text-base ">
-          <li><strong>Ingredients:</strong> {product.details.ingredients}</li>
-          <li><strong>Weight:</strong> {product.details.weight}</li>
-          <li>{product.details.note}</li>
-        </ul>
-
-        <div className="flex justify-center md:justify-end">
-          <button className="bg-[#3A6802] text-white px-6 py-2 rounded-full hover:bg-[#2c5000] transition">
-            Contact Us
+        <div className="flex gap-2">
+          <button
+            onClick={() => prevProduct && goToProduct(prevProduct.id)}
+            disabled={!prevProduct}
+            className="w-10 h-10 rounded-full text-[#3A6802] transition flex items-center justify-center text-3xl disabled:opacity-30"
+          >
+            ‹
+          </button>
+          <button
+            onClick={() => nextProduct && goToProduct(nextProduct.id)}
+            disabled={!nextProduct}
+            className="w-10 h-10 rounded-full text-[#3A6802] transition flex items-center justify-center text-3xl disabled:opacity-30"
+          >
+            ›
           </button>
         </div>
       </div>
-    </div>
-  </section>
-);
 
+      {/* Product Section */}
+      <div className="flex flex-col lg:flex-row lg:gap-12">
+        <div className="w-full lg:w-1/3">
+          <Image
+            src={product.image}
+            alt={product.name}
+            width={600}
+            height={400}
+            className="mx-auto"
+          />
+        </div>
+
+        <div className="w-full lg:w-2/3 md:pr-18 items-center md:items-left">
+          <h1 className="text-3xl sm:text-5xl lg:text-4xl font-bold text-[#3A6802] mb-1 lg:mt-6 text-center md:text-left">
+            {product.name}
+          </h1>
+          <p className="text-base md:text-2xl lg:text-base text-center lg:text-left lg:pl-60 text-[#3A6802] mb-6">
+            ( {product.description} )
+          </p>
+          <p className="text-gray-700 text-justify mb-10 leading-relaxed text-base md:text-xl lg:text-base">
+            {product.longDescription}
+          </p>
+
+          <ul className=" text-gray-800 space-y-2 mb-6 text-base md:text-xl lg:text-base ">
+            <li>
+              <strong>Ingredients:</strong> {product.details.ingredients}
+            </li>
+            <li>
+              <strong>Weight:</strong> {product.details.weight}
+            </li>
+            <li>{product.details.note}</li>
+          </ul>
+
+          <div className="flex justify-center md:justify-end">
+            <button className="bg-[#3A6802] text-white px-6 py-2 rounded-full hover:bg-[#2c5000] transition">
+              Contact Us
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
