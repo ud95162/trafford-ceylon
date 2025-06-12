@@ -233,6 +233,12 @@ export default function ProductPage() {
 const [flavorProfileOpen, setFlavorProfileOpen] = useState(false);
 const [packagingOpen, setPackagingOpen] = useState(false);
 
+const relatedProducts = [
+  ...products.slice(currentIndex + 1),
+  ...products.slice(0, currentIndex)
+].filter(p => p.id !== product?.id).slice(0, 14);
+
+
   if (!product) return <div>Product not found</div>;
 
   return (
@@ -434,6 +440,34 @@ const [packagingOpen, setPackagingOpen] = useState(false);
           )}
         </div>
       </div>
+
+       {/* Related Products Section */}
+      {relatedProducts.length > 0 && (
+        <div className="mt-20">
+          <h2 className="text-2xl font-bold text-[#3A6802] mb-8 text-center">Related Products</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {relatedProducts.map((item) => (
+              <div key={item.id} className="border border-yellow-100 rounded-xl p-6 text-center shadow-sm hover:shadow-md transition">
+                <Image
+                  src={item.image}
+                  alt={item.name}
+                  width={200}
+                  height={200}
+                  className="mx-auto mb-4 object-contain"
+                />
+                <h3 className="text-lg font-semibold text-[#3A6802]">{item.name}</h3>
+                <p className="text-sm text-gray-500 mb-3">{item.description}</p>
+                <button
+                  onClick={() => goToProduct(item.id)}
+                  className="bg-[#3A6802] text-white text-sm px-4 py-2 rounded-full hover:bg-[#2c5000]"
+                >
+                  Quick View
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Modal */}
       {isModalOpen && (
