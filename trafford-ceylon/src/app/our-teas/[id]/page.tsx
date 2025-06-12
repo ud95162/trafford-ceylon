@@ -196,17 +196,17 @@ export default function ProductPage() {
       </div>
 
       <div className="w-full lg:w-2/3 md:pr-18 items-center md:items-left">
-        <h1 className="text-3xl font-bold text-[#3A6802] mb-1 lg:mt-6 text-center md:text-left">
+        <h1 className="text-3xl sm:text-5xl lg:text-4xl font-bold text-[#3A6802] mb-1 lg:mt-6 text-center md:text-left">
           {product.name}
         </h1>
-        <p className="text-md text-center lg:text-left lg:pl-60 text-[#3A6802] mb-6">
+        <p className="text-base md:text-2xl lg:text-base text-center lg:text-left lg:pl-60 text-[#3A6802] mb-6">
           ( {product.description} )
         </p>
-        <p className="text-gray-700 text-justify mb-10 leading-relaxed">
+        <p className="text-gray-700 text-justify mb-10 leading-relaxed text-base md:text-xl lg:text-base">
           {product.longDescription}
         </p>
 
-        <ul className="text-md text-gray-800 space-y-2 mb-6  ">
+        <ul className=" text-gray-800 space-y-2 mb-6 text-base md:text-xl lg:text-base ">
           <li><strong>Ingredients:</strong> {product.details.ingredients}</li>
           <li><strong>Weight:</strong> {product.details.weight}</li>
           <li>{product.details.note}</li>
