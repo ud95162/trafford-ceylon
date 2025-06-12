@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 
 const products = [
@@ -238,6 +238,21 @@ export default function ProductPage() {
     .filter((p) => p.id !== product?.id)
     .slice(0, 14);
 
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [activePage, setActivePage] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollX = scrollRef.current?.scrollLeft || 0;
+      const page = Math.round(scrollX / 320); // 320 = card width + gap
+      setActivePage(Math.floor(page / 3));
+    };
+
+    const scrollEl = scrollRef.current;
+    if (scrollEl) scrollEl.addEventListener("scroll", handleScroll);
+    return () => scrollEl?.removeEventListener("scroll", handleScroll);
+  }, []);
+
   if (!product) return <div>Product not found</div>;
 
   return (
@@ -445,94 +460,94 @@ export default function ProductPage() {
       </div>
 
       {/* Related Products section */}
-{relatedProducts.length > 0 && (
-  <div className="mt-20 md:px-8 lg:px-24 relative">
-    <h2 className="text-3xl font-bold text-[#3A6802] mb-8 text-center md:text-left">
-      Related Products
-    </h2>
+      {relatedProducts.length > 0 && (
+        <div className="mt-20 md:px-8 lg:px-24 relative">
+          <h2 className="text-3xl font-bold text-[#3A6802] mb-8 text-center md:text-left">
+            Related Products
+          </h2>
 
-    {/* Scrollable row with arrows */}
-    <div className="relative">
-      {/* Left Arrow */}
-      <button
-        onClick={() =>
-          document
-            .getElementById("relatedScroll")
-            ?.scrollBy({ left: -320, behavior: "smooth" })
-        }
-        className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full text-[#3A6802] text-5xl flex items-center justify-center hover:scale-110 "
-        aria-label="Scroll Left"
-      >
-        ‹
-      </button>
-
-      {/* Scrollable container (padded so arrows sit outside it) */}
-      <div className="mx-12 md:mx-15">
-        <div
-          id="relatedScroll"
-          className="flex  gap-6 lg:gap-22 overflow-x-auto scrollbar-hide scroll-smooth"
-          style={{ scrollSnapType: "x mandatory" }}
-        >
-          {relatedProducts.map((item) => (
-            <div
-              key={item.id}
-              className=" md:min-w-[260px] lg:min-w-[300px] max-w-[300px] flex-shrink-0 scroll-snap-align-start border border-yellow-300 rounded-xl p-6 text-center shadow-sm hover:shadow-md transition bg-white"
+          {/* Scrollable row with arrows */}
+          <div className="relative">
+            {/* Left Arrow */}
+            <button
+              onClick={() =>
+                document
+                  .getElementById("relatedScroll")
+                  ?.scrollBy({ left: -320, behavior: "smooth" })
+              }
+              className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full text-[#3A6802] text-5xl flex items-center justify-center hover:scale-110 "
+              aria-label="Scroll Left"
             >
-              <Image
-                src={item.image}
-                alt={item.name}
-                width={200}
-                height={200}
-                className="mx-auto mb-4 object-contain"
-                onClick={() => goToProduct(item.id)}
-              />
-              <h3 className="text-lg font-semibold text-[#3A6802]">
-                {item.name}
-              </h3>
-              <p className="text-sm text-gray-500 mb-3">
-                {item.description}
-              </p>
-              <button
-                onClick={() => goToProduct(item.id)}
-                className="bg-[#3A6802] text-white text-sm px-4 py-2 rounded-full hover:bg-[#2c5000]"
+              ‹
+            </button>
+
+            {/* Scrollable container (padded so arrows sit outside it) */}
+            <div className="mx-12 md:mx-15">
+              <div
+                id="relatedScroll"
+                ref={scrollRef}
+                className="flex gap-6 lg:gap-22 overflow-x-auto scrollbar-hide scroll-smooth"
+                style={{ scrollSnapType: "x mandatory" }}
               >
-                Quick View
-              </button>
+                {relatedProducts.map((item) => (
+                  <div
+                    key={item.id}
+                    className=" md:min-w-[260px] lg:min-w-[300px] max-w-[300px] flex-shrink-0 scroll-snap-align-start border border-yellow-300 rounded-xl p-6 text-center shadow-sm hover:shadow-md transition bg-white"
+                  >
+                    <Image
+                      src={item.image}
+                      alt={item.name}
+                      width={200}
+                      height={200}
+                      className="mx-auto mb-4 object-contain"
+                      onClick={() => goToProduct(item.id)}
+                    />
+                    <h3 className="text-lg font-semibold text-[#3A6802]">
+                      {item.name}
+                    </h3>
+                    <p className="text-sm text-gray-500 mb-3">
+                      {item.description}
+                    </p>
+                    <button
+                      onClick={() => goToProduct(item.id)}
+                      className="bg-[#3A6802] text-white text-sm px-4 py-2 rounded-full hover:bg-[#2c5000]"
+                    >
+                      Quick View
+                    </button>
+                  </div>
+                ))}
+              </div>
             </div>
-          ))}
+
+            {/* Right Arrow */}
+            <button
+              onClick={() =>
+                document
+                  .getElementById("relatedScroll")
+                  ?.scrollBy({ left: 320, behavior: "smooth" })
+              }
+              className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full text-[#3A6802] text-5xl flex items-center justify-center hover:scale-110 "
+              aria-label="Scroll Right"
+            >
+              ›
+            </button>
+          </div>
+
+          {/* Dots Indicator */}
+          <div className="mt-6 flex justify-center gap-2">
+            {Array.from({ length: Math.ceil(relatedProducts.length / 3) }).map(
+              (_, i) => (
+                <span
+                  key={i}
+                  className={`w-3 h-3 rounded-full transition ${
+                    activePage === i ? "bg-[#3A6802]" : "bg-gray-300"
+                  }`}
+                />
+              )
+            )}
+          </div>
         </div>
-      </div>
-
-      {/* Right Arrow */}
-      <button
-        onClick={() =>
-          document
-            .getElementById("relatedScroll")
-            ?.scrollBy({ left: 320, behavior: "smooth" })
-        }
-        className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full text-[#3A6802] text-5xl flex items-center justify-center hover:scale-110 "
-        aria-label="Scroll Right"
-      >
-        ›
-      </button>
-    </div>
-
-    {/* Dots Indicator */}
-    <div className="mt-6 flex justify-center gap-2">
-      {Array.from({ length: Math.ceil(relatedProducts.length / 3) }).map(
-        (_, i) => (
-          <span
-            key={i}
-            className={`w-3 h-3 rounded-full ${
-              i === 0 ? "bg-[#3A6802]" : "bg-gray-300"
-            }`}
-          />
-        )
       )}
-    </div>
-  </div>
-)}
-
 
       {/* Modal */}
       {isModalOpen && (
