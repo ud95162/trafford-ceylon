@@ -3,10 +3,25 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 
 const images = [
-  "/ig1.png", "/ig2.png", "/ig3.png", "/ig4.png", "/ig5.png",
-  "/ig6.png", "/ig7.png", "/ig8.png", "/ig9.png", "/ig10.png",
-  "/ig11.png", "/ig12.png", "/ig13.png", "/ig14.png", "/ig15.png",
-  "/ig16.png", "/ig17.png", "/ig18.png","/ig19.png",
+  "/ig1.png",
+  "/ig2.png",
+  "/ig3.png",
+  "/ig4.png",
+  "/ig5.png",
+  "/ig6.png",
+  "/ig7.png",
+  "/ig8.png",
+  "/ig9.png",
+  "/ig10.png",
+  "/ig11.png",
+  "/ig12.png",
+  "/ig13.png",
+  "/ig14.png",
+  "/ig15.png",
+  "/ig16.png",
+  "/ig17.png",
+  "/ig18.png",
+  "/ig19.png",
 ];
 
 export default function InstagramGridSlider() {
@@ -51,28 +66,30 @@ export default function InstagramGridSlider() {
 
   const currentImages = getCurrentImages();
   useEffect(() => {
-  const updateImagesPerPage = () => {
-    const width = window.innerWidth;
-    if (width < 1024) {
-      setImagesPerPage(9);
-    } else {
-      setImagesPerPage(15);
-    }
-  };
+    const updateImagesPerPage = () => {
+      const width = window.innerWidth;
+      if (width < 1024) {
+        setImagesPerPage(9);
+      } else {
+        setImagesPerPage(15);
+      }
+    };
 
-  updateImagesPerPage();
-  window.addEventListener("resize", updateImagesPerPage);
-  return () => window.removeEventListener("resize", updateImagesPerPage);
-}, []);
+    updateImagesPerPage();
+    window.addEventListener("resize", updateImagesPerPage);
+    return () => window.removeEventListener("resize", updateImagesPerPage);
+  }, []);
 
-useEffect(() => {
-  const interval = setInterval(() => {
-    nextPage();
-  }, 5000);
+  useEffect(() => {
+    const interval = setInterval(() => {
+      nextPage();
+    }, 5000);
 
-  return () => clearInterval(interval);
-}, );
+    return () => clearInterval(interval);
+  });
 
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   return (
     <section className="bg-white py-16 px-4 sm:px-6 lg:px-10 font-[Times]">
@@ -99,7 +116,11 @@ useEffect(() => {
                   src={src}
                   alt={`Instagram ${i + 1}`}
                   fill
-                  className="object-cover"
+                  className="object-cover cursor-pointer"
+                  onClick={() => {
+                    setSelectedImage(src);
+                    setIsModalOpen(true);
+                  }}
                 />
               </div>
             ))}
@@ -124,6 +145,33 @@ useEffect(() => {
           ))}
         </div>
       </div>
+
+      {/* Modal */}
+      {isModalOpen && selectedImage && (
+        <div
+          className="fixed inset-0 z-50 bg-[rgba(0,0,0,0.4)] flex items-center justify-center p-4"
+          onClick={() => setIsModalOpen(false)}
+        >
+          <div
+            className="relative bg-white rounded-xl px-12 pt-18 pb-6 shadow-lg max-w-[90vw] max-h-[90vh] overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Image
+              src={selectedImage}
+              alt="Instagram full"
+              width={450}
+              height={600}
+              className="rounded-md object-contain"
+            />
+            <button
+              onClick={() => setIsModalOpen(false)}
+              className="absolute top-2 right-2 bg-white rounded-full w-8 h-8 flex items-center justify-center text-gray-800 shadow"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
