@@ -74,17 +74,21 @@ export default function Header() {
       >
         {/* Left Navigation */}
         <nav className="flex gap-6 text-white text-md items-center justify-start">
-          {navigationLinks.map((link, i) => (
-            <a
-              key={i}
-              href={link.href}
-              className={`hover:underline underline-offset-8 transition-all duration-300 ${
-                link.name === "Home" ? "text-[#E2CB29] underline" : ""
-              }`}
-            >
-              {link.name}
-            </a>
-          ))}
+          {navigationLinks.map((link) => {
+            const isActive =
+              pathname === link.href || (link.href === "/" && pathname === "/");
+            return (
+              <Link
+                key={link.name}
+                href={link.href}
+                className={`hover:underline underline-offset-8 transition-all duration-300 ${
+                  isActive ? "text-[#E2CB29] underline" : "text-white"
+                }`}
+              >
+                {link.name}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Logo */}
@@ -181,29 +185,22 @@ export default function Header() {
           <div className="mt-4 border-t border-[#2d5002] pt-4 font-[Times]">
             {/* Navigation Links */}
             <nav className="flex flex-col gap-4 md:text-2xl text-white">
-              {["Home", "Our Teas", "Wholesale", "About Us", "Contact Us"].map(
-                (item, i) => (
-                  <a
-                    key={i}
-                    href={
-                      item === "Home"
-                        ? "/"
-                        : item === "Our Teas"
-                        ? "/our-teas"
-                        : item === "Wholesale"
-                        ? "/wholesale"
-                        : item === "Contact Us"
-                        ? "/contact-us" 
-                        : "#"
-                    }
+              {navigationLinks.map((link) => {
+                const isActive = pathname === link.href;
+
+                return (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    onClick={() => setIsMenuOpen(false)} // ✅ close menu on click
                     className={`hover:underline underline-offset-8 transition-all duration-300 ${
-                      item === "Home" ? "text-[#E2CB29] underline" : ""
+                      isActive ? "text-[#E2CB29] underline" : "text-white"
                     }`}
                   >
-                    {item}
-                  </a>
-                )
-              )}
+                    {link.name}
+                  </Link>
+                );
+              })}
             </nav>
 
             {/* Search Bar */}
