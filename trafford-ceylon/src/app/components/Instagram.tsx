@@ -153,9 +153,59 @@ export default function InstagramGridSlider() {
           onClick={() => setIsModalOpen(false)}
         >
           <div
-            className="relative bg-white rounded-xl px-12 pt-18 pb-6 shadow-lg max-w-[90vw] max-h-[90vh] overflow-hidden"
+            className="relative bg-white rounded-xl px-12 pt-12 py-6 shadow-lg max-w-[90vw] max-h-[90vh] overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
+            {/* Instagram-style Top Bar */}
+            <div className="flex justify-between items-center px-4 pb-4 ">
+              <a  href="https://www.instagram.com/traffordceylon">
+              <span className="font-semibold text-sm tracking-tight text-black">
+                traffordceylon
+              </span>
+              </a>
+              <div className="flex items-center gap-2">
+                <a
+                  href="https://www.instagram.com/traffordceylon"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-semibold text-blue-500 hover:underline"
+                >
+                  Follow
+                </a >
+                <a
+                  href="https://www.instagram.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex"
+                >
+                  <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  strokeWidth={1.5}
+                  stroke="currentColor"
+                  className="w-5 h-5"
+                  >
+                  <rect
+                    x="2"
+                    y="2"
+                    width="20"
+                    height="20"
+                    rx="5"
+                    stroke="currentColor"
+                  />
+                  <path
+                    d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
             <Image
               src={selectedImage}
               alt="Instagram full"
@@ -163,12 +213,54 @@ export default function InstagramGridSlider() {
               height={600}
               className="rounded-md object-contain"
             />
-            <button
+            {/* <button
               onClick={() => setIsModalOpen(false)}
               className="absolute top-2 right-2 bg-white rounded-full w-8 h-8 flex items-center justify-center text-gray-800 shadow"
             >
               ✕
-            </button>
+            </button> */}
+            <div className="flex gap-3 items-center justify-center mt-4">
+              <button
+                // onClick={() => prevProduct && goToProduct(prevProduct.id)}
+                // disabled={!prevProduct}
+                className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition disabled:opacity-40"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="w-4 h-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M15 19l-7-7 7-7"
+                  />
+                </svg>
+              </button>
+              <button
+                // onClick={() => nextProduct && goToProduct(nextProduct.id)}
+                // disabled={!nextProduct}
+                className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition disabled:opacity-40"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="w-4 h-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M9 5l7 7-7 7"
+                  />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       )}
