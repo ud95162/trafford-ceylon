@@ -106,8 +106,88 @@ export default function AboutUS() {
         </div>
       </section>
 
-      {/* Content Image section */}
-      <section className="px-6 md:px-12 lg:px-30 lg:pl-55 pb-12 border-b border-gray-300 font-[Times]">
+      {/* Content Image section 1*/}
+      <section className="px-6 md:px-12 lg:px-30 lg:pl-55 pb-4 border-gray-300 font-[Times]">
+        <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8 lg:gap-8 border-b custom-dashed  pb-4">
+          {/* Left Image */}
+          <div className="w-full md:w-1/4 flex justify-center ">
+            <Image
+              src="/about3.png"
+              alt="Our Mission Tea"
+              width={320}
+              height={240}
+              className="max-w-[260px] h-auto rounded-md shadow-md "
+            />
+          </div>
+
+          {/* Right Text */}
+          <div className="w-full text-justify px-6">
+            <h2 className="text-xl md:text-3xl font-bold text-[#3A6802] lg:mb-14 mb-4 text-center md:text-left">
+              Our Mission
+            </h2>
+            <p className="text-gray-800 text-[17px] mb-2">
+              At Trafford Ceylon, we are dedicated to curating an exceptional
+              tea experience that celebrates the heritage and artistry of Ceylon
+              Tea.
+            </p>
+            <p className="text-gray-800 text-[17px]">
+              Sourced from the lush highlands of Sri Lanka, our premium teas are
+              carefully crafted to capture the intricate nuances of flavor and
+              aroma. Beyond a beverage, we offer a journey of discovery,
+              inviting tea enthusiasts to savor the rich cultural tapestry and
+              natural beauty that inspires our craft.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Content Image section 2*/}
+      <section className="px-6 md:px-12 lg:px-30 lg:pl-55 pb-4  border-gray-300 font-[Times]">
+        <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8 lg:gap-8 border-b custom-dashed  pb-4">
+          {/* Left Image */}
+          <div className="w-full md:w-1/4 flex justify-center ">
+            <Image
+              src="/about2.png"
+              alt="Our Mission Tea"
+              width={320}
+              height={240}
+              className="max-w-[260px] h-auto rounded-md shadow-md "
+            />
+          </div>
+
+          {/* Right Text */}
+          <div className="w-full text-justify px-6">
+            <h2 className="text-xl md:text-3xl font-bold text-[#3A6802] lg:mb-15 mb-4 text-center md:text-left">
+              Our Value
+            </h2>
+            <p className="text-gray-800 text-[17px] mb-2">
+              Our commitment to Ethical Sourcing shines through in our
+              close-knit relationships with local farmers and communities. This
+              practice ensures our teas are sustainably cultivated and
+              responsibly harvested. By doing so, we respect and protect the
+              environment, while also uplifting the livelihoods of those
+              integral to our tea production process.
+            </p>
+            <p className="text-gray-800 text-[17px] mb-2">
+              Quality and Excellence stand at the forefront of our values. Our
+              relentless pursuit of perfection, from the meticulous selection of
+              tea leaves to the exacting blending and packaging process, echoes
+              in each sip of our tea.
+            </p>
+            <p>
+              These values guide us as we strive to share the charm of Ceylon
+              Tea with enthusiasts worldwide. They serve as the daily reminder
+              of our mission - to honor and preserve the extraordinary heritage
+              of Ceylon Tea.&quot; These principles remind us every day of why we do
+              what we do - to celebrate, preserve, and share the unique heritage
+              of Ceylon Tea.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Content Image section 3*/}
+      <section className="px-6 md:px-12 lg:px-30 lg:pl-55 pb-12 border-gray-300 font-[Times]">
         <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8 lg:gap-8 border-b custom-dashed  pb-4">
           {/* Left Image */}
           <div className="w-full md:w-1/4 flex justify-center ">
@@ -121,22 +201,33 @@ export default function AboutUS() {
           </div>
 
           {/* Right Text */}
-          <div className="w-full text-justify">
+          <div className="w-full text-justify px-6">
             <h2 className="text-xl md:text-3xl font-bold text-[#3A6802] lg:mb-14 mb-4 text-center md:text-left">
-              Our Mission
+              Our Orthodox Process
             </h2>
-            <p className="text-gray-800 text-[16px] mb-2">
-              At Trafford Ceylon, we are dedicated to curating an exceptional
-              tea experience that celebrates the heritage and artistry of Ceylon
-              Tea.
+            <p className="text-gray-800 text-[17px] mb-2">
+              When it comes to creating fine Ceylon Teas, we do not stray from
+              tradition, and as such, Orthodox manufacturing techniques have
+              been used in all Trafford Tea blends, which has many health
+              benefits.
             </p>
-            <p className="text-gray-800 text-[16px]">
-              Sourced from the lush highlands of Sri Lanka, our premium teas are
-              carefully crafted to capture the intricate nuances of flavor and
-              aroma. Beyond a beverage, we offer a journey of discovery,
-              inviting tea enthusiasts to savor the rich cultural tapestry and
-              natural beauty that inspires our craft.
-            </p>
+            <div className="flex items-center mt-12 justify-center text-[#3A6802] font-medium cursor-pointer hover:scale-105 transition-transform">
+              <span>Read More</span>
+              <svg
+                className="w-4 h-4 ml-1 mt-[1px] text-[#3A6802]"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </div>
           </div>
         </div>
       </section>
