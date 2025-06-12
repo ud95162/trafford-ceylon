@@ -187,8 +187,8 @@ export default function AboutUS() {
       </section>
 
       {/* Content Image section 3*/}
-      <section className="px-6 md:px-12 lg:px-30 lg:pl-55 pb-12 border-gray-300 font-[Times]">
-        <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8 lg:gap-8 border-b custom-dashed  pb-4">
+      <section className="px-6 md:px-12 lg:px-30 lg:pl-55 pb-32 border-gray-300 font-[Times]">
+        <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8 lg:gap-8   pb-4">
           {/* Left Image */}
           <div className="w-full md:w-1/4 flex justify-center ">
             <Image
@@ -202,7 +202,7 @@ export default function AboutUS() {
 
           {/* Right Text */}
           <div className="w-full text-justify px-6">
-            <h2 className="text-xl md:text-3xl font-bold text-[#3A6802] lg:mb-14 mb-4 text-center md:text-left">
+            <h2 className="text-xl md:text-3xl font-bold text-[#3A6802] lg:mb-14 mb-4 mt-8 text-center md:text-left">
               Our Orthodox Process
             </h2>
             <p className="text-gray-800 text-[17px] mb-2">
@@ -211,7 +211,7 @@ export default function AboutUS() {
               been used in all Trafford Tea blends, which has many health
               benefits.
             </p>
-            <div className="flex items-center mt-12 justify-center text-[#3A6802] font-medium cursor-pointer hover:scale-105 transition-transform">
+            <div className="flex items-center mt-18 justify-center text-[#3A6802] font-medium cursor-pointer hover:scale-105 transition-transform">
               <span>Read More</span>
               <svg
                 className="w-4 h-4 ml-1 mt-[1px] text-[#3A6802]"
