@@ -467,7 +467,7 @@ export default function ProductPage() {
       </button>
 
       {/* Scrollable container (padded so arrows sit outside it) */}
-      <div className="mx-15">
+      <div className="mx-12 md:mx-15">
         <div
           id="relatedScroll"
           className="flex  gap-6 lg:gap-22 overflow-x-auto scrollbar-hide scroll-smooth"
@@ -476,7 +476,7 @@ export default function ProductPage() {
           {relatedProducts.map((item) => (
             <div
               key={item.id}
-              className="min-w-[260px] max-w-[300px] flex-shrink-0 scroll-snap-align-start border border-yellow-300 rounded-xl p-6 text-center shadow-sm hover:shadow-md transition bg-white"
+              className=" md:min-w-[260px] lg:min-w-[300px] max-w-[300px] flex-shrink-0 scroll-snap-align-start border border-yellow-300 rounded-xl p-6 text-center shadow-sm hover:shadow-md transition bg-white"
             >
               <Image
                 src={item.image}
