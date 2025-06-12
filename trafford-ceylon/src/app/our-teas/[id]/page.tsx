@@ -180,7 +180,7 @@ export default function ProductPage() {
   if (!product) return <div>Product not found</div>;
 
   return (
-    <section className="font-[Times] bg-white px-6 py-12 lg:px-12 min-h-screen">
+    <section className="font-[Times] bg-white px-8 py-12 lg:px-15 min-h-screen">
       {/* Header Navigation */}
       <div className="flex justify-between items-center mb-12">
         <button
