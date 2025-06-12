@@ -150,8 +150,8 @@ export default function AboutUS() {
               src="/about2.png"
               alt="Our Mission Tea"
               width={320}
-              height={240}
-              className="max-w-[260px] h-auto rounded-md shadow-md "
+              height={540}
+              className="max-w-[260px] h-full rounded-md shadow-md "
             />
           </div>
 
@@ -196,7 +196,7 @@ export default function AboutUS() {
               alt="Our Mission Tea"
               width={320}
               height={240}
-              className="max-w-[260px] h-auto rounded-md shadow-md "
+              className="max-w-[260px] h-full rounded-md shadow-md "
             />
           </div>
 
@@ -211,7 +211,7 @@ export default function AboutUS() {
               been used in all Trafford Tea blends, which has many health
               benefits.
             </p>
-            <div className="flex items-center mt-18 justify-center text-[#3A6802] font-medium cursor-pointer hover:scale-105 transition-transform">
+            <div className="flex items-center mt-12 md:mt-18 justify-center text-[#3A6802] font-medium cursor-pointer hover:scale-105 transition-transform">
               <span>Read More</span>
               <svg
                 className="w-4 h-4 ml-1 mt-[1px] text-[#3A6802]"
