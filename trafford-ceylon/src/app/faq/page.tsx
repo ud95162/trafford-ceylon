@@ -1,4 +1,5 @@
-import React from "react";
+"use client"
+import React, { useState } from "react";
 
 const faqsDataAbout = [
   {
@@ -177,7 +178,7 @@ const shippingDetails = [
   },
   {
     title: "3.Shipping Methods:",
-   sections: [
+    sections: [
       {
         subtitle: "a. FOB (Free on Board):",
         details:
@@ -216,7 +217,6 @@ const shippingDetails = [
     details:
       "Should you have any inquiries or need further assistance regarding shipping, feel free to reach out to our dedicated shipping department at wholesale@traffordceylon.com .",
   },
-  
 ];
 
 const faqsDataOther = [
@@ -257,6 +257,7 @@ const faqsDataOther = [
   },
 ];
 const FAQS = () => {
+  const [selectedFilter, setSelectedFilter] = useState("All");
   return (
     <section className="justify-end mb-20">
       {/* Search bar */}
@@ -284,9 +285,18 @@ const FAQS = () => {
                 className="ml-2 outline-none w-full text-xs text-gray-600"
                 style={{ minWidth: 0 }}
               />
-              <select className="ml-2 text-gray-700 text-xs bg-transparent outline-none h-6">
+              <select
+                className="ml-2 text-gray-700 text-md bg-transparent outline-none h-6"
+                value={selectedFilter}
+                onChange={(e) => setSelectedFilter(e.target.value)}
+              >
                 <option>All</option>
-                <option>Tea</option>
+                <option>About</option>
+                <option>General</option>
+                <option>Delivery</option>
+                <option>Shipping</option>
+                <option>Support</option>
+                <option>Other</option>
               </select>
             </div>
           </div>
@@ -299,6 +309,8 @@ const FAQS = () => {
       </h2>
 
       {/* FAQ Cards about  */}
+      {(selectedFilter === "All" || selectedFilter === "About") && (
+        <>
       <div className="w-5/6 mx-auto flex items-center gap-2 mb-4">
         <p className="flex items-center justify-center w-5 h-5 rounded-full border border-gray-500 text-gray-700 text-sm">
           i
@@ -313,10 +325,16 @@ const FAQS = () => {
           <h3 className="text-xl font-semibold text-gray-800 mb-2">
             {faq.title}
           </h3>
-          <p className="text-gray-700 text-md leading-relaxed text-justify">{faq.details}</p>
+          <p className="text-gray-700 text-md leading-relaxed text-justify">
+            {faq.details}
+          </p>
         </div>
       ))}
+      </>
+    )}
       {/*  General Questions */}
+       {(selectedFilter === "All" || selectedFilter === "General") && (
+        <>
       <div className="w-5/6 mx-auto flex items-center gap-2 mt-8 mb-2">
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -346,10 +364,16 @@ const FAQS = () => {
           <h3 className="text-xl font-semibold text-gray-800 mb-2">
             {faq.title}
           </h3>
-          <p className="text-gray-700 text-md leading-relaxed text-justify">{faq.details}</p>
+          <p className="text-gray-700 text-md leading-relaxed text-justify">
+            {faq.details}
+          </p>
         </div>
       ))}
+      </>
+    )}
       {/* Other Questions */}
+       {(selectedFilter === "All" || selectedFilter === "Other") && (
+        <>
       <div className="w-5/6 mx-auto flex items-center gap-2 mt-8 mb-2">
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -371,10 +395,16 @@ const FAQS = () => {
           <h3 className="text-xl font-semibold text-gray-800 mb-2">
             {faq.title}
           </h3>
-          <p className="text-gray-700 text-md leading-relaxed text-justify">{faq.details}</p>
+          <p className="text-gray-700 text-md leading-relaxed text-justify">
+            {faq.details}
+          </p>
         </div>
       ))}
+      </>
+    )}
       {/* Delivery Section */}
+       {(selectedFilter === "All" || selectedFilter === "Delivery") && (
+        <>
       <div className="w-5/6 mx-auto flex items-center gap-2 mt-8 mb-2">
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -409,7 +439,11 @@ const FAQS = () => {
           ))}
         </div>
       </div>
+      </>
+    )}
       {/* Shipping Questions */}
+       {(selectedFilter === "All" || selectedFilter === "Shipping") && (
+        <>
       <div className="w-5/6 mx-auto flex items-center gap-2 mt-8 mb-2">
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -434,35 +468,39 @@ const FAQS = () => {
         <p className="text-lg text-gray-800 font-medium">Shipping</p>
       </div>
 
-      
-        <div className="w-5/6 mx-auto bg-green-100 p-6 mt-4 rounded-md shadow-sm">
-          <h3 className="text-xl font-semibold text-gray-800 mb-6">
-            Shipping Information
-          </h3>
-          <div className="space-y-1">
-            {shippingDetails.map((section, i) => (
-              <div key={i} className="bg-green-100 md:p-4 py-4 rounded">
-                <h3 className="text-lg font-semibold">{section.title}</h3>
+      <div className="w-5/6 mx-auto bg-green-100 p-6 mt-4 rounded-md shadow-sm">
+        <h3 className="text-xl font-semibold text-gray-800 mb-6">
+          Shipping Information
+        </h3>
+        <div className="space-y-1">
+          {shippingDetails.map((section, i) => (
+            <div key={i} className="bg-green-100 md:p-4 py-4 rounded">
+              <h3 className="text-lg font-semibold">{section.title}</h3>
 
-                {/* If section has subsections */}
-                {section.sections ? (
-                  section.sections.map((sub, j) => (
-                    <div key={j} className="mt-4">
-                      <h4 className="font-medium mb-2">{sub.subtitle}</h4>
-                      <p className="text-gray-700 text-justify">{sub.details}</p>
-                    </div>
-                  ))
-                ) : (
-                  // If section has direct details
-                  <p className="text-gray-700 mt-2 md:ml-2 text-justify">{section.details}</p>
-                )}
-              </div>
-            ))}
-          </div>
+              {/* If section has subsections */}
+              {section.sections ? (
+                section.sections.map((sub, j) => (
+                  <div key={j} className="mt-4">
+                    <h4 className="font-medium mb-2">{sub.subtitle}</h4>
+                    <p className="text-gray-700 text-justify">{sub.details}</p>
+                  </div>
+                ))
+              ) : (
+                // If section has direct details
+                <p className="text-gray-700 mt-2 md:ml-2 text-justify">
+                  {section.details}
+                </p>
+              )}
+            </div>
+          ))}
         </div>
-    
+      </div>
+      </>
+    )}
 
       {/* Support Questions */}
+       {(selectedFilter === "All" || selectedFilter === "Support") && (
+        <>
       <div className="w-5/6 mx-auto flex items-center gap-2 mt-8 mb-2">
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -492,7 +530,9 @@ const FAQS = () => {
           <h3 className="text-xl font-semibold text-gray-800 mb-2">
             {faq.title}
           </h3>
-          <p className="text-gray-700 text-md leading-relaxed text-justify">{faq.details}</p>
+          <p className="text-gray-700 text-md leading-relaxed text-justify">
+            {faq.details}
+          </p>
         </div>
       ))}
       <div className="w-5/6 mx-auto bg-green-100 p-6 mt-4 rounded-md shadow-sm">
@@ -508,6 +548,9 @@ const FAQS = () => {
           for questions related to refunds.
         </p>
       </div>
+
+      </>
+    )}
     </section>
   );
 };
