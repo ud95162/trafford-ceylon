@@ -2,7 +2,7 @@ import React from "react";
 
 const ReturnPolicySection = () => {
   return (
-    <div className="w-11/12 md:w-4/5 mx-auto py-18  leading-relaxed">
+    <div className="w-11/12 md:w-4/5 mx-auto py-18 pr-5  leading-relaxed text-justify">
       <h3 className="text-2xl font-semibold text-[#3A6802] mb-3">Return and Exchange Policy</h3>
       <p className="mb-8 pl-8">
         We vouch for all Trafford Tea products. Due to the fact that tea is consumable and also, adhering to the Health Code Regulations, we are unable to accept returns and exchanges.
