@@ -1,5 +1,37 @@
+"use client";
 import React from "react";
+import Link from "next/link";
 export const Footer = () => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+
+  const formData = {
+    name: (document.getElementById("name") as HTMLInputElement)?.value || "",
+    company: (document.getElementById("company") as HTMLInputElement)?.value || "",
+    email: (document.getElementById("email") as HTMLInputElement)?.value || "",
+    phone: (document.getElementById("phone") as HTMLInputElement)?.value || "",
+    inquiry: (document.getElementById("inquiry") as HTMLSelectElement)?.value || "",
+    message: (document.getElementById("message") as HTMLTextAreaElement)?.value || "",
+  };
+
+  try {
+    const res = await fetch("/api/send-inquiry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(formData),
+    });
+
+    const result = await res.json();
+    if (result.success) {
+      alert("Inquiry sent successfully!");
+    } else {
+      alert("Failed to send inquiry.");
+    }
+  } catch (err) {
+    console.error("Submit error:", err);
+  }
+};
+
   return (
     <footer className="bg-[#3A6802] text-white relative">
       <div className="max-w-[95%] mx-auto px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_1fr_2fr] gap-8 sm:items-center">
@@ -176,7 +208,7 @@ export const Footer = () => {
           <h3 className="text-xl font-semibold font-[Times] mb-6">
             SEND YOUR INQUIRY
           </h3>
-          <form className="space-y-8">
+          <form className="space-y-8" onSubmit={handleSubmit}>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label
@@ -270,7 +302,7 @@ export const Footer = () => {
             </div>
             {/* Button aligned right-bottom */}
             <div className="flex justify-end mt-6 ">
-              <button className="border-2 border-[#E2CB29] text-[#E2CB29] font-medium py-2 px-6 rounded-full hover:scale-105 transition duration-200">
+              <button className="border-2 border-[#E2CB29] text-[#E2CB29] font-medium py-2 px-6 rounded-full hover:scale-105 transition duration-200" type="submit">
                 Submit
               </button>
             </div>
@@ -282,15 +314,15 @@ export const Footer = () => {
         <div className="max-w-7xl mx-auto text-[#7D7D7D] px-4 flex flex-col md:flex-row justify-between items-center text-sm">
           <p>Copyright 2025 Trafford Ceylon Inc © All Rights Reserved</p>
           <div className="flex gap-4 mt-2 md:mt-0">
-            <a href="#" className="hover:underline">
+            <Link href="#" className="hover:underline">
               Cookie Policy
-            </a>
-            <a href="#" className="hover:underline">
+            </Link>
+            <Link href="#" className="hover:underline">
               Refund & Return Policy
-            </a>
-            <a href="#" className="hover:underline">
+            </Link>
+            <Link href="/" className="hover:underline">
               Back to Top
-            </a>
+            </Link>
           </div>
         </div>
       </div>
