@@ -40,7 +40,7 @@ const FAQS = () => {
         Trafford Ceylon Tea : Your Go-To FAQs Answered Here
       </h2>
       {/* ℹ About Title */}
-      <div className="max-w-4xl mx-auto flex items-center gap-2 mb-4">
+      <div className="w-5/6 mx-auto flex items-center gap-2 mb-4">
         <p className="flex items-center justify-center w-5 h-5 rounded-full border border-gray-500 text-gray-700 text-sm">
           i
         </p>
@@ -48,11 +48,11 @@ const FAQS = () => {
       </div>
 
       {/*  Green Answer Card */}
-      <div className="max-w-4xl mx-auto bg-green-100 p-6 rounded-md shadow-sm">
+      <div className=" w-5/6 mx-auto bg-green-100 p-6 rounded-md shadow-sm">
         <h3 className="text-xl font-semibold text-gray-800 mb-2">
           Where can I purchase Trafford Teas?
         </h3>
-        <p className="text-gray-700 text-sm leading-relaxed">
+        <p className="text-gray-700 text-md leading-relaxed">
           For wholesale quantities of Trafford teas, please contact us directly,
           as we only sell wholesale. This will ensure you have access to the
           best options tailored to your needs. Inventory can vary day to day, so
@@ -62,16 +62,15 @@ const FAQS = () => {
       </div>
 
       {/*  Green Answer Card */}
-      <div className="max-w-4xl mx-auto bg-green-100 p-6 mt-4 rounded-md shadow-sm">
+      <div className="w-5/6 mx-auto bg-green-100 p-6 mt-4 rounded-md shadow-sm">
         <h3 className="text-xl font-semibold text-gray-800 mb-2">
-          Where can I purchase Trafford Teas?
+          How do I brew Trafford Tea?
         </h3>
-        <p className="text-gray-700 text-sm leading-relaxed">
-          For wholesale quantities of Trafford teas, please contact us directly,
-          as we only sell wholesale. This will ensure you have access to the
-          best options tailored to your needs. Inventory can vary day to day, so
-          reaching out will help us provide you with the most accurate
-          availability information.
+        <p className="text-gray-700 text-md leading-relaxed">
+          How do I brew Trafford Tea? To achieve the best cup of Trafford Tea we
+          recommend you to follow the brewing instructions on the back panel of
+          each tea carton. These instructions are also found on the back of each
+          individual Trafford tea envelope.
         </p>
       </div>
     </section>
