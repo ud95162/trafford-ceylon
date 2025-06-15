@@ -111,18 +111,7 @@ const faqsDataSupport = [
       "In the event, your order was damaged in transit or you have received the wrong order, please email us at info@traffordceylon.com or send a message on live chat within 30 days of purchase for us to make it right.",
   },
 ];
-const faqsDataShipping = [
-  {
-    title: "Where can I purchase Trafford Teas? (shipping)",
-    details:
-      "For wholesale quantities of Trafford teas, please contact us directly, as we only sell wholesale. This will ensure you have access to the best options tailored to your needs. Inventory can vary day to day, so reaching out will help us provide you with the most accurate availability information.",
-  },
-  {
-    title: "How do I brew Trafford Tea? (shipping)",
-    details:
-      "To achieve the best cup of Trafford Tea we recommend you to follow the brewing instructions on the back panel of each tea carton. These instructions are also found on the back of each individual Trafford tea envelope.",
-  },
-];
+
 const deliveryPolicySections = [
   {
     title: "1. Order Confirmation and Payments",
@@ -163,6 +152,71 @@ const deliveryPolicySections = [
     title: "8. Contact for Inquiries",
     content: `If you have any inquiries or need further assistance regarding your delivery, feel free to reach out to our customer support team at <a href="mailto:wholesale@traffordceylon.com" class="font-bold cursor-pointer">wholesale@traffordceylon.com</a>.`,
   },
+];
+const shippingDetails = [
+  {
+    title: "1. Order Confirmation and Payments:",
+    details:
+      "Upon acceptance of the quotation, an initial payment of 50% of the total order value is required to confirm your order. The remaining 50% will be due when the products are ready for shipping.",
+  },
+  {
+    title: "2. Shipping Timeline",
+    sections: [
+      {
+        subtitle: "a. FOB (Free On Board):",
+        details:
+          "For FOB, the estimated time is ready for shipping is 4 weeks from the date of quotation acceptance and receipt of the initial 50% payment.",
+      },
+      {
+        subtitle:
+          "b. DDP (Delivered Duty Paid) and CIF (Cost, Insurance, and Freight):",
+        details:
+          "For DDP and CIF, the estimated shipping time is 8-9 weeks from the date of quotation acceptance and receipt of the initial 50% payment. Please plan your schedule accordingly.",
+      },
+    ],
+  },
+  {
+    title: "3.Shipping Methods:",
+   sections: [
+      {
+        subtitle: "a. FOB (Free on Board):",
+        details:
+          "With FOB, we will handle the logistics up to the port of loading. All subsequent shipping costs, risks, and responsibilities are transferred to you (the buyer) before the goods are loaded onto the ship.",
+      },
+      {
+        subtitle:
+          "b. DDP (Delivered Duty Paid) and CIF (Cost, Insurance, and Freight):",
+        details:
+          "For DDP and CIF, you will settle the total cost of shipping when the products arrive at the designated port, upon our notification of their arrival and before clearance from the port.",
+      },
+    ],
+  },
+  {
+    title: "4.Shipping Preparation and Coordination:",
+    details:
+      "Once the products are ready for shipping, we will coordinate with you to confirm the shipping details and provide the final invoice for the remaining 50% payment.",
+  },
+  {
+    title: "5.Shipping Documentation and Customs Clearance:",
+    details:
+      "For FOB and CIF shipping methods, we will provide all necessary shipping documentation, including the bill of lading, packing list, commercial invoice and any other required documents for customs clearance at the port of destination. For DDP shipping we will handle all shipping documentation and customs clearance.",
+  },
+  {
+    title: "6.Tracking and Status Updates:",
+    details:
+      "Upon shipment, we will provide you with a tracking number and relevant shipping information, allowing you to track the progress of your shipment.",
+  },
+  {
+    title: "7.Receiving the Shipment:",
+    details:
+      "It's essential to have a designated individual at the delivery location to receive and inspect the shipment upon arrival. Please ensure timely acceptance to avoid any delays or additional costs.",
+  },
+  {
+    title: "8.Contact for Inquiries:",
+    details:
+      "Should you have any inquiries or need further assistance regarding shipping, feel free to reach out to our dedicated shipping department at wholesale@traffordceylon.com .",
+  },
+  
 ];
 
 const faqsDataOther = [
@@ -259,7 +313,7 @@ const FAQS = () => {
           <h3 className="text-xl font-semibold text-gray-800 mb-2">
             {faq.title}
           </h3>
-          <p className="text-gray-700 text-md leading-relaxed">{faq.details}</p>
+          <p className="text-gray-700 text-md leading-relaxed text-justify">{faq.details}</p>
         </div>
       ))}
       {/*  General Questions */}
@@ -292,7 +346,7 @@ const FAQS = () => {
           <h3 className="text-xl font-semibold text-gray-800 mb-2">
             {faq.title}
           </h3>
-          <p className="text-gray-700 text-md leading-relaxed">{faq.details}</p>
+          <p className="text-gray-700 text-md leading-relaxed text-justify">{faq.details}</p>
         </div>
       ))}
       {/* Other Questions */}
@@ -317,7 +371,7 @@ const FAQS = () => {
           <h3 className="text-xl font-semibold text-gray-800 mb-2">
             {faq.title}
           </h3>
-          <p className="text-gray-700 text-md leading-relaxed">{faq.details}</p>
+          <p className="text-gray-700 text-md leading-relaxed text-justify">{faq.details}</p>
         </div>
       ))}
       {/* Delivery Section */}
@@ -342,21 +396,19 @@ const FAQS = () => {
 
         <p className="text-lg text-gray-800 font-medium">Delivery</p>
       </div>
-
       <div className="w-5/6 mx-auto bg-green-100 p-6 mt-4 rounded-md shadow-sm">
-        <h3 className="text-xl font-semibold text-gray-800 mb-2">
+        <h3 className="text-xl font-semibold text-gray-800 mb-6">
           Delivery Information
         </h3>
-        <div className="text-gray-700 text-md leading-relaxed">
+        <div className="text-gray-700 text-md leading-relaxed md:pl-6 text-justify">
           {deliveryPolicySections.map((section, index) => (
-            <div key={index} className="mb-6">
-              <h4 className="font-semibold text-md mb-4">{section.title}</h4>
+            <div key={index} className="mb-8">
+              <h4 className="font-semibold text-lg mb-3">{section.title}</h4>
               <p dangerouslySetInnerHTML={{ __html: section.content }} />
             </div>
           ))}
         </div>
       </div>
-
       {/* Shipping Questions */}
       <div className="w-5/6 mx-auto flex items-center gap-2 mt-8 mb-2">
         <svg
@@ -381,17 +433,35 @@ const FAQS = () => {
 
         <p className="text-lg text-gray-800 font-medium">Shipping</p>
       </div>
-      {faqsDataShipping.map((faq, index) => (
-        <div
-          key={index}
-          className="w-5/6 mx-auto bg-green-100 p-6 mt-4 rounded-md shadow-sm"
-        >
-          <h3 className="text-xl font-semibold text-gray-800 mb-2">
-            {faq.title}
+
+      
+        <div className="w-5/6 mx-auto bg-green-100 p-6 mt-4 rounded-md shadow-sm">
+          <h3 className="text-xl font-semibold text-gray-800 mb-6">
+            Shipping Information
           </h3>
-          <p className="text-gray-700 text-md leading-relaxed">{faq.details}</p>
+          <div className="space-y-1">
+            {shippingDetails.map((section, i) => (
+              <div key={i} className="bg-green-100 md:p-4 py-4 rounded">
+                <h3 className="text-lg font-semibold">{section.title}</h3>
+
+                {/* If section has subsections */}
+                {section.sections ? (
+                  section.sections.map((sub, j) => (
+                    <div key={j} className="mt-4">
+                      <h4 className="font-medium mb-2">{sub.subtitle}</h4>
+                      <p className="text-gray-700 text-justify">{sub.details}</p>
+                    </div>
+                  ))
+                ) : (
+                  // If section has direct details
+                  <p className="text-gray-700 mt-2 md:ml-2 text-justify">{section.details}</p>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
-      ))}
+    
+
       {/* Support Questions */}
       <div className="w-5/6 mx-auto flex items-center gap-2 mt-8 mb-2">
         <svg
@@ -422,7 +492,7 @@ const FAQS = () => {
           <h3 className="text-xl font-semibold text-gray-800 mb-2">
             {faq.title}
           </h3>
-          <p className="text-gray-700 text-md leading-relaxed">{faq.details}</p>
+          <p className="text-gray-700 text-md leading-relaxed text-justify">{faq.details}</p>
         </div>
       ))}
       <div className="w-5/6 mx-auto bg-green-100 p-6 mt-4 rounded-md shadow-sm">
