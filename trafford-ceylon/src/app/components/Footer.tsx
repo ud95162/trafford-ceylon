@@ -44,7 +44,7 @@ export const Footer = () => {
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-yellow-300">
+                <a href="comprehensive-shipping-information" className="hover:text-yellow-300">
                   Shipping
                 </a>
               </li>
