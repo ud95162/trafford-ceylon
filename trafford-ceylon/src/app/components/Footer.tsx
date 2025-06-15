@@ -29,12 +29,12 @@ export const Footer = () => {
             </h3>
             <ul className="space-y-2 pl-3">
               <li>
-                <a href="#" className="hover:text-yellow-300">
+                <a href="faq" className="hover:text-yellow-300">
                   FAQS
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-yellow-300">
+                <a href="wholesale" className="hover:text-yellow-300">
                   Wholesale
                 </a>
               </li>

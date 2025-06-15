@@ -1,0 +1,81 @@
+import React from "react";
+
+const FAQS = () => {
+  return (
+    <section className="justify-end mb-20">
+      <div className="flex flex-col sm:flex-row justify-center md:justify-end items-start sm:items-center md:mr-20 mt-12 mb-6 gap-4">
+        <div className="flex pl-3 items-center gap-4">
+          <div className="flex justify-end">
+            <div className="flex items-center bg-white px-4 py-5 rounded-full shadow-sm transition-all duration-300 ease-in-out h-8">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="text-gray-500 transition-all duration-300 w-6 h-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 3.5a7.5 7.5 0 0013.15 13.15z"
+                />
+              </svg>
+              <input
+                type="text"
+                placeholder="Search..."
+                className="ml-2 outline-none w-full text-xs text-gray-600"
+                style={{ minWidth: 0 }}
+              />
+              <select className="ml-2 text-gray-700 text-xs bg-transparent outline-none h-6">
+                <option>All</option>
+                <option>Tea</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2 className="text-2xl md:text-4xl lg:text-4xl font-bold text-[#3A6802] mb-14 text-center">
+        Trafford Ceylon Tea : Your Go-To FAQs Answered Here
+      </h2>
+      {/* ℹ About Title */}
+      <div className="max-w-4xl mx-auto flex items-center gap-2 mb-4">
+        <p className="flex items-center justify-center w-5 h-5 rounded-full border border-gray-500 text-gray-700 text-sm">
+          i
+        </p>
+        <p className="text-lg  text-gray-800">About</p>
+      </div>
+
+      {/*  Green Answer Card */}
+      <div className="max-w-4xl mx-auto bg-green-100 p-6 rounded-md shadow-sm">
+        <h3 className="text-xl font-semibold text-gray-800 mb-2">
+          Where can I purchase Trafford Teas?
+        </h3>
+        <p className="text-gray-700 text-sm leading-relaxed">
+          For wholesale quantities of Trafford teas, please contact us directly,
+          as we only sell wholesale. This will ensure you have access to the
+          best options tailored to your needs. Inventory can vary day to day, so
+          reaching out will help us provide you with the most accurate
+          availability information.
+        </p>
+      </div>
+
+      {/*  Green Answer Card */}
+      <div className="max-w-4xl mx-auto bg-green-100 p-6 mt-4 rounded-md shadow-sm">
+        <h3 className="text-xl font-semibold text-gray-800 mb-2">
+          Where can I purchase Trafford Teas?
+        </h3>
+        <p className="text-gray-700 text-sm leading-relaxed">
+          For wholesale quantities of Trafford teas, please contact us directly,
+          as we only sell wholesale. This will ensure you have access to the
+          best options tailored to your needs. Inventory can vary day to day, so
+          reaching out will help us provide you with the most accurate
+          availability information.
+        </p>
+      </div>
+    </section>
+  );
+};
+
+export default FAQS;
