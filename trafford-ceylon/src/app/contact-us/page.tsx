@@ -48,7 +48,7 @@ export default function ContactUS() {
             </h6>
             <ul className="space-y-2 text-md text-black">
               <li>
-                <a href="#" className="hover:underline">
+                <a href="/faq" className="hover:underline">
                   FAQ
                 </a>
               </li>
@@ -75,12 +75,30 @@ export default function ContactUS() {
             <h6 className="text-[#3A6802] font-bold uppercase mb-2 text-lg">
               Mobile
             </h6>
-            <p>+94 70 722 5955</p>
-            <p>+94 70 733 5955</p>
+            <p>
+              <a href="tel:+15626155561" className=" hover:text-amber-300">
+                +94 70 722 5955
+              </a>
+            </p>
+            <p>
+              <a href="tel:+15626155561" className=" hover:text-amber-300">
+                +94 70 733 5955
+              </a>
+            </p>
             <h6 className="text-[#3A6802] font-bold uppercase mt-6 mb-2 text-lg">
               WhatsApp
             </h6>
-            <p>+94 70 366 0278</p>
+            <p>
+              {" "}
+              <a
+                href="https://wa.me/94703660278"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block hover:opacity-80"
+              >
+                <p className="pl-3 hover:text-amber-300 ">+94 70 366 0278</p>
+              </a>
+            </p>
           </div>
 
           {/* Column 3: Email + Office */}
@@ -88,12 +106,30 @@ export default function ContactUS() {
             <h6 className="text-[#3A6802] font-bold uppercase mb-2 text-lg">
               Email
             </h6>
-            <p>wholesale@traffordceylon.com</p>
-            <p>info@traffordceylon.com</p>
+            <p>
+              <a
+                href="mailto:wholesale@traffordceylon.com"
+                className="hover:text-yellow-300"
+              >
+                wholesale@traffordceylon.com
+              </a>
+            </p>
+            <p>
+              <a
+                href="mailto:info@traffordceylon.com"
+                className="hover:text-yellow-300"
+              >
+                info@traffordceylon.com
+              </a>
+            </p>
             <h6 className="text-[#3A6802] font-bold uppercase mt-6 mb-2 text-lg">
               Office
             </h6>
-            <p>+1 562 615 5561</p>
+            <p>
+              <a href="tel:+15626155561" className=" hover:text-amber-300">
+                +1 562 615 5561
+              </a>
+            </p>
             <p>1800 322 0616</p>
             <p>1800 322 0616</p>
           </div>
@@ -124,7 +160,7 @@ export default function ContactUS() {
             </h6>
             <ul className="space-y-2 text-md text-black">
               <li>
-                <a href="#" className="hover:underline">
+                <a href="/faq" className="hover:underline">
                   FAQ
                 </a>
               </li>
@@ -153,13 +189,28 @@ export default function ContactUS() {
               <h6 className="text-[#3A6802] font-bold uppercase mb-2 text-lg">
                 Mobile
               </h6>
-              <p>+94 70 722 5955</p>
-              <p>+94 70 733 5955</p>
+              <p>
+                <a href="tel:+15626155561" className=" hover:text-amber-300">
+                  +94 70 722 5955
+                </a>
+              </p>
+              <p>
+                <a href="tel:+15626155561" className=" hover:text-amber-300">
+                  +94 70 733 5955
+                </a>
+              </p>
 
               <h6 className="text-[#3A6802] font-bold uppercase mt-6 mb-2 text-lg">
                 WhatsApp
               </h6>
-              <p>+94 70 366 0278</p>
+              <a
+                href="https://wa.me/94703660278"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block hover:opacity-80"
+              >
+                <p className=" hover:text-amber-300 ">+94 70 366 0278</p>
+              </a>
             </div>
 
             {/* Column 2: Email & Office */}
@@ -167,13 +218,32 @@ export default function ContactUS() {
               <h6 className="text-[#3A6802] font-bold uppercase mb-2 text-lg">
                 Email
               </h6>
-              <p>wholesale@traffordceylon.com</p>
-              <p>info@traffordceylon.com</p>
+              <p>
+                {" "}
+                <a
+                  href="mailto:wholesale@traffordceylon.com"
+                  className="hover:text-yellow-300"
+                >
+                  wholesale@traffordceylon.com
+                </a>
+              </p>
+              <p>
+                <a
+                  href="mailto:info@traffordceylon.com"
+                  className="hover:text-yellow-300"
+                >
+                  info@traffordceylon.com
+                </a>
+              </p>
 
               <h6 className="text-[#3A6802] font-bold uppercase mt-6 mb-2 text-lg">
                 Office
               </h6>
-              <p>+1 562 615 5561</p>
+              <p>
+                <a href="tel:+15626155561" className=" hover:text-amber-300">
+                  +1 562 615 5561
+                </a>
+              </p>
               <p>1800 322 0616</p>
               <p>1800 322 0616</p>
             </div>
