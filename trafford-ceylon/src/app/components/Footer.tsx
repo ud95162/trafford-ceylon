@@ -109,8 +109,16 @@ export const Footer = () => {
           <div>
             <h3 className="text-xl font-semibold font-[Times] mb-4">MOBILE</h3>
             <ul className="space-y-2 pl-2">
-              <li>+94 70 722 5955</li>
-              <li>+94 70 733 5955</li>
+              <li>
+                <a href="tel:+15626155561" className=" hover:text-amber-300">
+                  +94 70 722 5955
+                </a>
+              </li>
+              <li>
+                <a href="tel:+15626155561" className=" hover:text-amber-300">
+                  +94 70 733 5955
+                </a>
+              </li>
             </ul>
           </div>
 
