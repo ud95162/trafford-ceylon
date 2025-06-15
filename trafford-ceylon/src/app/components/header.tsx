@@ -170,7 +170,7 @@ export default function Header() {
                 className="ml-2 text-gray-700 text-sm bg-transparent outline-none"
               >
                 <option value="All">All</option>
-                <option value="Tea">Tea</option>
+                <option value="Tea">Our Tea</option>
                 
               </select>
             </div>
@@ -275,7 +275,7 @@ export default function Header() {
                     }`}
                   >
                     <option value="All">All</option>
-                    <option value="Tea">Tea</option>
+                    <option value="Tea">Our Tea</option>
                     
                   </select>
                 </div>
