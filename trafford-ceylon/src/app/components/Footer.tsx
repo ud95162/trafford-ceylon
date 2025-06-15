@@ -1,49 +1,48 @@
-"use client";
-import Link from "next/link";
-import React, { useState } from "react";
-import toast from "react-hot-toast";
+"use client"
+import Link from "next/link"
+import type React from "react"
+import { useState } from "react"
+import { useToastHelpers } from "../hooks/use-toast-helpers"
 
 export const Footer = () => {
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const { showSuccess, showError } = useToastHelpers()
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setIsSubmitting(true);
+    e.preventDefault()
+    setIsSubmitting(true)
 
     const formData = {
       name: (document.getElementById("name") as HTMLInputElement)?.value || "",
-      company:
-        (document.getElementById("company") as HTMLInputElement)?.value || "",
-      email:
-        (document.getElementById("email") as HTMLInputElement)?.value || "",
-      phone:
-        (document.getElementById("phone") as HTMLInputElement)?.value || "",
-      inquiry:
-        (document.getElementById("inquiry") as HTMLSelectElement)?.value || "",
-      message:
-        (document.getElementById("message") as HTMLTextAreaElement)?.value ||
-        "",
-    };
+      company: (document.getElementById("company") as HTMLInputElement)?.value || "",
+      email: (document.getElementById("email") as HTMLInputElement)?.value || "",
+      phone: (document.getElementById("phone") as HTMLInputElement)?.value || "",
+      inquiry: (document.getElementById("inquiry") as HTMLSelectElement)?.value || "",
+      message: (document.getElementById("message") as HTMLTextAreaElement)?.value || "",
+    }
 
     try {
       const res = await fetch("/api/send-inquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
-      });
+      })
 
-      const result = await res.json();
+      const result = await res.json()
       if (result.success) {
-        toast.success("Inquiry sent successfully!");
+        showSuccess("Inquiry sent successfully!")
+        // Reset form
+        ;(e.target as HTMLFormElement).reset()
       } else {
-        toast.error("Failed to send inquiry.");
+        showError("Failed to send inquiry. Please try again.")
       }
     } catch (err) {
-      console.error("Submit error:", err);
+      console.error("Submit error:", err)
+      showError("An error occurred while sending your inquiry.")
     } finally {
-      setIsSubmitting(false);
+      setIsSubmitting(false)
     }
-  };
+  }
 
   return (
     <footer className="bg-[#3A6802] text-white relative">
@@ -51,9 +50,7 @@ export const Footer = () => {
         {/* Left Column - Information and Customer Service */}
         <div className="space-y-8 text-center md:text-left">
           <div>
-            <h3 className="text-xl font-semibold mb-4 font-[Times]">
-              INFORMATION
-            </h3>
+            <h3 className="text-xl font-semibold mb-4 font-[Times]">INFORMATION</h3>
             <ul className="space-y-2 pl-3">
               <li>
                 <a href="about" className="hover:text-yellow-300">
@@ -69,9 +66,7 @@ export const Footer = () => {
           </div>
 
           <div>
-            <h3 className="text-xl font-semibold font-[Times] mb-4">
-              CUSTOMER SERVICE
-            </h3>
+            <h3 className="text-xl font-semibold font-[Times] mb-4">CUSTOMER SERVICE</h3>
             <ul className="space-y-2 pl-3">
               <li>
                 <a href="faq" className="hover:text-yellow-300">
@@ -84,18 +79,12 @@ export const Footer = () => {
                 </a>
               </li>
               <li>
-                <a
-                  href="detailed-delivery-information"
-                  className="hover:text-yellow-300"
-                >
+                <a href="detailed-delivery-information" className="hover:text-yellow-300">
                   Delivery
                 </a>
               </li>
               <li>
-                <a
-                  href="comprehensive-shipping-information"
-                  className="hover:text-yellow-300"
-                >
+                <a href="comprehensive-shipping-information" className="hover:text-yellow-300">
                   Shipping
                 </a>
               </li>
@@ -103,23 +92,15 @@ export const Footer = () => {
           </div>
 
           <div>
-            <h3 className="text-xl font-semibold font-[Times] mb-4">
-              FOLLOW US
-            </h3>
+            <h3 className="text-xl font-semibold font-[Times] mb-4">FOLLOW US</h3>
             <ul className="space-y-2 pl-3">
               <li>
-                <a
-                  href="https://www.instagram.com/traffordceylon"
-                  className="hover:text-yellow-300"
-                >
+                <a href="https://www.instagram.com/traffordceylon" className="hover:text-yellow-300">
                   Instagram
                 </a>
               </li>
               <li>
-                <a
-                  href="https://www.facebook.com/profile.php?id=100084001728091"
-                  className="hover:text-yellow-300"
-                >
+                <a href="https://www.facebook.com/profile.php?id=100084001728091" className="hover:text-yellow-300">
                   Facebook
                 </a>
               </li>
@@ -130,18 +111,12 @@ export const Footer = () => {
             <h3 className="text-xl font-semibold font-[Times] mb-4">EMAIL</h3>
             <ul className="space-y-2 pl-3">
               <li>
-                <a
-                  href="mailto:wholesale@traffordceylon.com"
-                  className="hover:text-yellow-300"
-                >
+                <a href="mailto:wholesale@traffordceylon.com" className="hover:text-yellow-300">
                   wholesale@traffordceylon.com
                 </a>
               </li>
               <li>
-                <a
-                  href="mailto:info@traffordceylon.com"
-                  className="hover:text-yellow-300"
-                >
+                <a href="mailto:info@traffordceylon.com" className="hover:text-yellow-300">
                   info@traffordceylon.com
                 </a>
               </li>
@@ -168,9 +143,7 @@ export const Footer = () => {
           </div>
 
           <div>
-            <h3 className="text-xl font-semibold font-[Times] mb-1">
-              WHATSAPP
-            </h3>
+            <h3 className="text-xl font-semibold font-[Times] mb-1">WHATSAPP</h3>
             <a
               href="https://wa.me/94703660278"
               target="_blank"
@@ -218,16 +191,11 @@ export const Footer = () => {
 
         {/* Right Column - Contact Form */}
         <div className="md:col-span-2 lg:col-span-1">
-          <h3 className="text-xl font-semibold font-[Times] mb-6">
-            SEND YOUR INQUIRY
-          </h3>
+          <h3 className="text-xl font-semibold font-[Times] mb-6">SEND YOUR INQUIRY</h3>
           <form className="space-y-8" onSubmit={handleSubmit}>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-[Times] mb-1"
-                >
+                <label htmlFor="name" className="block text-sm font-[Times] mb-1">
                   Your Name
                 </label>
                 <input
@@ -238,10 +206,7 @@ export const Footer = () => {
                 />
               </div>
               <div>
-                <label
-                  htmlFor="company"
-                  className="block font-[Times] text-sm mb-1"
-                >
+                <label htmlFor="company" className="block font-[Times] text-sm mb-1">
                   Company
                 </label>
                 <input
@@ -254,10 +219,7 @@ export const Footer = () => {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label
-                  htmlFor="email"
-                  className="block font-[Times] text-sm mb-1"
-                >
+                <label htmlFor="email" className="block font-[Times] text-sm mb-1">
                   Email Address <span className="text-red-600">*</span>
                 </label>
                 <input
@@ -269,10 +231,7 @@ export const Footer = () => {
                 />
               </div>
               <div>
-                <label
-                  htmlFor="phone"
-                  className="block font-[Times] text-sm mb-1"
-                >
+                <label htmlFor="phone" className="block font-[Times] text-sm mb-1">
                   Phone Number <span className="text-red-600">*</span>
                 </label>
                 <input
@@ -285,16 +244,10 @@ export const Footer = () => {
               </div>
             </div>
             <div>
-              <label
-                htmlFor="inquiry"
-                className="block font-[Times] text-sm mb-1"
-              >
+              <label htmlFor="inquiry" className="block font-[Times] text-sm mb-1">
                 Nature of Inquiry
               </label>
-              <select
-                id="inquiry"
-                className="w-full px-3 py-3 rounded bg-white text-gray-800"
-              >
+              <select id="inquiry" className="w-full px-3 py-3 rounded bg-white text-gray-800">
                 <option value="">Select nature of inquiry</option>
                 <option value="wholesale">Wholesale</option>
                 <option value="retail">Retail</option>
@@ -302,10 +255,7 @@ export const Footer = () => {
               </select>
             </div>
             <div>
-              <label
-                htmlFor="message"
-                className="block font-[Times] text-sm mb-1"
-              >
+              <label htmlFor="message" className="block font-[Times] text-sm mb-1">
                 Message
               </label>
               <textarea
@@ -321,9 +271,7 @@ export const Footer = () => {
                 type="submit"
                 disabled={isSubmitting}
                 className={`border-2 border-[#E2CB29] text-[#E2CB29] font-medium py-2 px-6 rounded-full transition duration-200 ${
-                  isSubmitting
-                    ? "opacity-60 cursor-not-allowed"
-                    : "hover:scale-105"
+                  isSubmitting ? "opacity-60 cursor-not-allowed" : "hover:scale-105"
                 }`}
               >
                 {isSubmitting ? "Submitting..." : "Submit"}
@@ -350,5 +298,5 @@ export const Footer = () => {
         </div>
       </div>
     </footer>
-  );
-};
+  )
+}

@@ -1,54 +1,52 @@
-"use client";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import React, { useState } from "react";
-import toast from "react-hot-toast";
+"use client"
+import Image from "next/image"
+import { useRouter } from "next/navigation"
+import type React from "react"
+import { useState } from "react"
+import { useToastHelpers } from "../hooks/use-toast-helpers"
 
 export default function WholesaleIntro() {
-  const router = useRouter();
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const router = useRouter()
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const { showSuccess, showError } = useToastHelpers()
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setIsSubmitting(true);
+    e.preventDefault()
+    setIsSubmitting(true)
 
     const formData = {
       name: (document.getElementById("name") as HTMLInputElement)?.value || "",
-      company:
-        (document.getElementById("company") as HTMLInputElement)?.value || "",
-      email:
-        (document.getElementById("email") as HTMLInputElement)?.value || "",
-      phone:
-        (document.getElementById("phone") as HTMLInputElement)?.value || "",
-      inquiry:
-        (document.getElementById("inquiry") as HTMLSelectElement)?.value || "",
-      message:
-        (document.getElementById("message") as HTMLTextAreaElement)?.value ||
-        "",
-    };
+      company: (document.getElementById("company") as HTMLInputElement)?.value || "",
+      email: (document.getElementById("email") as HTMLInputElement)?.value || "",
+      phone: (document.getElementById("phone") as HTMLInputElement)?.value || "",
+      inquiry: (document.getElementById("inquiry") as HTMLSelectElement)?.value || "",
+      message: (document.getElementById("message") as HTMLTextAreaElement)?.value || "",
+    }
 
     try {
       const res = await fetch("/api/send-inquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
-      });
+      })
 
-      const result = await res.json();
+      const result = await res.json()
       if (result.success) {
-        toast.success("Inquiry sent successfully!");
-        setIsModalOpen(false);
+        showSuccess("Inquiry sent successfully!")
+        setIsModalOpen(false)
+        // Reset form
+        ;(e.target as HTMLFormElement).reset()
       } else {
-        toast.error("Failed to send inquiry.");
+        showError("Failed to send inquiry. Please try again.")
       }
     } catch (err) {
-      console.error("Submit error:", err);
+      console.error("Submit error:", err)
+      showError("An error occurred while sending your inquiry.")
     } finally {
-      setIsSubmitting(false);
+      setIsSubmitting(false)
     }
-  };
+  }
 
   return (
     <section className="px-8 md:px-12 lg:px-24 py-16 bg-white font-[Times]">
@@ -70,25 +68,18 @@ export default function WholesaleIntro() {
         {/* Text Section */}
         <div className="w-full lg:w-2/3 text-center lg:text-left">
           <p className="text-gray-700 mb-6 text-md sm:text-[19px] leading-relaxed text-justify">
-            As a wholesale tea supplier of premium pure Ceylon tea, Trafford
-            Ceylon Pvt. Ltd., based in Sri Lanka, partners with our U.S.-based
-            counterpart, Trafford Ceylon Inc., to export and import the finest
-            Ceylon tea worldwide. Trafford Ceylon Inc., which is FDA-registered,
-            specializes in offering premium black, green, herbal, flavored, and
-            non-flavored teas, all under our unique branding. Whether
-            you&apos;re an individual tea enthusiast or a business looking to
-            stock up, we cater to global customers with packaged and bulk
-            options tailored to meet your specific needs. Together, we are
-            committed to being your tea partner that you can count on for an
-            unparalleled tea experience.
+            As a wholesale tea supplier of premium pure Ceylon tea, Trafford Ceylon Pvt. Ltd., based in Sri Lanka,
+            partners with our U.S.-based counterpart, Trafford Ceylon Inc., to export and import the finest Ceylon tea
+            worldwide. Trafford Ceylon Inc., which is FDA-registered, specializes in offering premium black, green,
+            herbal, flavored, and non-flavored teas, all under our unique branding. Whether you&apos;re an individual
+            tea enthusiast or a business looking to stock up, we cater to global customers with packaged and bulk
+            options tailored to meet your specific needs. Together, we are committed to being your tea partner that you
+            can count on for an unparalleled tea experience.
           </p>
 
           <p className="text-gray-800 font-medium mt-12">
             Contact us at{" "}
-            <a
-              href="mailto:wholesale@traffordceylon.com"
-              className="font-bold cursor-pointer"
-            >
+            <a href="mailto:wholesale@traffordceylon.com" className="font-bold cursor-pointer">
               wholesale@traffordceylon.com
             </a>{" "}
             for a rewarding longterm partnership.
@@ -133,16 +124,11 @@ export default function WholesaleIntro() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="md:col-span-2 lg:col-span-1">
-              <h3 className="text-xl font-semibold font-[Times] mb-8 text-[#2c5000] text-center">
-                SEND YOUR INQUIRY
-              </h3>
+              <h3 className="text-xl font-semibold font-[Times] mb-8 text-[#2c5000] text-center">SEND YOUR INQUIRY</h3>
               <form className="space-y-8" onSubmit={handleSubmit}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label
-                      htmlFor="name"
-                      className="block text-sm font-[Times] mb-1 text-[#2c5000]"
-                    >
+                    <label htmlFor="name" className="block text-sm font-[Times] mb-1 text-[#2c5000]">
                       Your Name
                     </label>
                     <input
@@ -153,10 +139,7 @@ export default function WholesaleIntro() {
                     />
                   </div>
                   <div>
-                    <label
-                      htmlFor="company"
-                      className="block font-[Times] text-sm mb-1 text-[#2c5000]"
-                    >
+                    <label htmlFor="company" className="block font-[Times] text-sm mb-1 text-[#2c5000]">
                       Company
                     </label>
                     <input
@@ -169,10 +152,7 @@ export default function WholesaleIntro() {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label
-                      htmlFor="email"
-                      className="block font-[Times] text-sm mb-1 text-[#2c5000]"
-                    >
+                    <label htmlFor="email" className="block font-[Times] text-sm mb-1 text-[#2c5000]">
                       Email Address <span className="text-red-600">*</span>
                     </label>
                     <input
@@ -184,10 +164,7 @@ export default function WholesaleIntro() {
                     />
                   </div>
                   <div>
-                    <label
-                      htmlFor="phone"
-                      className="block font-[Times] text-sm mb-1 text-[#2c5000]"
-                    >
+                    <label htmlFor="phone" className="block font-[Times] text-sm mb-1 text-[#2c5000]">
                       Phone Number <span className="text-red-600">*</span>
                     </label>
                     <input
@@ -200,10 +177,7 @@ export default function WholesaleIntro() {
                   </div>
                 </div>
                 <div>
-                  <label
-                    htmlFor="inquiry"
-                    className="block font-[Times] text-sm mb-1 text-[#2c5000]"
-                  >
+                  <label htmlFor="inquiry" className="block font-[Times] text-sm mb-1 text-[#2c5000]">
                     Nature of Inquiry
                   </label>
                   <select
@@ -217,10 +191,7 @@ export default function WholesaleIntro() {
                   </select>
                 </div>
                 <div>
-                  <label
-                    htmlFor="message"
-                    className="block font-[Times] text-sm mb-1 text-[#2c5000]"
-                  >
+                  <label htmlFor="message" className="block font-[Times] text-sm mb-1 text-[#2c5000]">
                     Message
                   </label>
                   <textarea
@@ -236,9 +207,7 @@ export default function WholesaleIntro() {
                     type="submit"
                     disabled={isSubmitting}
                     className={`border-2 border-[#E2CB29] text-[#E2CB29] font-medium py-2 px-6 rounded-full transition duration-200 ${
-                      isSubmitting
-                        ? "opacity-60 cursor-not-allowed"
-                        : "hover:scale-105"
+                      isSubmitting ? "opacity-60 cursor-not-allowed" : "hover:scale-105"
                     }`}
                   >
                     {isSubmitting ? "Submitting..." : "Submit"}
@@ -256,5 +225,5 @@ export default function WholesaleIntro() {
         </div>
       )}
     </section>
-  );
+  )
 }
