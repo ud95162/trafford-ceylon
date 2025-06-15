@@ -285,7 +285,7 @@ export const Footer = () => {
         <div className="max-w-7xl mx-auto text-[#7D7D7D] px-4 flex flex-col md:flex-row justify-between items-center text-sm">
           <p>Copyright 2025 Trafford Ceylon Inc © All Rights Reserved</p>
           <div className="flex gap-4 mt-2 md:mt-0">
-            <Link href="#" className="hover:underline">
+            <Link href="/cookie-policy" className="hover:underline">
               Cookie Policy
             </Link>
             <Link href="/refund_returns" className="hover:underline">
