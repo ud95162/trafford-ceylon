@@ -1,10 +1,24 @@
 import React from "react";
 
+const faqsData = [
+  {
+    title: "Where can I purchase Trafford Teas?",
+    details:
+      "For wholesale quantities of Trafford teas, please contact us directly, as we only sell wholesale. This will ensure you have access to the best options tailored to your needs. Inventory can vary day to day, so reaching out will help us provide you with the most accurate availability information.",
+  },
+  {
+    title: "How do I brew Trafford Tea?",
+    details:
+      "To achieve the best cup of Trafford Tea we recommend you to follow the brewing instructions on the back panel of each tea carton. These instructions are also found on the back of each individual Trafford tea envelope.",
+  },
+];
+
 const FAQS = () => {
   return (
     <section className="justify-end mb-20">
+      {/* Search bar */}
       <div className="flex flex-col sm:flex-row justify-center md:justify-end items-start sm:items-center md:mr-20 mt-12 mb-6 gap-4">
-        <div className="flex pl-3 items-center gap-4">
+        <div className="flex pl-20 items-center gap-4">
           <div className="flex justify-end">
             <div className="flex items-center bg-white px-4 py-5 rounded-full shadow-sm transition-all duration-300 ease-in-out h-8">
               <svg
@@ -36,43 +50,33 @@ const FAQS = () => {
         </div>
       </div>
 
+      {/* Heading */}
       <h2 className="text-2xl md:text-4xl lg:text-4xl font-bold text-[#3A6802] mb-14 text-center">
         Trafford Ceylon Tea : Your Go-To FAQs Answered Here
       </h2>
-      {/* ℹ About Title */}
+
+      {/* ℹ About */}
       <div className="w-5/6 mx-auto flex items-center gap-2 mb-4">
         <p className="flex items-center justify-center w-5 h-5 rounded-full border border-gray-500 text-gray-700 text-sm">
           i
         </p>
-        <p className="text-lg  text-gray-800">About</p>
+        <p className="text-lg text-gray-800">About</p>
       </div>
 
-      {/*  Green Answer Card */}
-      <div className=" w-5/6 mx-auto bg-green-100 p-6 rounded-md shadow-sm">
-        <h3 className="text-xl font-semibold text-gray-800 mb-2">
-          Where can I purchase Trafford Teas?
-        </h3>
-        <p className="text-gray-700 text-md leading-relaxed">
-          For wholesale quantities of Trafford teas, please contact us directly,
-          as we only sell wholesale. This will ensure you have access to the
-          best options tailored to your needs. Inventory can vary day to day, so
-          reaching out will help us provide you with the most accurate
-          availability information.
-        </p>
-      </div>
-
-      {/*  Green Answer Card */}
-      <div className="w-5/6 mx-auto bg-green-100 p-6 mt-4 rounded-md shadow-sm">
-        <h3 className="text-xl font-semibold text-gray-800 mb-2">
-          How do I brew Trafford Tea?
-        </h3>
-        <p className="text-gray-700 text-md leading-relaxed">
-          How do I brew Trafford Tea? To achieve the best cup of Trafford Tea we
-          recommend you to follow the brewing instructions on the back panel of
-          each tea carton. These instructions are also found on the back of each
-          individual Trafford tea envelope.
-        </p>
-      </div>
+      {/* FAQ Cards from Array */}
+      {faqsData.map((faq, index) => (
+        <div
+          key={index}
+          className="w-5/6 mx-auto bg-green-100 p-6 mt-4 rounded-md shadow-sm"
+        >
+          <h3 className="text-xl font-semibold text-gray-800 mb-2">
+            {faq.title}
+          </h3>
+          <p className="text-gray-700 text-md leading-relaxed">
+            {faq.details}
+          </p>
+        </div>
+      ))}
     </section>
   );
 };
