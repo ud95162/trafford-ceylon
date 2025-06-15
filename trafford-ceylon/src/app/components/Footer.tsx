@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import React, { useState } from "react";
+import toast from "react-hot-toast";
 
 export const Footer = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -33,9 +34,9 @@ export const Footer = () => {
 
       const result = await res.json();
       if (result.success) {
-        alert("Inquiry sent successfully!");
+        toast.success("Inquiry sent successfully!");
       } else {
-        alert("Failed to send inquiry.");
+        toast.error("Failed to send inquiry.");
       }
     } catch (err) {
       console.error("Submit error:", err);
