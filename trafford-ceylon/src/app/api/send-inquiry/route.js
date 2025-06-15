@@ -16,7 +16,7 @@ export async function POST(req) {
 
   const mailOptions = {
     from: `"Trafford Inquiry" <${process.env.MAIL_USER}>`,
-    to: process.env.MAIL_RECEIVER, // could be same as MAIL_USER
+    to: process.env.MAIL_RECEIVER, 
     subject: "New Inquiry from Trafford Website",
     html: `
       <h3>Inquiry Details</h3>

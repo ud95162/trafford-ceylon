@@ -1,9 +1,13 @@
 "use client";
-import React from "react";
 import Link from "next/link";
+import React, { useState } from "react";
+
 export const Footer = () => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
   e.preventDefault();
+  setIsSubmitting(true);
 
   const formData = {
     name: (document.getElementById("name") as HTMLInputElement)?.value || "",
@@ -29,6 +33,8 @@ export const Footer = () => {
     }
   } catch (err) {
     console.error("Submit error:", err);
+  }finally {
+    setIsSubmitting(false); 
   }
 };
 
@@ -302,9 +308,16 @@ export const Footer = () => {
             </div>
             {/* Button aligned right-bottom */}
             <div className="flex justify-end mt-6 ">
-              <button className="border-2 border-[#E2CB29] text-[#E2CB29] font-medium py-2 px-6 rounded-full hover:scale-105 transition duration-200" type="submit">
-                Submit
-              </button>
+              <button
+  type="submit"
+  disabled={isSubmitting}
+  className={`border-2 border-[#E2CB29] text-[#E2CB29] font-medium py-2 px-6 rounded-full transition duration-200 ${
+    isSubmitting ? "opacity-60 cursor-not-allowed" : "hover:scale-105"
+  }`}
+>
+  {isSubmitting ? "Submitting..." : "Submit"}
+</button>
+
             </div>
           </form>
         </div>
