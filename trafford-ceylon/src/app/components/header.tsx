@@ -171,9 +171,7 @@ export default function Header() {
               >
                 <option value="All">All</option>
                 <option value="Tea">Tea</option>
-                <option value="Black Tea">Black Tea</option>
-                <option value="Herbal">Herbal</option>
-                <option value="Chai">Chai</option>
+                
               </select>
             </div>
           </form>
