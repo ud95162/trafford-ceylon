@@ -221,7 +221,7 @@ export default function TeaGrid() {
         <div className="text-center py-8 bg-gray-50">
           <h2 className="text-2xl font-bold text-[#3A6802] mb-2">Search Results</h2>
           <p className="text-gray-600">
-            Showing results for "{searchQuery}"{searchCategory !== "All" && ` in ${searchCategory}`}
+            Showing results for &quot;{searchQuery}&quot;{searchCategory !== "All" && ` in ${searchCategory}`}
           </p>
         </div>
       )}
@@ -266,7 +266,7 @@ export default function TeaGrid() {
               <div className="text-6xl mb-4">🔍</div>
               <h3 className="text-2xl font-bold text-[#3A6802] mb-2">No Results Found</h3>
               <p className="text-gray-600 mb-6">
-                We couldn't find any teas matching "{searchQuery}"{searchCategory !== "All" && ` in ${searchCategory}`}
+                We couldn&apos;t find any teas matching &quot;{searchQuery}&quot;{searchCategory !== "All" && ` in ${searchCategory}`}
               </p>
               <button
                 onClick={() => router.push("/our-teas")}
