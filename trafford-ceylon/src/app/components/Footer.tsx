@@ -288,7 +288,7 @@ export const Footer = () => {
             <Link href="#" className="hover:underline">
               Cookie Policy
             </Link>
-            <Link href="#" className="hover:underline">
+            <Link href="/refund_returns" className="hover:underline">
               Refund & Return Policy
             </Link>
             <Link href="/" className="hover:underline">
