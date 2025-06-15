@@ -32,6 +32,7 @@ export default function WholesaleIntro() {
       const result = await res.json();
       if (result.success) {
         alert("Inquiry sent successfully!");
+        setIsModalOpen(false);
       } else {
         alert("Failed to send inquiry.");
       }
@@ -165,12 +166,13 @@ export default function WholesaleIntro() {
                       htmlFor="email"
                       className="block font-[Times] text-sm mb-1 text-[#2c5000]"
                     >
-                      Email Address
+                      Email Address <span className="text-red-600">*</span>
                     </label>
                     <input
                       type="email"
                       id="email"
                       placeholder="john@gmail.com"
+                      required
                       className="w-full px-3 py-2 rounded bg-white text-gray-800 border border-[#E2CB29]"
                     />
                   </div>
@@ -179,12 +181,13 @@ export default function WholesaleIntro() {
                       htmlFor="phone"
                       className="block font-[Times] text-sm mb-1 text-[#2c5000]"
                     >
-                      Phone Number
+                      Phone Number <span className="text-red-600">*</span>
                     </label>
                     <input
                       type="tel"
                       id="phone"
                       placeholder="+94 71 123 1234"
+                      required
                       className="w-full px-3 py-2 rounded bg-white text-gray-800 border border-[#E2CB29]"
                     />
                   </div>

@@ -257,12 +257,13 @@ export const Footer = () => {
                   htmlFor="email"
                   className="block font-[Times] text-sm mb-1"
                 >
-                  Email Address
+                  Email Address <span className="text-red-600">*</span>
                 </label>
                 <input
                   type="email"
                   id="email"
                   placeholder="john@gmail.com"
+                  required
                   className="w-full px-3 py-3 rounded bg-white text-gray-800"
                 />
               </div>
@@ -271,12 +272,13 @@ export const Footer = () => {
                   htmlFor="phone"
                   className="block font-[Times] text-sm mb-1"
                 >
-                  Phone Number
+                  Phone Number <span className="text-red-600">*</span>
                 </label>
                 <input
                   type="tel"
                   id="phone"
                   placeholder="+94 71 123 1234"
+                  required
                   className="w-full px-3 py-3 rounded bg-white text-gray-800"
                 />
               </div>
