@@ -39,12 +39,18 @@ export const Footer = () => {
                 </a>
               </li>
               <li>
-                <a href="detailed-delivery-information" className="hover:text-yellow-300">
+                <a
+                  href="detailed-delivery-information"
+                  className="hover:text-yellow-300"
+                >
                   Delivery
                 </a>
               </li>
               <li>
-                <a href="comprehensive-shipping-information" className="hover:text-yellow-300">
+                <a
+                  href="comprehensive-shipping-information"
+                  className="hover:text-yellow-300"
+                >
                   Shipping
                 </a>
               </li>
@@ -57,12 +63,18 @@ export const Footer = () => {
             </h3>
             <ul className="space-y-2 pl-3">
               <li>
-                <a href="https://www.instagram.com/traffordceylon" className="hover:text-yellow-300">
+                <a
+                  href="https://www.instagram.com/traffordceylon"
+                  className="hover:text-yellow-300"
+                >
                   Instagram
                 </a>
               </li>
               <li>
-                <a href="https://www.facebook.com/profile.php?id=100084001728091" className="hover:text-yellow-300">
+                <a
+                  href="https://www.facebook.com/profile.php?id=100084001728091"
+                  className="hover:text-yellow-300"
+                >
                   Facebook
                 </a>
               </li>
@@ -103,16 +115,28 @@ export const Footer = () => {
           </div>
 
           <div>
-            <h3 className="text-xl font-semibold font-[Times] mb-4">
+            <h3 className="text-xl font-semibold font-[Times] mb-1">
               WHATSAPP
             </h3>
-            <p className="pl-3">+94 70 366 0278</p>
+            <a
+              href="https://wa.me/94703660278"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block hover:opacity-80"
+            >
+              <p className="pl-3 hover:text-amber-300 ">+94 70 366 0278</p>
+            </a>
           </div>
 
           <div>
             <h3 className="text-xl font-semibold font-[Times] mb-4">OFFICE</h3>
             <ul className="space-y-2 pl-3">
-              <li>+1 562 615 5561</li>
+              <li>
+                <a href="tel:+15626155561" className=" hover:text-amber-300">
+                  +1 562 615 5561
+                </a>
+              </li>
+
               <li>1800 322 0616</li>
               <li>1800 322 0616</li>
             </ul>
