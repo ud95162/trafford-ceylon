@@ -96,7 +96,7 @@ export default function ContactUS() {
                 rel="noopener noreferrer"
                 className="block hover:opacity-80"
               >
-                <p className="pl-3 hover:text-amber-300 ">+94 70 366 0278</p>
+                <span className="pl-3 hover:text-amber-300 ">+94 70 366 0278</span>
               </a>
             </p>
           </div>
@@ -209,7 +209,7 @@ export default function ContactUS() {
                 rel="noopener noreferrer"
                 className="block hover:opacity-80"
               >
-                <p className=" hover:text-amber-300 ">+94 70 366 0278</p>
+                <span className=" hover:text-amber-300 ">+94 70 366 0278</span>
               </a>
             </div>
 

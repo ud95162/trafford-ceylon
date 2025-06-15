@@ -1,11 +1,46 @@
 "use client";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import React, { useState } from "react";
 
 export default function WholesaleIntro() {
   const router = useRouter();
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+   const [isSubmitting, setIsSubmitting] = useState(false);
+  
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+  
+    const formData = {
+      name: (document.getElementById("name") as HTMLInputElement)?.value || "",
+      company: (document.getElementById("company") as HTMLInputElement)?.value || "",
+      email: (document.getElementById("email") as HTMLInputElement)?.value || "",
+      phone: (document.getElementById("phone") as HTMLInputElement)?.value || "",
+      inquiry: (document.getElementById("inquiry") as HTMLSelectElement)?.value || "",
+      message: (document.getElementById("message") as HTMLTextAreaElement)?.value || "",
+    };
+  
+    try {
+      const res = await fetch("/api/send-inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+  
+      const result = await res.json();
+      if (result.success) {
+        alert("Inquiry sent successfully!");
+      } else {
+        alert("Failed to send inquiry.");
+      }
+    } catch (err) {
+      console.error("Submit error:", err);
+    }finally {
+      setIsSubmitting(false); 
+    }
+  };
 
   return (
     <section className="px-8 md:px-12 lg:px-24 py-16 bg-white font-[Times]">
@@ -93,7 +128,7 @@ export default function WholesaleIntro() {
               <h3 className="text-xl font-semibold font-[Times] mb-8 text-[#2c5000] text-center">
                 SEND YOUR INQUIRY
               </h3>
-              <form className="space-y-8">
+              <form className="space-y-8" onSubmit={handleSubmit}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label
@@ -186,11 +221,19 @@ export default function WholesaleIntro() {
                   ></textarea>
                 </div>
                 {/* Button aligned right-bottom */}
-                <div className="flex justify-end mt-6 ">
-                  <button className="border border-[#2c5000] text-[#2c5000] font-medium py-2 px-6 rounded-full hover:scale-105 transition duration-200">
-                    Submit
-                  </button>
-                </div>
+            <div className="flex justify-end mt-6 ">
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className={`border-2 border-[#E2CB29] text-[#E2CB29] font-medium py-2 px-6 rounded-full transition duration-200 ${
+                  isSubmitting
+                    ? "opacity-60 cursor-not-allowed"
+                    : "hover:scale-105"
+                }`}
+              >
+                {isSubmitting ? "Submitting..." : "Submit"}
+              </button>
+            </div>
               </form>
             </div>
             <button
