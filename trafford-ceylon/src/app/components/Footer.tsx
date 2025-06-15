@@ -11,12 +11,12 @@ export const Footer = () => {
             </h3>
             <ul className="space-y-2 pl-3">
               <li>
-                <a href="#" className="hover:text-yellow-300">
+                <a href="about" className="hover:text-yellow-300">
                   About Us
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-yellow-300">
+                <a href="our-teas" className="hover:text-yellow-300">
                   Our Teas
                 </a>
               </li>
@@ -39,7 +39,7 @@ export const Footer = () => {
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-yellow-300">
+                <a href="detailed-delivery-information" className="hover:text-yellow-300">
                   Delivery
                 </a>
               </li>
@@ -57,12 +57,12 @@ export const Footer = () => {
             </h3>
             <ul className="space-y-2 pl-3">
               <li>
-                <a href="#" className="hover:text-yellow-300">
+                <a href="https://www.instagram.com/traffordceylon" className="hover:text-yellow-300">
                   Instagram
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-yellow-300">
+                <a href="https://www.facebook.com/profile.php?id=100084001728091" className="hover:text-yellow-300">
                   Facebook
                 </a>
               </li>
