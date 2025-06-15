@@ -3,7 +3,9 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect} from "react";
+import { useSearchParams } from "next/navigation"; 
+
 
 const products = [ 
   {
@@ -155,13 +157,21 @@ const products = [
 
 export default function TeaGrid() {
   const [selectedFilter, setSelectedFilter] = useState("Popularity");
+  const [searchQuery, setSearchQuery] = useState("");
+  const searchParams = useSearchParams();
   const router = useRouter();
+ useEffect(() => {
+    const search = searchParams.get("search") || "";
+    setSearchQuery(search.trim());
+  }, [searchParams]);
 
-  const filteredProducts =
-    selectedFilter === "Popularity"
-      ? products
-      : products.filter((product) => product.name === selectedFilter);
-
+  const filteredProducts = products.filter((product) => {
+    const nameMatch =
+      selectedFilter === "Popularity" || product.name === selectedFilter;
+    const searchMatch = product.name.toLowerCase().includes(searchQuery.toLowerCase());
+    return nameMatch && searchMatch;
+  });
+ 
   return (
     <section className="justify-end mb-20">
       <div className="flex flex-col sm:flex-row justify-center md:justify-end items-start sm:items-center md:mr-20 mt-12 mb-12 gap-4">
@@ -196,6 +206,19 @@ export default function TeaGrid() {
           </div>
         </div>
       </div>
+      {/* Search Results Header */}
+{searchQuery && (
+  <div className="text-center py-8 bg-gray-50">
+    <h2 className="text-2xl font-bold text-[#3A6802] mb-2">Search Results</h2>
+    <p className="text-gray-600">
+      Showing {filteredProducts.length} result{filteredProducts.length !== 1 && "s"} for &quot;
+      <span className="font-semibold">{searchQuery}</span>&quot;
+    </p>
+  </div>
+)}
+
+
+
       <div className="bg-white py-3 px-12 sm:px-15 lg:px-56 font-[Times]">
         <div className="max-w-7xl mx-auto text-center">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-16 gap-y-12">
