@@ -88,9 +88,26 @@ export default function Header() {
       >
         <span className="font-medium flex items-center h-full font-serif">AWAKEN YOUR SENSES</span>
         <div className="flex items-center gap-3 h-full absolute right-6">
-          <Mail size={isScrolled ? 16 : 18} className="text-white transition-all duration-300" />
-          <Instagram size={isScrolled ? 16 : 18} className="text-white transition-all duration-300" />
-          <Phone size={isScrolled ? 16 : 18} className="text-white transition-all duration-300" />
+          <a
+            href="mailto:wholesale@traffordceylon.com"
+            aria-label="Email"
+          >
+            <Mail size={isScrolled ? 16 : 18} className="text-white transition-all duration-300 hover:text-[#3A6802]" />
+          </a>
+          <a
+            href="https://www.instagram.com/traffordceylon"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+          >
+            <Instagram size={isScrolled ? 16 : 18} className="text-white transition-all duration-300 hover:text-[#3A6802]" />
+          </a>
+          <a
+            href="tel:+15626155561"
+            aria-label="Phone"
+          >
+            <Phone size={isScrolled ? 16 : 18} className="text-white transition-all duration-300 hover:text-[#3A6802]" />
+          </a>
         </div>
       </div>
 
