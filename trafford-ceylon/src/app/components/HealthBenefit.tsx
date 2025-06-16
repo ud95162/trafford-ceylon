@@ -41,9 +41,13 @@ export default function CeylonBlackTeaSection() {
 
               {/* Button aligned right-bottom */}
               <div className="flex justify-start mt-6">
-                <button className="border-2 border-[#E2CB29] text-[#E2CB29] font-medium py-2 px-6 rounded-full hover:scale-110 transition duration-200">
+                
+                <a
+                  href="/about"
+                  className="border-2 border-[#E2CB29] text-[#E2CB29] font-medium py-2 px-6 rounded-full hover:scale-110 transition duration-200 inline-block"
+                >
                   Read More
-                </button>
+                </a>
               </div>
             </div>
           </div>

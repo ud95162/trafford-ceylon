@@ -220,9 +220,11 @@ export default function TeaGrid() {
       {searchQuery && (
         <div className="text-center py-8 bg-gray-50">
           <h2 className="text-2xl font-bold text-[#3A6802] mb-2">Search Results</h2>
-          <p className="text-gray-600">
-            Showing results for &quot;{searchQuery}&quot;{searchCategory !== "All" && ` in ${searchCategory}`}
-          </p>
+         <p className="text-gray-600">
+          Showing results for &quot;{searchQuery}&quot;
+          {searchCategory !== "All" && ` in ${searchCategory}`}
+          {selectedFilter !== "Popularity" && `, "${selectedFilter}"`}
+        </p>
         </div>
       )}
 
