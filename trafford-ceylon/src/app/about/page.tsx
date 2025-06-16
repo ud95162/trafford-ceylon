@@ -215,23 +215,27 @@ export default function AboutUS() {
               been used in all Trafford Tea blends, which has many health
               benefits.
             </p>
-            <div className="flex text-lg items-center mt-12 md:mt-18 justify-center text-[#3A6802] font-medium cursor-pointer hover:scale-105 transition-transform"  onClick={() => setShowMore(true)}>
-              <span>{showMore ? "Read Less" : "Read More"}</span>
-              <svg
-                className="w-4 h-4 ml-1 mt-[1px] text-[#3A6802]"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M19 9l-7 7-7-7"
-                />
-              </svg>
-            </div>
+            <div
+  className="flex text-lg items-center mt-12 md:mt-18 justify-center text-[#3A6802] font-medium cursor-pointer hover:scale-105 transition-transform"
+  onClick={() => setShowMore((prev) => !prev)}
+>
+  <span>{showMore ? "Read Less" : "Read More"}</span>
+  <svg
+    className="w-4 h-4 ml-1 mt-[1px] text-[#3A6802] transition-transform duration-200"
+    fill="none"
+    stroke="currentColor"
+    viewBox="0 0 24 24"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth={2}
+      d={showMore ? "M5 15l7-7 7 7" : "M19 9l-7 7-7-7"}
+    />
+  </svg>
+</div>
+
           </div>
         </div>
       </section>
