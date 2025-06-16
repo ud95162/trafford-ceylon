@@ -11,16 +11,62 @@ const products = [
     description: "20 Tea Bags",
     image: "/tea1.png",
     longDescription:
-      "English Breakfast Tea is a non-flavored black tea blend preferred by traditional tea drinkers. It is the most popular blended tea in the tea culture and is made from a blend of black teas. As a result, it tends to be stronger than herbal tea and green tea.",
+      "English Breakfast Tea is a non-flavored black tea blend preferred by traditional tea drinkers . Although it is customary to have this tea during breakfast, as the name suggests, this tea can be taken at any time of the day because it is a refreshing cup of tea. It is the most popular blended tea in the tea culture and is made from a blend of black teas. As a result, it tends to be stronger than herbal tea and green tea.",
     details: {
       ingredients: "100% Pure Ceylon Black Tea",
       weight: "40 g (20 x 2 g)",
       note: "Also Available in 25 Tea Bag Option",
     },
-    flavorProfile:
-      "A full-bodied, brisk and malty cup with a bold black tea flavor. Rich aroma, ideal with milk.",
-    packaging:
-      "20 tea bags packed in foil pouches for freshness. Each carton holds 20x2g tea bags.",
+    flavorProfile: [
+      { label: "AROMA", value: "Rich, malty" },
+      {
+        label: "APPEARANCE",
+        value:
+          "The liquor presents a deep amber color, clear and bright, promising a full-bodied taste.",
+      },
+      {
+        label: "TASTING NOTES",
+        value: "Bold and brisk, awakening the senses with its strength.",
+      },
+      { label: "CAFFEINE", value: "Medium" },
+      {
+        label: "PAIRINGS",
+        value:
+          "Ideal with a hearty breakfast, complementing both sweet pastries and savory dishes like eggs and bacon.",
+      },
+    ],
+
+    packaging: [
+      {
+        label: "TEA BAG",
+        value:
+          "Compostable unbleached tea bags weighing 2g each individually wrapped into a foil pouch",
+      },
+      {
+        label: "BOX",
+        value: "Recyclable carton box",
+      },
+      {
+        label: "",
+        value: "1 box – 20 tea bags",
+      },
+      {
+        label: "",
+        value: "72 boxes per master carton",
+      },
+      {
+        label: "",
+        value: '320 master cartons in a 20" Container',
+      },
+      {
+        label: "",
+        value: '640 master cartons in a 40" Container',
+      },
+      {
+        label: "",
+        value: '710 Master cartons in a 40" HC Container',
+      },
+    ],
   },
   {
     id: "earl-gray",
@@ -378,14 +424,14 @@ export default function ProductPage() {
             <li>{product.details.note}</li>
           </ul>
 
-            <div className="flex justify-center md:justify-end">
+          <div className="flex justify-center md:justify-end">
             <a
               href="/contact-us"
               className="bg-[#3A6802] text-white px-6 py-2 rounded-full hover:bg-[#2c5000] transition"
             >
               Contact Us
             </a>
-            </div>
+          </div>
         </div>
       </div>
 
@@ -418,11 +464,16 @@ export default function ProductPage() {
               />
             </svg>
           </button>
-          {flavorProfileOpen && (
-            <div className="px-4 pb-4">
-              <p className="text-gray-700 leading-relaxed">
-                {product.flavorProfile}
-              </p>
+          {flavorProfileOpen && Array.isArray(product.flavorProfile) && (
+            <div className="px-4 pb-4 space-y-3">
+              {product.flavorProfile.map((item, idx) => (
+                <p key={idx} className="text-gray-800">
+                  <span className="font-bold text-black uppercase mr-1">
+                    {item.label}:
+                  </span>
+                  <span>{item.value}</span>
+                </p>
+              ))}
             </div>
           )}
         </div>
@@ -453,10 +504,21 @@ export default function ProductPage() {
             </svg>
           </button>
           {packagingOpen && (
-            <div className="px-4 pb-4">
-              <p className="text-gray-700 leading-relaxed">
-                {product.packaging}
-              </p>
+            <div className="px-4 pb-4 space-y-2">
+              {Array.isArray(product.packaging) ? (
+                product.packaging.map((item, idx) => (
+                  <p key={idx} className="text-gray-800">
+                    {item.label && (
+                      <span className="font-bold text-black uppercase mr-1">
+                        {item.label}:
+                      </span>
+                    )}
+                    <span>{item.value}</span>
+                  </p>
+                ))
+              ) : (
+                <p className="text-gray-800">{product.packaging}</p>
+              )}
             </div>
           )}
         </div>
