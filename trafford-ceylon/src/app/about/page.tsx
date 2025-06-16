@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 
 export default function AboutUS() {
   const [showMore, setShowMore] = useState(false);
@@ -245,6 +245,7 @@ export default function AboutUS() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 100 }}
             transition={{ duration: 0.6, ease: "easeInOut" }}
+            className="w-full"
           >
             <section className="px-6 md:px-12 lg:px-30 lg:pl-55  pb-12 bg-white font-[Times] text-justify">
               <h2 className="text-2xl md:text-3xl font-bold text-[#3A6802] mb-6 text-center md:text-left">
