@@ -41,29 +41,33 @@ const products = [
     description: "20 Tea Bags",
     image: "/tea2.png",
     longDescription:
-      "A refined blend of premium Ceylon black tea with natural bergamot flavor. Perfectly balanced to create a citrusy and floral aroma.",
+      "This is a tea with a black tea base, flavored with the natural oil from the fruit of bergamot orange, which gives the tea a smooth citrusy flavor to produce a fragrant classic Earl Grey Tea. Is there anything better than breathing in a warm cup of fragrant tea right before you take a sip?",
     details: {
-      ingredients: "Ceylon Black Tea, Bergamot Extract",
+      ingredients: "100% Pure Ceylon Black Tea, Natural Bergamot Oil",
       weight: "40 g (20 x 2 g)",
       note: "Also Available in 25 Tea Bag Option",
     },
     flavorProfile: [
-      { label: "AROMA", value: "Rich, malty" },
-      { label: "APPEARANCE", value: "The liquor presents a deep amber color, clear and bright, promising a full-bodied taste.", },
-      { label: "TASTING NOTES", value: "Bold and brisk, awakening the senses with its strength.", },
-      { label: "CAFFEINE", value: "Medium" },
-      { label: "PAIRINGS", value: "Ideal with a hearty breakfast, complementing both sweet pastries and savory dishes like eggs and bacon.", },
-    ],
+    { label: "Aroma", value: "Citrusy, with a hint of floral bergamot." },
+    { label: "Appearance", value: "Golden amber, clear." },
+    { label: "Tasting Notes", value: "Smooth, with a bright citrusy flavor and floral undertones." },
+    { label: "Caffeine", value: "Medium." },
+    { label: "Pairings", value: "Complements butter cookies, lemon cakes, or scones." },
+  ],
+   packaging: [
+    {
+      label: "Tea Bag",
+      value:
+        "Compostable unbleached tea bags weighing 2g each individually wrapped into a foil pouch",
+    },
+    { label: "Box", value: "Recyclable carton box" },
+    { label: "", value: "1 box – 20 tea bags" },
+    { label: "", value: "72 boxes per master carton" },
+    { label: "", value: '320 master cartons in a 20" Container' },
+    { label: "", value: '640 master cartons in a 40" Container' },
+    { label: "", value: '710 Master cartons in a 40" HC Container' },
+  ],
 
-    packaging: [
-      { label: "TEA BAG", value: "Compostable unbleached tea bags weighing 2g each individually wrapped into a foil pouch", },
-      { label: "BOX", value: "Recyclable carton box", },
-      { label: "", value: "1 box – 20 tea bags", },
-      { label: "", value: "72 boxes per master carton", },
-      { label: "", value: '320 master cartons in a 20" Container', },
-      { label: "", value: '640 master cartons in a 40" Container', },
-      { label: "", value: '710 Master cartons in a 40" HC Container', },
-    ],
   },
   {
     id: "bop-fannings",
@@ -71,50 +75,111 @@ const products = [
     description: "20 Tea Bags",
     image: "/tea3.png",
     longDescription:
-      "A strong and brisk tea ideal for those who love a robust cup. BOP Fannings brews quickly and delivers full-bodied flavor.",
+      "For the discerning tea drinker preferring strictly the natural quality and flavor of tea, this medium strength tea, bright and full-bodied, with its own distinct tea aroma, is definitely the best choice.",
     details: {
-      ingredients: "Broken Orange Pekoe Fannings Black Tea",
+      ingredients: "100% Pure Ceylon Black Tea",
       weight: "40 g (20 x 2 g)",
       note: "Also Available in 25 Tea Bag Option",
     },
-    flavorProfile:
-      "Bold, robust and intense with a quick brewing time. Full-bodied with a strong astringent finish.",
-    packaging:
-      "Premium tea bags in moisture-resistant packaging. 20 individually sealed bags for optimal freshness.",
+    flavorProfile: [
+      { label: "Aroma", value: "Mildly malty, earthy" },
+      { label: "Appearance", value: "Dark brown, rich, and opaque" },
+      { label: "Tasting Notes", value: "Robust and slightly astringent" },
+      { label: "Caffeine", value: "High" },
+      { label: "Pairings", value: "Perfect with savory snacks, spicy curries, or biscuits" },
+    ],
+    packaging: [
+      {
+        label: "Tea Bag",
+        value: "Compostable unbleached tea bags weighing 2g each individually wrapped into a foil pouch",
+      },
+      { label: "Box", value: "Recyclable carton box" },
+      { label: "", value: "1 box – 20 tea bags" },
+      { label: "", value: "72 boxes per master carton" },
+      { label: "", value: '320 master cartons in a 20" Container' },
+      { label: "", value: '640 master cartons in a 40" Container' },
+      { label: "", value: '710 Master cartons in a 40" HC Container' },
+    ],
   },
   {
-    id: "earl-gray-25",
-    name: "Earl Gray",
-    description: "25 Tea Bags",
-    image: "/tea4.png",
-    longDescription:
-      "A stronger serving of our classic Earl Gray for those who want a longer lasting citrusy tea experience.",
-    details: {
-      ingredients: "Ceylon Black Tea, Bergamot Oil",
-      weight: "50 g (25 x 2 g)",
-      note: "Also Available in 20 Tea Bag Option",
-    },
-    flavorProfile:
-      "Classic Earl Gray with enhanced bergamot oil for a more pronounced citrus flavor. Aromatic and refreshing.",
-    packaging:
-      "Economy pack with 25 tea bags in protective foil wrapping. Larger box format for frequent tea drinkers.",
+  id: "earl-gray-25",
+  name: "Earl Gray",
+  description: "25 Tea Bags",
+  image: "/tea4.png",
+  longDescription:
+    "This is a tea with a black tea base, flavored with the natural oil from the fruit of bergamot orange, which gives the tea a smooth citrusy flavor to produce a fragrant classic Earl Grey Tea. Is there anything better than breathing in a warm cup of fragrant tea right before you take a sip?",
+  details: {
+    ingredients: "100% Pure Ceylon Black Tea, Natural Bergamot Oil",
+    weight: "50 g (25 x 2 g)",
+    note: "Also Available in 20 Tea Bag Option"
   },
+  flavorProfile: [
+    { label: "Aroma", value: "Citrusy, with a hint of floral bergamot." },
+    { label: "Appearance", value: "Golden amber, clear." },
+    { label: "Tasting Notes", value: "Smooth, with a bright citrusy flavor and floral undertones." },
+    { label: "Caffeine", value: "Medium." },
+    { label: "Pairings", value: "Complements butter cookies, lemon cakes, or scones." }
+  ],
+  packaging: [
+    {
+      label: "Tea Bag",
+      value: "Compostable unbleached tea bags weighing 2g each individually wrapped into a foil pouch"
+    },
+    { label: "Box", value: "Recyclable carton box" },
+    { label: "", value: "1 box – 20 tea bags" },
+    { label: "", value: "72 boxes per master carton" },
+    { label: "", value: '320 master cartons in a 20" Container' },
+    { label: "", value: '640 master cartons in a 40" Container' },
+    { label: "", value: '710 Master cartons in a 40" HC Container' }
+  ]
+ },
   {
     id: "english-breakfast-25",
     name: "English Breakfast",
     description: "25 Tea Bags",
     image: "/tea5.png",
     longDescription:
-      "The same bold and brisk blend in a larger pack. Ideal for daily morning tea lovers.",
-    details: {
-      ingredients: "100% Pure Ceylon Black Tea",
-      weight: "50 g (25 x 2 g)",
-      note: "Also Available in 20 Tea Bag Option",
+    "English Breakfast Tea is a non-flavored black tea blend preferred by traditional tea drinkers. Although it is customary to have this tea during breakfast, as the name suggests, this tea can be taken at any time of the day because it is a refreshing cup of tea. It is the most popular blended tea in the tea culture and is made from a blend of black teas. As a result, it tends to be stronger than herbal tea and green tea.",
+  details: {
+    ingredients: "100% Pure Ceylon Black Tea",
+    weight: "50 g (25 x 2 g)",
+    note: "Also Available in 20 Tea Bag Option"
+  },
+  flavorProfile: [
+    { label: "AROMA", value: "Rich, malty" },
+    {
+      label: "APPEARANCE",
+      value:
+        "The liquor presents a deep amber color, clear and bright, promising a full-bodied taste."
     },
-    flavorProfile:
-      "Traditional morning blend with full-bodied strength and malty undertones. Perfect wake-up tea.",
-    packaging:
-      "Value pack containing 25 individually wrapped tea bags. Sturdy cardboard box with easy-open design.",
+    {
+      label: "TASTING NOTES",
+      value:
+        "Bold and brisk, awakening the senses with its strength."
+    },
+    { label: "CAFFEINE", value: "Medium" },
+    {
+      label: "PAIRINGS",
+      value:
+        "Ideal with a hearty breakfast, complementing both sweet pastries and savory dishes like eggs and bacon."
+    }
+  ],
+  packaging: [
+    {
+      label: "TEA BAG",
+      value:
+        "Compostable unbleached tea bags weighing 2g each individually wrapped into a foil pouch"
+    },
+    {
+      label: "BOX",
+      value: "Recyclable carton box"
+    },
+    { label: "", value: "1 box – 20 tea bags" },
+    { label: "", value: "72 boxes per master carton" },
+    { label: "", value: '320 master cartons in a 20" Container' },
+    { label: "", value: '640 master cartons in a 40" Container' },
+    { label: "", value: '710 Master cartons in a 40" HC Container' }
+  ]
   },
   {
     id: "bop-fannings-25",
@@ -122,16 +187,38 @@ const products = [
     description: "25 Tea Bags",
     image: "/tea6.png",
     longDescription:
-      "Enjoy a strong cup with every brew, perfect for those who prefer a quick, intense tea flavor.",
+      "For the discerning tea drinker preferring strictly the natural quality and flavor of tea, this medium strength tea, bright and full-bodied, with its own distinct tea aroma, is definitely the best choice.",
     details: {
-      ingredients: "Premium BOP Fannings Ceylon Tea",
+      ingredients: "100% Pure Ceylon Black Tea",
       weight: "50 g (25 x 2 g)",
       note: "Also Available in 20 Tea Bag Option",
     },
-    flavorProfile:
-      "Extra strong and brisk with rapid brewing characteristics. Rich, dark liquor with powerful tea flavor.",
-    packaging:
-      "Bulk pack of 25 premium tea bags. Double-sealed packaging ensures maximum flavor retention.",
+    flavorProfile: [
+      { label: "Aroma", value: "Mildly malty, earthy" },
+      { label: "Appearance", value: "Dark brown, rich, and opaque" },
+      {
+        label: "Tasting Notes",
+        value: "Robust and slightly astringent",
+      },
+      { label: "Caffeine", value: "High" },
+      {
+        label: "Pairings",
+        value: "Perfect with savory snacks, spicy curries, or biscuits",
+      },
+    ],
+    packaging: [
+      {
+        label: "Tea Bag",
+        value:
+          "Compostable unbleached tea bags weighing 2g each individually wrapped into a foil pouch",
+      },
+      { label: "Box", value: "Recyclable carton box" },
+      { label: "", value: "1 box – 20 tea bags" },
+      { label: "", value: "72 boxes per master carton" },
+      { label: "", value: '320 master cartons in a 20" Container' },
+      { label: "", value: '640 master cartons in a 40" Container' },
+      { label: "", value: '710 Master cartons in a 40" HC Container' },
+    ],
   },
   {
     id: "lemon-ginger-25",
@@ -139,50 +226,118 @@ const products = [
     description: "25 Tea Bags",
     image: "/tea7.png",
     longDescription:
-      "A warming and invigorating herbal blend of natural lemon and ginger. Ideal for relaxation and digestion.",
+      "Lemon and Ginger Ceylon Black Tea is a zesty blend, capturing the tangy taste of lemons and the spicy notes of ginger, combined with the robust flavor of Ceylon black teas cultivated in the lush landscapes of Sri Lanka.",
     details: {
-      ingredients: "Lemongrass, Ginger, Natural Flavors",
+      ingredients: "100% Pure Ceylon Black Tea, Natural Lemon and Ginger Flavors",
       weight: "50 g (25 x 2 g)",
       note: "Also Available in 20 Tea Bag Option",
     },
-    flavorProfile:
-      "Zesty lemon with warming ginger spice. Refreshing citrus notes balanced with gentle heat and aromatic herbs.",
-    packaging:
-      "Herbal tea bags in airtight foil sachets. 25-count box with vibrant design reflecting natural ingredients.",
+    flavorProfile: [
+      { label: "Aroma", value: "Bright lemon with spicy ginger" },
+      { label: "Appearance", value: "Vibrant yellow, clear" },
+      { label: "Tasting Notes", value: "Zesty, refreshing with a warm, spicy finish" },
+      { label: "Caffeine", value: "Medium" },
+      { label: "Pairings", value: "Lemon desserts, light pastries, or savory crackers" },
+    ],
+    packaging: [
+      {
+        label: "Tea Bag",
+        value:
+          "Compostable unbleached tea bags weighing 2g each individually wrapped into a foil pouch",
+      },
+      { label: "Box", value: "Recyclable carton box" },
+      { label: "", value: "1 box – 20 tea bags" },
+      { label: "", value: "72 boxes per master carton" },
+      { label: "", value: '320 master cartons in a 20" Container' },
+      { label: "", value: '640 master cartons in a 40" Container' },
+      { label: "", value: '710 Master cartons in a 40" HC Container' },
+    ],
   },
   {
     id: "irish-breakfast-25",
     name: "Irish Breakfast",
     description: "25 Tea Bags",
     image: "/tea8.png",
-    longDescription:
-      "A richer and maltier blend than English Breakfast. Bold and energizing, it's a favorite for strong tea enthusiasts.",
-    details: {
-      ingredients: "Ceylon and Assam Black Tea Blend",
-      weight: "50 g (25 x 2 g)",
-      note: "Also Available in 20 Tea Bag Option",
+     longDescription:
+    "Irish Breakfast tea is a robust and full-bodied blend of black teas. It delivers a strong, malty flavor with a slightly smoky undertone. This hearty brew is a classic choice for a satisfying start to the day.",
+  details: {
+    ingredients: "Pure Ceylon Tea",
+    weight: "50 g (25 x 2 g)",
+    note: "Also Available in 20 Tea Bag Option"
+  },
+  flavorProfile: [
+    {
+      label: "Aroma",
+      value:
+        "Bright and brisk with prominent citrus notes, a touch of malt, and a hint of honeyed sweetness."
     },
-    flavorProfile:
-      "Rich, malty and robust with stronger character than English Breakfast. Deep copper color with hearty flavor.",
-    packaging:
-      "Premium blend in 25 individually wrapped tea bags. Traditional Irish-themed packaging with quality seal.",
+    {
+      label: "Appearance",
+      value: "Vibrant coppery red, crystal clear with a rich hue."
+    },
+    {
+      label: "Tasting Notes",
+      value:
+        "Lively and robust, featuring a balanced astringency with notes of lemon zest, sweet malt, and a faint undertone of dried apricot. The finish is smooth with a gentle tannic edge."
+    },
+    {
+      label: "Caffeine",
+      value: "Medium"
+    },
+    {
+      label: "Pairings",
+      value:
+        "Classic Irish fry-up, buttered soda bread, shortbread cookies, or mild cheddar cheese."
+    }
+  ],
+  packaging: [
+    {
+      label: "Tea Bag",
+      value:
+        "Compostable unbleached tea bags weighing 2g each individually wrapped into a foil pouch"
+    },
+    {
+      label: "Box",
+      value: "Recyclable carton box"
+    },
+    { label: "", value: "1 box – 20 tea bags" },
+    { label: "", value: "72 boxes per master carton" },
+    { label: "", value: '320 master cartons in a 20" Container' },
+    { label: "", value: '640 master cartons in a 40" Container' },
+    { label: "", value: '710 Master cartons in a 40" HC Container' }
+  ]
   },
   {
     id: "cardamom-cinnamon-chai-25",
     name: "Cardamom & Cinnamon Chai",
     description: "25 Tea Bags",
     image: "/tea9.png",
-    longDescription:
-      "A spiced tea blend with aromatic cardamom and sweet cinnamon. Perfect with or without milk.",
-    details: {
-      ingredients: "Black Tea, Cinnamon, Cardamom",
-      weight: "50 g (25 x 2 g)",
-      note: "Also Available in 20 Tea Bag Option",
+     longDescription:
+    "Indulge in a symphony of flavors with our Cardamom Chai Tea, where tradition meets innovation. Each sip dances with the aromatic warmth of cardamom, blended seamlessly with our finest black tea leaves. The result is a harmonious fusion of bold spices and smooth black tea, creating a truly enchanting experience for your senses.",
+  details: {
+    ingredients: "Pure Ceylon Tea, Natural Cardamom, Natural Cinnamon, Natural Cloves",
+    weight: "50 g (25 x 2 g)",
+    note: "Also Available in 20 Tea Bag Option"
+  },
+  flavorProfile: [
+    { label: "Aroma", value: "Spicy, warm with sweet notes of cardamom and cinnamon" },
+    { label: "Appearance", value: "Deep reddish-brown, bright" },
+    { label: "Tasting Notes", value: "Rich, spicy-sweet with lingering warmth" },
+    { label: "Caffeine", value: "Medium" },
+    { label: "Pairings", value: "Indian curries, cinnamon rolls, or nut-based desserts" }
+  ],
+  packaging: [
+    {
+      label: "Tea Bag",
+      value: "Compostable unbleached tea bags weighing 2g each individually wrapped into a foil pouch"
     },
-    flavorProfile:
-      "Warm spices with sweet cinnamon and exotic cardamom. Aromatic chai blend with authentic Indian flavors.",
-    packaging:
-      "Spice-infused tea bags in protective wrapping. 25-count chai box with traditional spice artwork design.",
+    { label: "Box", value: "Recyclable carton box" },
+    { label: "", value: "1 box – 25 tea bags" },
+    { label: "", value: "72 boxes per master carton" },
+    { label: "", value: '320 master cartons in a 20" Container' },
+    { label: "", value: '640 master cartons in a 40" Container' },
+    { label: "", value: '710 Master cartons in a 40" HC Container' }
+  ]
   },
   {
     id: "lemon-ginger",
@@ -190,50 +345,132 @@ const products = [
     description: "20 Tea Bags",
     image: "/tea10.png",
     longDescription:
-      "A smaller pack of our revitalizing lemon and ginger tea. Ideal for after-meal freshness.",
-    details: {
-      ingredients: "Ginger Root, Lemon Peel",
-      weight: "40 g (20 x 2 g)",
-      note: "Also Available in 25 Tea Bag Option",
+    "Irish Breakfast tea is a robust and full-bodied blend of black teas. It delivers a strong, malty flavor with a slightly smoky undertone. This hearty brew is a classic choice for a satisfying start to the day.",
+  details: {
+    ingredients: "Pure Ceylon Tea",
+    weight: "40 g (20 x 2 g)",
+    note: "Also Available in 25 Tea Bag Option"
+  },
+  flavorProfile: [
+    {
+      label: "Aroma",
+      value:
+        "Bright and brisk with prominent citrus notes, a touch of malt, and a hint of honeyed sweetness."
     },
-    flavorProfile:
-      "Natural ginger root warmth with bright lemon peel freshness. Cleansing and digestive with citrus finish.",
-    packaging:
-      "Compact 20-bag box with natural ingredient imagery. Individual foil wraps preserve essential oils.",
+    {
+      label: "Appearance",
+      value: "Vibrant coppery red, crystal clear with a rich hue."
+    },
+    {
+      label: "Tasting Notes",
+      value:
+        "Lively and robust, featuring a balanced astringency with notes of lemon zest, sweet malt, and a faint undertone of dried apricot. The finish is smooth with a gentle tannic edge."
+    },
+    {
+      label: "Caffeine",
+      value: "Medium"
+    },
+    {
+      label: "Pairings",
+      value:
+        "Classic Irish fry-up, buttered soda bread, shortbread cookies, or mild cheddar cheese."
+    }
+  ],
+  packaging: [
+    {
+      label: "Tea Bag",
+      value:
+        "Compostable unbleached tea bags weighing 2g each individually wrapped into a foil pouch"
+    },
+    {
+      label: "Box",
+      value: "Recyclable carton box"
+    },
+    {
+      label: "",
+      value: "1 box – 20 tea bags"
+    },
+    {
+      label: "",
+      value: "72 boxes per master carton"
+    },
+    {
+      label: "",
+      value: '320 master cartons in a 20" Container'
+    },
+    {
+      label: "",
+      value: '640 master cartons in a 40" Container'
+    },
+    {
+      label: "",
+      value: '710 Master cartons in a 40" HC Container'
+    }
+  ]
   },
   {
     id: "irish-breakfast",
     name: "Irish Breakfast",
     description: "20 Tea Bags",
     image: "/tea11.png",
-    longDescription:
-      "A compact pack for daily use. Bold, malty and satisfying.",
-    details: {
-      ingredients: "Strong Assam and Ceylon Tea",
-      weight: "40 g (20 x 2 g)",
-      note: "Also Available in 25 Tea Bag Option",
+     longDescription:
+    "Indulge in a symphony of flavors with our Cardamom Chai Tea, where tradition meets innovation. Each sip dances with the aromatic warmth of cardamom, blended seamlessly with our finest black tea leaves. The result is a harmonious fusion of bold spices and smooth black tea, creating a truly enchanting experience for your senses.",
+  details: {
+    ingredients: "Pure Ceylon Tea, Natural Cardamom, Natural Cinnamon, Natural Cloves",
+    weight: "40 g (20 x 2 g)",
+    note: "Also Available in 25 Tea Bag Option"
+  },
+  flavorProfile: [
+    { label: "Aroma", value: "Spicy, warm with sweet notes of cardamom and cinnamon" },
+    { label: "Appearance", value: "Deep reddish-brown, bright" },
+    { label: "Tasting Notes", value: "Rich, spicy-sweet with lingering warmth" },
+    { label: "Caffeine", value: "Medium" },
+    { label: "Pairings", value: "Indian curries, cinnamon rolls, or nut-based desserts" }
+  ],
+  packaging: [
+    {
+      label: "Tea Bag",
+      value: "Compostable unbleached tea bags weighing 2g each individually wrapped into a foil pouch"
     },
-    flavorProfile:
-      "Bold Assam strength with Ceylon smoothness. Malty, full-bodied with excellent morning vigor.",
-    packaging:
-      "Standard 20-count box with heritage Irish breakfast design. Quality tea bags in moisture-proof wrapping.",
+    { label: "Box", value: "Recyclable carton box" },
+    { label: "", value: "1 box – 20 tea bags" },
+    { label: "", value: "72 boxes per master carton" },
+    { label: "", value: '320 master cartons in a 20" Container' },
+    { label: "", value: '640 master cartons in a 40" Container' },
+    { label: "", value: '710 Master cartons in a 40" HC Container' }
+  ]
   },
   {
     id: "cardamom-cinnamon-chai",
     name: "Cardamom & Cinnamon Chai",
     description: "20 Tea Bags",
     image: "/tea12.png",
-    longDescription:
-      "Same flavorful chai with a warm spice blend, now in a 20-bag format.",
-    details: {
-      ingredients: "Ceylon Black Tea, Cardamom, Cinnamon",
-      weight: "40 g (20 x 2 g)",
-      note: "Also Available in 25 Tea Bag Option",
+   longDescription:
+    "Lemon and Ginger Ceylon Black Tea is a zesty blend, capturing the tangy taste of lemons and the spicy notes of ginger, combined with the robust flavor of Ceylon black teas cultivated in the lush landscapes of Sri Lanka.",
+  details: {
+    ingredients: "100% Pure Ceylon Black Tea, Natural Lemon and Ginger Flavors",
+    weight: "40 g (20 x 2 g)",
+    note: "Also Available in 25 Tea Bag Option"
+  },
+  flavorProfile: [
+    { label: "Aroma", value: "Bright lemon with spicy ginger" },
+    { label: "Appearance", value: "Vibrant yellow, clear" },
+    { label: "Tasting Notes", value: "Zesty, refreshing with a warm, spicy finish" },
+    { label: "Caffeine", value: "Medium" },
+    { label: "Pairings", value: "Lemon desserts, light pastries, or savory crackers" }
+  ],
+  packaging: [
+    {
+      label: "Tea Bag",
+      value: "Compostable unbleached tea bags weighing 2g each individually wrapped into a foil pouch"
     },
-    flavorProfile:
-      "Authentic chai spices with Ceylon black tea base. Warming cardamom and sweet cinnamon create perfect balance.",
-    packaging:
-      "Traditional chai packaging with 20 spice-blend tea bags. Aromatic seal maintains authentic spice fragrance.",
+    { label: "Box", value: "Recyclable carton box" },
+    { label: "", value: "1 box – 20 tea bags" },
+    { label: "", value: "72 boxes per master carton" },
+    { label: "", value: '320 master cartons in a 20" Container' },
+    { label: "", value: '640 master cartons in a 40" Container' },
+    { label: "", value: '710 Master cartons in a 40" HC Container' }
+  ]
   },
 ];
 
