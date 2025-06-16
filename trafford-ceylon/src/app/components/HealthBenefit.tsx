@@ -43,7 +43,7 @@ export default function CeylonBlackTeaSection() {
               <div className="flex justify-start mt-6">
                 
                 <a
-                  href="/about"
+                  href="/ceylon-black-tea"
                   className="border-2 border-[#E2CB29] text-[#E2CB29] font-medium py-2 px-6 rounded-full hover:scale-110 transition duration-200 inline-block"
                 >
                   Read More

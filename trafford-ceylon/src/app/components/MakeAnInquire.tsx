@@ -85,9 +85,9 @@ export default function InquireSection() {
 
               {/* Only show this button on medium+ screens, centered below middle card */}
               {item.hasButton && (
-                <div className="mt-4 hidden md:block ">
+                <div className="mt-8 hidden md:block ">
                   
-                    <button className="bg-[#3A6802] text-white text-lg px-6 py-2 rounded-full hover:bg-[#305904] transition"  onClick={() => setIsModalOpen(true)}>
+                    <button className="bg-[#3A6802] text-white text-lg px-6 py-3 rounded-full hover:bg-[#305904] hover:scale-110 transition"  onClick={() => setIsModalOpen(true)}>
                       Make An Inquiry
                     </button>
                  
