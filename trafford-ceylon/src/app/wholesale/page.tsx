@@ -87,7 +87,7 @@ export default function WholesaleIntro() {
 
           <div className="mt-6 flex flex-wrap gap-4 justify-center lg:justify-end">
             <button
-              onClick={() => router.push("/learn-more")}
+              onClick={() => router.push("/discover-our-wholesale-brand")}
               className="border-3 border-[#E2CB29] text-[#E2CB29] hover:bg-[#E2CB29] hover:text-white px-6 py-2 rounded-full transition font-medium"
             >
               Learn More

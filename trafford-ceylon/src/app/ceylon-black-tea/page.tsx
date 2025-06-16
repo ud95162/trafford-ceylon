@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export default function HeroSection() {
+export default function HealthReadMore() {
   return (
     <>
       <section className="w-full ">
@@ -38,7 +38,7 @@ export default function HeroSection() {
           </div>
         </div>
       </section>
-      <section className="px-6 md:px-32 py-10  font-[Times] text-justify">
+      <section className="px-6 md:px-16 lg:px-32 py-10  font-[Times] text-justify">
         <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-[#3A6802] mb-6 mt-8 text-center ">
           Ceylon Black Tea: A Taste Of Tradition
         </h2>
