@@ -659,12 +659,12 @@ export default function ProductPage() {
         </h2>
 
         {/* Flavor Profile Dropdown */}
-        <div className="border border-gray-200 rounded-lg mb-4">
+        <div className="border border-gray-200 rounded-lg mb-4 overflow-hidden transition-all duration-[800ms] ">
           <button
             onClick={() => setFlavorProfileOpen(!flavorProfileOpen)}
-            className="w-full flex items-center justify-between p-4 text-left hover:bg-gray-100"
+            className="w-full flex items-center justify-between p-4 text-left bg-gray-50 hover:bg-gray-100"
           >
-            <span className="font-medium text-gray-800 mb-3">FLAVOR PROFILE</span>
+            <span className="font-semibold text-gray-600 mb-3">FLAVOR PROFILE</span>
             <svg
               className={`w-5 h-5 text-gray-500 transition-transform ${
                 flavorProfileOpen ? "rotate-180" : ""
@@ -681,47 +681,55 @@ export default function ProductPage() {
               />
             </svg>
           </button>
-          {flavorProfileOpen && Array.isArray(product.flavorProfile) && (
-            <div className="px-4 pb-4 space-y-4">
-              {product.flavorProfile.map((item, idx) => (
-                <p key={idx} className="text-gray-800">
+
+          <div
+            className={`px-4  transition-all duration-700 ease-in-out overflow-hidden ${
+              flavorProfileOpen ? "max-h-[1000px] opacity-100" : "max-h-0 opacity-0"
+            }`}
+          >
+            {Array.isArray(product.flavorProfile) &&
+              product.flavorProfile.map((item, idx) => (
+                <p key={idx} className="text-gray-800 mb-4">
                   <span className="font-bold text-black uppercase mr-1">
                     {item.label}:
                   </span>
                   <span>{item.value}</span>
                 </p>
               ))}
-            </div>
-          )}
+          </div>
         </div>
 
-        {/* Packaging and Loadability Dropdown */}
-        <div className="border border-gray-200 rounded-lg">
-          <button
-            onClick={() => setPackagingOpen(!packagingOpen)}
-            className="w-full flex items-center justify-between p-4 text-left hover:bg-gray-50"
-          >
-            <span className="font-medium text-gray-800 mb-3">
-              PACKAGING AND LOADABILITY
-            </span>
-            <svg
-              className={`w-5 h-5 text-gray-500 transition-transform ${
-                packagingOpen ? "rotate-180" : ""
-              }`}
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+
+          {/* Packaging and Loadability Dropdown */}
+          <div className="border border-gray-200 rounded-lg overflow-hidden transition-all duration-[800ms]">
+            <button
+              onClick={() => setPackagingOpen(!packagingOpen)}
+              className="w-full flex items-center justify-between p-4 text-left bg-gray-50 hover:bg-gray-100"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M19 9l-7 7-7-7"
-              />
-            </svg>
-          </button>
-          {packagingOpen && (
-            <div className="px-4 pb-4 space-y-4">
+              <span className="font-semibold text-gray-600 mb-3 ">
+                PACKAGING AND LOADABILITY
+              </span>
+              <svg
+                className={`w-5 h-5 text-gray-500 transition-transform ${
+                  packagingOpen ? "rotate-180" : ""
+                }`}
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </button>
+            <div
+              className={`px-4 space-y-4 transition-all duration-[800ms] ease-in-out overflow-hidden ${
+                packagingOpen ? "max-h-[1000px] opacity-100" : "max-h-0 opacity-0"
+              }`}
+            >
               {Array.isArray(product.packaging) ? (
                 product.packaging.map((item, idx) => {
                   const isFirstNonLabel =
@@ -729,9 +737,7 @@ export default function ProductPage() {
 
                   return (
                     <div key={idx}>
-                      {isFirstNonLabel && (
-                      <br/ >
-                      )}
+                      {isFirstNonLabel && <br/>}
                       <p className="text-gray-800">
                         {item.label && (
                           <span className="font-bold text-black uppercase mr-1">
@@ -747,9 +753,8 @@ export default function ProductPage() {
                 <p className="text-gray-800">{product.packaging}</p>
               )}
             </div>
-          )}
+          </div>
 
-        </div>
       </div>
 
       {/* Related Products section */}
