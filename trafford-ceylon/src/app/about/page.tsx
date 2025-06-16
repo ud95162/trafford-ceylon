@@ -216,7 +216,7 @@ export default function AboutUS() {
               benefits.
             </p>
             <div className="flex text-lg items-center mt-12 md:mt-18 justify-center text-[#3A6802] font-medium cursor-pointer hover:scale-105 transition-transform"  onClick={() => setShowMore(true)}>
-              <span>Read More</span>
+              <span>{showMore ? "Read Less" : "Read More"}</span>
               <svg
                 className="w-4 h-4 ml-1 mt-[1px] text-[#3A6802]"
                 fill="none"
