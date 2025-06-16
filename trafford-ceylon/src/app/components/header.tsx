@@ -1,13 +1,13 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
 
-import { useState, useEffect } from "react"
-import { Menu, X } from "lucide-react"
-import Image from "next/image"
-import { Mail, Instagram, Phone } from "lucide-react"
-import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import Link from "next/link"
+import { useState, useEffect } from "react";
+import { Menu, X } from "lucide-react";
+import Image from "next/image";
+import { Mail, Instagram, Phone } from "lucide-react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
 
 const navigationLinks = [
   { name: "Home", href: "/" },
@@ -15,68 +15,68 @@ const navigationLinks = [
   { name: "Wholesale", href: "/wholesale" },
   { name: "About Us", href: "/about" },
   { name: "Contact Us", href: "/contact-us" },
-]
+];
 
 export default function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [searchQuery, setSearchQuery] = useState("")
-  const [searchCategory, setSearchCategory] = useState("All")
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchCategory, setSearchCategory] = useState("All");
 
-  const pathname = usePathname()
-  const router = useRouter()
-  const searchParams = useSearchParams()
+  const pathname = usePathname();
+  const router = useRouter();
+  const searchParams = useSearchParams();
 
   useEffect(() => {
     // Get search query from URL params
-    const query = searchParams.get("search") || ""
-    const category = searchParams.get("category") || "All"
-    setSearchQuery(query)
-    setSearchCategory(category)
-  }, [searchParams])
+    const query = searchParams.get("search") || "";
+    const category = searchParams.get("category") || "All";
+    setSearchQuery(query);
+    setSearchCategory(category);
+  }, [searchParams]);
 
   useEffect(() => {
     if (pathname !== "/") {
-      setIsScrolled(true)
-      return
+      setIsScrolled(true);
+      return;
     }
 
     const handleScroll = () => {
-      const scrollPosition = window.scrollY
-      setIsScrolled(scrollPosition > 50)
-    }
+      const scrollPosition = window.scrollY;
+      setIsScrolled(scrollPosition > 50);
+    };
 
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [pathname])
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [pathname]);
 
   const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault()
+    e.preventDefault();
 
     if (searchQuery.trim()) {
       // Navigate to our-teas page with search parameters
-      const params = new URLSearchParams()
-      params.set("search", searchQuery.trim())
+      const params = new URLSearchParams();
+      params.set("search", searchQuery.trim());
       if (searchCategory !== "All") {
-        params.set("category", searchCategory)
+        params.set("category", searchCategory);
       }
 
-      router.push(`/our-teas?${params.toString()}`)
-      setIsMenuOpen(false) // Close mobile menu if open
+      router.push(`/our-teas?${params.toString()}`);
+      setIsMenuOpen(false); // Close mobile menu if open
     }
-  }
+  };
 
   const handleSearchInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchQuery(e.target.value)
-  }
+    setSearchQuery(e.target.value);
+  };
 
   const handleCategoryChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setSearchCategory(e.target.value)
-  }
+    setSearchCategory(e.target.value);
+  };
 
   const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen)
-  }
+    setIsMenuOpen(!isMenuOpen);
+  };
 
   return (
     <header className="sticky top-0 left-0 right-0 z-50 bg-white shadow-sm transition-all duration-300 ease-in-out">
@@ -86,13 +86,15 @@ export default function Header() {
           isScrolled ? "h-8" : "h-10"
         }`}
       >
-        <span className="font-medium flex items-center h-full font-serif">AWAKEN YOUR SENSES</span>
+        <span className="font-medium flex items-center h-full font-serif">
+          AWAKEN YOUR SENSES
+        </span>
         <div className="flex items-center gap-3 h-full absolute right-6">
-          <a
-            href="mailto:wholesale@traffordceylon.com"
-            aria-label="Email"
-          >
-            <Mail size={isScrolled ? 16 : 18} className="text-white transition-all duration-300 hover:text-[#3A6802]" />
+          <a href="mailto:wholesale@traffordceylon.com" aria-label="Email">
+            <Mail
+              size={isScrolled ? 16 : 18}
+              className="text-white transition-all duration-300 hover:text-[#3A6802]"
+            />
           </a>
           <a
             href="https://www.instagram.com/traffordceylon"
@@ -100,13 +102,16 @@ export default function Header() {
             rel="noopener noreferrer"
             aria-label="Instagram"
           >
-            <Instagram size={isScrolled ? 16 : 18} className="text-white transition-all duration-300 hover:text-[#3A6802]" />
+            <Instagram
+              size={isScrolled ? 16 : 18}
+              className="text-white transition-all duration-300 hover:text-[#3A6802]"
+            />
           </a>
-          <a
-            href="tel:+15626155561"
-            aria-label="Phone"
-          >
-            <Phone size={isScrolled ? 16 : 18} className="text-white transition-all duration-300 hover:text-[#3A6802]" />
+          <a href="tel:+15626155561" aria-label="Phone">
+            <Phone
+              size={isScrolled ? 16 : 18}
+              className="text-white transition-all duration-300 hover:text-[#3A6802]"
+            />
           </a>
         </div>
       </div>
@@ -120,7 +125,8 @@ export default function Header() {
         {/* Left Navigation */}
         <nav className="flex gap-6 text-white text-md items-center justify-start">
           {navigationLinks.map((link) => {
-            const isActive = pathname === link.href || (link.href === "/" && pathname === "/")
+            const isActive =
+              pathname === link.href || (link.href === "/" && pathname === "/");
             return (
               <Link
                 key={link.name}
@@ -131,7 +137,7 @@ export default function Header() {
               >
                 {link.name}
               </Link>
-            )
+            );
           })}
         </nav>
 
@@ -188,7 +194,6 @@ export default function Header() {
               >
                 <option value="All">All</option>
                 <option value="Tea">Our Tea</option>
-                
               </select>
             </div>
           </form>
@@ -204,11 +209,20 @@ export default function Header() {
         {/* Mobile Header Bar */}
         <div className="flex justify-between items-center">
           {/* Hamburger Menu */}
-          <button onClick={toggleMenu} className="text-white p-2 hover:bg-[#2d5002] rounded-md transition-colors">
+          <button
+            onClick={toggleMenu}
+            className="text-white p-2 hover:bg-[#2d5002] rounded-md transition-colors"
+          >
             {isMenuOpen ? (
-              <X size={isScrolled ? 20 : 24} className="transition-all duration-300" />
+              <X
+                size={isScrolled ? 20 : 24}
+                className="transition-all duration-300"
+              />
             ) : (
-              <Menu size={isScrolled ? 20 : 24} className="transition-all duration-300" />
+              <Menu
+                size={isScrolled ? 20 : 24}
+                className="transition-all duration-300"
+              />
             )}
           </button>
 
@@ -232,7 +246,7 @@ export default function Header() {
             {/* Navigation Links */}
             <nav className="flex flex-col gap-4 md:text-2xl text-white">
               {navigationLinks.map((link) => {
-                const isActive = pathname === link.href
+                const isActive = pathname === link.href;
 
                 return (
                   <Link
@@ -245,7 +259,7 @@ export default function Header() {
                   >
                     {link.name}
                   </Link>
-                )
+                );
               })}
             </nav>
 
@@ -293,7 +307,6 @@ export default function Header() {
                   >
                     <option value="All">All</option>
                     <option value="Tea">Our Tea</option>
-                    
                   </select>
                 </div>
               </form>
@@ -302,5 +315,5 @@ export default function Header() {
         )}
       </div>
     </header>
-  )
+  );
 }
