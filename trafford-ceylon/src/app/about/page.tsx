@@ -187,7 +187,7 @@ export default function AboutUS() {
       </section>
 
       {/* Content Image section 3*/}
-      <section className="px-6 md:px-12 lg:px-30 lg:pl-55 pb-32 border-gray-300 font-[Times]">
+      <section className="px-6 md:px-12 lg:px-30 lg:pl-55 pb-4 border-gray-300 font-[Times]">
         <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8 lg:gap-8   pb-4">
           {/* Left Image */}
           <div className="w-full md:w-1/4 flex justify-center ">
@@ -211,7 +211,7 @@ export default function AboutUS() {
               been used in all Trafford Tea blends, which has many health
               benefits.
             </p>
-            <div className="flex items-center mt-12 md:mt-18 justify-center text-[#3A6802] font-medium cursor-pointer hover:scale-105 transition-transform">
+            <div className="flex text-lg items-center mt-12 md:mt-18 justify-center text-[#3A6802] font-medium cursor-pointer hover:scale-105 transition-transform">
               <span>Read More</span>
               <svg
                 className="w-4 h-4 ml-1 mt-[1px] text-[#3A6802]"
@@ -229,6 +229,172 @@ export default function AboutUS() {
               </svg>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="px-6 md:px-12 lg:px-30 lg:pl-55  pb-12 bg-white font-[Times] text-justify">
+        <h2 className="text-2xl md:text-3xl font-bold text-[#3A6802] mb-6 text-center md:text-left">
+          Our Orthodox Process
+        </h2>
+
+        <p className="text-gray-800 mb-4">
+          There are two primary methods of tea production: Orthodox and CTC.
+          Each method produces a different final tea product.
+        </p>
+        <p className="text-gray-800 mb-4">
+          <strong>Orthodox method</strong> focuses on preserving the integrity
+          of the tea leaf throughout the production process. It requires a lot
+          of human intervention. Orthodox teas are known for their complex
+          flavor and delicate make.
+        </p>
+        <p className="text-gray-800 mb-8">
+          <strong>CTC method</strong> is faster and produces a standard quality
+          of tea. It involves feeding fresh, whole leaves into machines that
+          crush, tear, and curl them. CTC teas are generic tasting and have a
+          strong, dark liquor with a bitter taste.
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+          {/* Image Section */}
+          <div className="flex justify-center">
+            <Image
+              src="/readmore1.png"
+              alt="Orthodox Tea Manufacturing Process"
+              width={450}
+              height={450}
+              className="rounded-md shadow-md"
+            />
+          </div>
+
+          {/* Text Steps Section */}
+          <div className="text-gray-800 space-y-4 text-justify">
+            <p>
+              <span className="text-green-700  font-bold">Step 1.</span>{" "}
+              <span className="font-bold text-black">Plucking.</span> Picking 2
+              tea leaves and bud. The fresh tea leaves arrive at the factory.
+            </p>
+            <p>
+              <span className="text-green-700 font-bold">Step 2.</span>{" "}
+              <span className="font-bold text-black">Withering.</span> The
+              leaves are then placed in the trough for withering by which water
+              is extracted from the leaves to ensure a perfect end product.
+            </p>
+            <p>
+              <span className="text-green-700 font-bold">Step 3.</span>{" "}
+              <span className="font-bold text-black">Rolling.</span> Rollers are
+              charged after withering by which process pressure is applied to
+              the leaf in a rolling motion. The leaves are then passed through
+              the rotavane machines 3 times to remove low quality tea leaves.
+            </p>
+            <p>
+              <span className="text-green-700 font-bold">Step 4.</span>{" "}
+              <span className="font-bold text-black">Fermentation.</span> Leaves
+              are fermented.
+            </p>
+            <p>
+              <span className="text-green-700 font-bold">Step 5.</span>{" "}
+              <span className="font-bold text-black">Drying.</span> Leaves are
+              then passed through the dryer.
+            </p>
+            <p>
+              <span className="text-green-700 font-bold">Step 6.</span>{" "}
+              <span className="font-bold text-black">Grading.</span> Finally,
+              dried leaves are sorted and graded.
+            </p>
+          </div>
+        </div>
+      </section>
+      
+      <section className="px-6 md:px-12 lg:px-30 lg:pl-55 py-12 bg-white font-[Times]">
+        <h2 className="text-2xl md:text-3xl font-bold text-[#3A6802] mb-8 text-center md:text-left">
+          Benefits of Orthodox Process
+        </h2>
+        <div className="flex justify-center pb-8 md:hidden">
+          <Image
+            src="/readmore2.png"
+            alt="Tea Leaf Benefits"
+            width={230}
+            height={300}
+            className="rounded-lg shadow-md object-cover"
+          />
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
+          {/* Text Section */}
+          <div className="space-y-5 text-justify text-gray-800">
+            <p>
+              <span className="text-[#3A6802] font-bold">
+                1. Higher Antioxidant Content:
+              </span>{" "}
+              Orthodox manufactured Ceylon black tea has a higher level of
+              antioxidants compared to CTC manufactured tea.
+            </p>
+            <p>
+              <span className="text-[#3A6802] font-bold">
+                2. Multi-Layered Flavors:
+              </span>{" "}
+              Orthodox manufactured Ceylon black tea has multi-layered flavors,
+              unlike CTC tea, which tends to be stronger and potentially more
+              bitter.
+            </p>
+            <p>
+              <span className="text-[#3A6802] font-bold">
+                3. Better Quality:
+              </span>{" "}
+              Orthodox manufactured Ceylon black tea is of higher quality than
+              CTC tea. Orthodox teas are loose tea leaves produced using
+              traditional methods, whereas CTC tea methods involve breaking down
+              tea leaves into smaller particles.
+            </p>
+            <p>
+              <span className="text-[#3A6802] font-bold">
+                4. Larger Leaves:
+              </span>{" "}
+              Orthodox manufactured Ceylon black tea has larger leaves compared
+              to CTC tea, which has smaller particles. The larger leaves of
+              Orthodox tea offer a larger surface area for brewing, resulting in
+              a richer and more complex flavor.
+            </p>
+            <p>
+              <span className="text-[#3A6802] font-bold">
+                5. Preserves Freshness:
+              </span>{" "}
+              Orthodox manufactured Ceylon black tea is processed near the
+              plantation to preserve freshness and achieve the best quality
+              possible.
+            </p>
+          </div>
+
+          {/* Image Section */}
+          <div className="hidden md:flex justify-center">
+            <Image
+              src="/readmore2.png"
+              alt="Tea Leaf Benefits"
+              width={300}
+              height={300}
+              className="rounded-lg shadow-md object-cover"
+            />
+          </div>
+        </div>
+
+        {/* Optional Read Less Footer */}
+        <div className="text-center mt-10">
+          <button className="text-green-700 font-medium text-sm flex items-center justify-center gap-1 mx-auto hover:underline">
+            Read Less
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="w-4 h-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M5 15l7-7 7 7"
+              />
+            </svg>
+          </button>
         </div>
       </section>
     </main>
