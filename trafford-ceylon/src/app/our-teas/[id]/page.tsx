@@ -132,7 +132,7 @@ const products = [
     { label: "", value: '640 master cartons in a 40" Container' },
     { label: "", value: '710 Master cartons in a 40" HC Container' }
   ]
- },
+  },
   {
     id: "english-breakfast-25",
     name: "English Breakfast",
