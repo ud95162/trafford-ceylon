@@ -1,7 +1,11 @@
 "use client";
 import Image from "next/image";
+import { useState } from "react";
+
 
 export default function AboutUS() {
+  const [showMore, setShowMore] = useState(false);
+
   return (
     <main>
       {/* Hero Section */}
@@ -211,7 +215,7 @@ export default function AboutUS() {
               been used in all Trafford Tea blends, which has many health
               benefits.
             </p>
-            <div className="flex text-lg items-center mt-12 md:mt-18 justify-center text-[#3A6802] font-medium cursor-pointer hover:scale-105 transition-transform">
+            <div className="flex text-lg items-center mt-12 md:mt-18 justify-center text-[#3A6802] font-medium cursor-pointer hover:scale-105 transition-transform"  onClick={() => setShowMore(true)}>
               <span>Read More</span>
               <svg
                 className="w-4 h-4 ml-1 mt-[1px] text-[#3A6802]"
@@ -231,7 +235,8 @@ export default function AboutUS() {
           </div>
         </div>
       </section>
-
+{showMore && (
+  <>
       <section className="px-6 md:px-12 lg:px-30 lg:pl-55  pb-12 bg-white font-[Times] text-justify">
         <h2 className="text-2xl md:text-3xl font-bold text-[#3A6802] mb-6 text-center md:text-left">
           Our Orthodox Process
@@ -378,25 +383,31 @@ export default function AboutUS() {
 
         {/* Optional Read Less Footer */}
         <div className="text-center mt-10">
-          <button className="text-green-700 font-medium text-sm flex items-center justify-center gap-1 mx-auto hover:underline">
-            Read Less
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="w-4 h-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M5 15l7-7 7 7"
-              />
-            </svg>
-          </button>
-        </div>
+  <button
+    onClick={() => setShowMore(false)}
+    className="text-[#3A6802] font-medium text-lg flex items-center justify-center gap-1 mx-auto cursor-pointer "
+  >
+    Read Less
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className="w-4 h-4"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2}
+        d="M5 15l7-7 7 7"
+      />
+    </svg>
+  </button>
+</div>
+
       </section>
+      </>
+      )}
     </main>
   );
 }
