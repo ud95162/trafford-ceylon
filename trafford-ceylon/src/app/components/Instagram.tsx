@@ -3,25 +3,7 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 
 const images = [
-  "/ig1.png",
-  "/ig2.png",
-  "/ig3.png",
-  "/ig4.png",
-  "/ig5.png",
-  "/ig6.png",
-  "/ig7.png",
-  "/ig8.png",
-  "/ig9.png",
-  "/ig10.png",
-  "/ig11.png",
-  "/ig12.png",
-  "/ig13.png",
-  "/ig14.png",
-  "/ig15.png",
-  "/ig16.png",
-  "/ig17.png",
-  "/ig18.png",
-  "/ig19.png",
+  "/ig1.png","/ig2.png","/ig3.png","/ig4.png","/ig5.png","/ig6.png","/ig7.png","/ig8.png","/ig9.png","/ig10.png","/ig11.png","/ig12.png","/ig13.png","/ig14.png","/ig15.png","/ig16.png","/ig17.png","/ig18.png","/ig19.png","/ig20.png","/ig21.png","/ig22.png","/ig23.png","/ig24.png","/ig25.png","/ig26.png","/ig27.png","/ig28.png","/ig29.png","/ig30.png","/ig31.png","/ig32.png","/ig33.png","/ig34.png","/ig35.png","/ig36.png","/ig37.png","/ig38.png","/ig39.png","/ig40.png","/ig41.png","/ig42.png","/ig43.png","/ig44.png","/ig45.png"
 ];
 
 export default function InstagramGridSlider() {
