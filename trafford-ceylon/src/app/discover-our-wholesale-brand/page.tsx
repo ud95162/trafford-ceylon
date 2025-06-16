@@ -36,7 +36,7 @@ export default function WholeReadMore() {
           />
         </div>
       </div>
-      <div className="px-6 md:px-16 lg:px-32 py-10  font-[Times] text-justify">
+      <div className="px-8 md:px-16 lg:px-32 py-10  font-[Times] text-justify">
         <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-[#3A6802] mb-8  mt-12 text-center">
           Embrace A Healthier Lifestyle With Ceylon Black Tea
         </h2>

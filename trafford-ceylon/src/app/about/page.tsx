@@ -120,7 +120,7 @@ export default function AboutUS() {
               alt="Our Mission Tea"
               width={320}
               height={240}
-              className="max-w-[260px] h-auto rounded-md shadow-md "
+              className="max-w-[260px] w-[260px] md:w-[190px]  h-auto  rounded-md shadow-md "
             />
           </div>
 
@@ -200,7 +200,7 @@ export default function AboutUS() {
               alt="Our Mission Tea"
               width={320}
               height={240}
-              className="max-w-[260px] h-full rounded-md shadow-md "
+              className="max-w-[260px] w-[260px] md:w-[190px] h-full rounded-md shadow-md "
             />
           </div>
 
@@ -389,7 +389,7 @@ export default function AboutUS() {
                     alt="Tea Leaf Benefits"
                     width={300}
                     height={300}
-                    className="rounded-lg shadow-md object-cover"
+                    className=" md:min-h-[600px] lg:min-h-auto rounded-lg shadow-md object-cover"
                   />
                 </div>
               </div>
