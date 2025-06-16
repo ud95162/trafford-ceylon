@@ -19,53 +19,20 @@ const products = [
     },
     flavorProfile: [
       { label: "AROMA", value: "Rich, malty" },
-      {
-        label: "APPEARANCE",
-        value:
-          "The liquor presents a deep amber color, clear and bright, promising a full-bodied taste.",
-      },
-      {
-        label: "TASTING NOTES",
-        value: "Bold and brisk, awakening the senses with its strength.",
-      },
+      { label: "APPEARANCE", value: "The liquor presents a deep amber color, clear and bright, promising a full-bodied taste.", },
+      { label: "TASTING NOTES", value: "Bold and brisk, awakening the senses with its strength.", },
       { label: "CAFFEINE", value: "Medium" },
-      {
-        label: "PAIRINGS",
-        value:
-          "Ideal with a hearty breakfast, complementing both sweet pastries and savory dishes like eggs and bacon.",
-      },
+      { label: "PAIRINGS", value: "Ideal with a hearty breakfast, complementing both sweet pastries and savory dishes like eggs and bacon.", },
     ],
 
     packaging: [
-      {
-        label: "TEA BAG",
-        value:
-          "Compostable unbleached tea bags weighing 2g each individually wrapped into a foil pouch",
-      },
-      {
-        label: "BOX",
-        value: "Recyclable carton box",
-      },
-      {
-        label: "",
-        value: "1 box – 20 tea bags",
-      },
-      {
-        label: "",
-        value: "72 boxes per master carton",
-      },
-      {
-        label: "",
-        value: '320 master cartons in a 20" Container',
-      },
-      {
-        label: "",
-        value: '640 master cartons in a 40" Container',
-      },
-      {
-        label: "",
-        value: '710 Master cartons in a 40" HC Container',
-      },
+      { label: "TEA BAG", value: "Compostable unbleached tea bags weighing 2g each individually wrapped into a foil pouch", },
+      { label: "BOX", value: "Recyclable carton box", },
+      { label: "", value: "1 box – 20 tea bags", },
+      { label: "", value: "72 boxes per master carton", },
+      { label: "", value: '320 master cartons in a 20" Container', },
+      { label: "", value: '640 master cartons in a 40" Container', },
+      { label: "", value: '710 Master cartons in a 40" HC Container', },
     ],
   },
   {
@@ -80,10 +47,23 @@ const products = [
       weight: "40 g (20 x 2 g)",
       note: "Also Available in 25 Tea Bag Option",
     },
-    flavorProfile:
-      "Smooth and elegant with the fragrant citrus flavor of bergamot. Lightly aromatic and floral.",
-    packaging:
-      "Individually wrapped tea bags in a 20-count box. Hygienic foil wrap maintains aroma.",
+    flavorProfile: [
+      { label: "AROMA", value: "Rich, malty" },
+      { label: "APPEARANCE", value: "The liquor presents a deep amber color, clear and bright, promising a full-bodied taste.", },
+      { label: "TASTING NOTES", value: "Bold and brisk, awakening the senses with its strength.", },
+      { label: "CAFFEINE", value: "Medium" },
+      { label: "PAIRINGS", value: "Ideal with a hearty breakfast, complementing both sweet pastries and savory dishes like eggs and bacon.", },
+    ],
+
+    packaging: [
+      { label: "TEA BAG", value: "Compostable unbleached tea bags weighing 2g each individually wrapped into a foil pouch", },
+      { label: "BOX", value: "Recyclable carton box", },
+      { label: "", value: "1 box – 20 tea bags", },
+      { label: "", value: "72 boxes per master carton", },
+      { label: "", value: '320 master cartons in a 20" Container', },
+      { label: "", value: '640 master cartons in a 40" Container', },
+      { label: "", value: '710 Master cartons in a 40" HC Container', },
+    ],
   },
   {
     id: "bop-fannings",
