@@ -664,7 +664,7 @@ export default function ProductPage() {
             onClick={() => setFlavorProfileOpen(!flavorProfileOpen)}
             className="w-full flex items-center justify-between p-4 text-left hover:bg-gray-100"
           >
-            <span className="font-medium text-gray-800">FLAVOR PROFILE</span>
+            <span className="font-medium text-gray-800 mb-3">FLAVOR PROFILE</span>
             <svg
               className={`w-5 h-5 text-gray-500 transition-transform ${
                 flavorProfileOpen ? "rotate-180" : ""
@@ -682,7 +682,7 @@ export default function ProductPage() {
             </svg>
           </button>
           {flavorProfileOpen && Array.isArray(product.flavorProfile) && (
-            <div className="px-4 pb-4 space-y-3">
+            <div className="px-4 pb-4 space-y-4">
               {product.flavorProfile.map((item, idx) => (
                 <p key={idx} className="text-gray-800">
                   <span className="font-bold text-black uppercase mr-1">
@@ -701,7 +701,7 @@ export default function ProductPage() {
             onClick={() => setPackagingOpen(!packagingOpen)}
             className="w-full flex items-center justify-between p-4 text-left hover:bg-gray-50"
           >
-            <span className="font-medium text-gray-800">
+            <span className="font-medium text-gray-800 mb-3">
               PACKAGING AND LOADABILITY
             </span>
             <svg
@@ -721,23 +721,34 @@ export default function ProductPage() {
             </svg>
           </button>
           {packagingOpen && (
-            <div className="px-4 pb-4 space-y-2">
+            <div className="px-4 pb-4 space-y-4">
               {Array.isArray(product.packaging) ? (
-                product.packaging.map((item, idx) => (
-                  <p key={idx} className="text-gray-800">
-                    {item.label && (
-                      <span className="font-bold text-black uppercase mr-1">
-                        {item.label}:
-                      </span>
-                    )}
-                    <span>{item.value}</span>
-                  </p>
-                ))
+                product.packaging.map((item, idx) => {
+                  const isFirstNonLabel =
+                    !item.label && idx > 0 && product.packaging[idx - 1].label;
+
+                  return (
+                    <div key={idx}>
+                      {isFirstNonLabel && (
+                      <br/ >
+                      )}
+                      <p className="text-gray-800">
+                        {item.label && (
+                          <span className="font-bold text-black uppercase mr-1">
+                            {item.label}:
+                          </span>
+                        )}
+                        <span>{item.value}</span>
+                      </p>
+                    </div>
+                  );
+                })
               ) : (
                 <p className="text-gray-800">{product.packaging}</p>
               )}
             </div>
           )}
+
         </div>
       </div>
 
