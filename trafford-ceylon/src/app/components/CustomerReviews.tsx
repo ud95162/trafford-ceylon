@@ -17,7 +17,7 @@ interface ReviewData {
   language: string;
   published_at: number;
   images: string[];
-  response: null | any;
+  response: null | string;
 }
 
 interface ReviewsApiResponse {

@@ -4,7 +4,7 @@
 
 import Image from "next/image"
 import { useRouter, useSearchParams } from "next/navigation"
-import { useState, useMemo } from "react"
+import { useState, useMemo, Suspense } from "react"
 
 const products = [
   {
@@ -93,8 +93,7 @@ const products = [
   },
 ];
 
-
-export default function TeaGrid() {
+function TeaGridContent() {
   const [selectedFilter, setSelectedFilter] = useState("Popularity")
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -236,5 +235,20 @@ export default function TeaGrid() {
         </div>
       </div>
     </section>
+  )
+}
+
+export default function TeaGrid() {
+  return (
+    <Suspense fallback={
+      <div className="flex justify-center items-center min-h-screen">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-[#3A6802] mx-auto"></div>
+          <p className="mt-4 text-[#3A6802]">Loading teas...</p>
+        </div>
+      </div>
+    }>
+      <TeaGridContent />
+    </Suspense>
   )
 }
