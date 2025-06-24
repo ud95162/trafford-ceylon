@@ -7,15 +7,17 @@ export async function POST(req) {
   const { name, company, email, phone, inquiry, message } = body;
 
   const transporter = nodemailer.createTransport({
-    service: "gmail",
+    host: process.env.SMTP_HOST,
+    port: process.env.SMTP_PORT || 587,
+    secure: process.env.SMTP_SECURE === 'true', // true for 465, false for other ports
     auth: {
-      user: process.env.MAIL_USER,
-      pass: process.env.MAIL_PASS,
+      user: process.env.SMTP_USER,
+      pass: process.env.SMTP_PASS,
     },
   });
 
   const mailOptions = {
-    from: `"Trafford Inquiry" <${process.env.MAIL_USER}>`,
+    from: `"Trafford Inquiry" <${process.env.SMTP_USER}>`,
     to: process.env.MAIL_RECEIVER,
     subject: "🔔 New Inquiry Alert - Trafford Ceylon",
     html: `
