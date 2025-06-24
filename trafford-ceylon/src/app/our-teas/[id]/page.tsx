@@ -1,3 +1,5 @@
+//app/our-teas/[id]/page.tsx
+
 "use client";
 
 import { useParams, useRouter } from "next/navigation";
@@ -340,8 +342,8 @@ const products = [
   ]
   },
   {
-    id: "lemon-ginger",
-    name: "Lemon & Ginger",
+    id: "irish-breakfast",
+    name: "Irish Breakfast",
     description: "20 Tea Bags",
     image: "/tea10.png",
     longDescription:
@@ -409,8 +411,8 @@ const products = [
   ]
   },
   {
-    id: "irish-breakfast",
-    name: "Irish Breakfast",
+     id: "cardamom-cinnamon-chai",
+    name: "Cardamom & Cinnamon Chai",
     description: "20 Tea Bags",
     image: "/tea11.png",
      longDescription:
@@ -441,8 +443,8 @@ const products = [
   ]
   },
   {
-    id: "cardamom-cinnamon-chai",
-    name: "Cardamom & Cinnamon Chai",
+    id: "lemon-ginger",
+    name: "Lemon & Ginger",
     description: "20 Tea Bags",
     image: "/tea12.png",
    longDescription:
@@ -524,7 +526,7 @@ export default function ProductPage() {
       <div className="flex justify-between items-center mb-2">
         <button
           onClick={() => window.history.back()}
-          className="text-md font-bold text-[#3A6802] hover:underline"
+          className="text-md font-bold text-[#3A6802] hover:underline z-20"
         >
           &lt; Go Back
         </button>

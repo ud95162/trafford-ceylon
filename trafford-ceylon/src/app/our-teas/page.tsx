@@ -1,3 +1,5 @@
+// app/our-teas/page.tsx
+
 "use client"
 
 import Image from "next/image"
@@ -10,164 +12,87 @@ const products = [
     name: "English Breakfast",
     description: "20 Tea Bags",
     image: "/tea1.png",
-    category: "Black Tea",
-    longDescription:
-      "English Breakfast Tea is a non-flavored black tea blend preferred by traditional tea drinkers. It is the most popular blended tea in the tea culture and is made from a blend of black teas. As a result, it tends to be stronger than herbal tea and green tea.",
-    details: {
-      ingredients: "100% Pure Ceylon Black Tea",
-      weight: "40 g (20 x 2 g)",
-      note: "Also Available in 25 Tea Bag Option",
-    },
+    category: "CEYLON TEA",
   },
   {
     id: "earl-gray",
     name: "Earl Gray",
     description: "20 Tea Bags",
     image: "/tea2.png",
-    category: "Black Tea",
-    longDescription:
-      "A refined blend of premium Ceylon black tea with natural bergamot flavor. Perfectly balanced to create a citrusy and floral aroma.",
-    details: {
-      ingredients: "Ceylon Black Tea, Bergamot Extract",
-      weight: "40 g (20 x 2 g)",
-      note: "Also Available in 25 Tea Bag Option",
-    },
+    category: "CEYLON TEA",
   },
   {
     id: "bop-fannings",
     name: "BOP Fannings",
     description: "20 Tea Bags",
     image: "/tea3.png",
-    category: "Black Tea",
-    longDescription:
-      "A strong and brisk tea ideal for those who love a robust cup. BOP Fannings brews quickly and delivers full-bodied flavor.",
-    details: {
-      ingredients: "Broken Orange Pekoe Fannings Black Tea",
-      weight: "40 g (20 x 2 g)",
-      note: "Also Available in 25 Tea Bag Option",
-    },
+    category: "CEYLON TEA",
   },
   {
     id: "earl-gray-25",
     name: "Earl Gray",
     description: "25 Tea Bags",
     image: "/tea4.png",
-    category: "Black Tea",
-    longDescription:
-      "A stronger serving of our classic Earl Gray for those who want a longer lasting citrusy tea experience.",
-    details: {
-      ingredients: "Ceylon Black Tea, Bergamot Oil",
-      weight: "50 g (25 x 2 g)",
-      note: "Also Available in 20 Tea Bag Option",
-    },
+    category: "CEYLON TEA",
   },
   {
     id: "english-breakfast-25",
     name: "English Breakfast",
     description: "25 Tea Bags",
     image: "/tea5.png",
-    category: "Black Tea",
-    longDescription: "The same bold and brisk blend in a larger pack. Ideal for daily morning tea lovers.",
-    details: {
-      ingredients: "100% Pure Ceylon Black Tea",
-      weight: "50 g (25 x 2 g)",
-      note: "Also Available in 20 Tea Bag Option",
-    },
+    category: "CEYLON TEA",
   },
   {
     id: "bop-fannings-25",
     name: "BOP Fannings",
     description: "25 Tea Bags",
     image: "/tea6.png",
-    category: "Black Tea",
-    longDescription: "Enjoy a strong cup with every brew, perfect for those who prefer a quick, intense tea flavor.",
-    details: {
-      ingredients: "Premium BOP Fannings Ceylon Tea",
-      weight: "50 g (25 x 2 g)",
-      note: "Also Available in 20 Tea Bag Option",
-    },
+    category: "CEYLON TEA",
   },
   {
     id: "lemon-ginger-25",
     name: "Lemon & Ginger",
     description: "25 Tea Bags",
     image: "/tea7.png",
-    category: "Herbal",
-    longDescription:
-      "A warming and invigorating herbal blend of natural lemon and ginger. Ideal for relaxation and digestion.",
-    details: {
-      ingredients: "Lemongrass, Ginger, Natural Flavors",
-      weight: "50 g (25 x 2 g)",
-      note: "Also Available in 20 Tea Bag Option",
-    },
+    category: "CEYLON TEA",
   },
   {
     id: "irish-breakfast-25",
     name: "Irish Breakfast",
     description: "25 Tea Bags",
     image: "/tea8.png",
-    category: "Black Tea",
-    longDescription:
-      "A richer and maltier blend than English Breakfast. Bold and energizing, it's a favorite for strong tea enthusiasts.",
-    details: {
-      ingredients: "Ceylon and Assam Black Tea Blend",
-      weight: "50 g (25 x 2 g)",
-      note: "Also Available in 20 Tea Bag Option",
-    },
+    category: "CEYLON TEA",   
   },
   {
     id: "cardamom-cinnamon-chai-25",
     name: "Cardamom & Cinnamon Chai",
     description: "25 Tea Bags",
     image: "/tea9.png",
-    category: "Chai",
-    longDescription: "A spiced tea blend with aromatic cardamom and sweet cinnamon. Perfect with or without milk.",
-    details: {
-      ingredients: "Black Tea, Cinnamon, Cardamom",
-      weight: "50 g (25 x 2 g)",
-      note: "Also Available in 20 Tea Bag Option",
-    },
-  },
-  {
-    id: "lemon-ginger",
-    name: "Lemon & Ginger",
-    description: "20 Tea Bags",
-    image: "/tea10.png",
-    category: "Herbal",
-    longDescription: "A smaller pack of our revitalizing lemon and ginger tea. Ideal for after-meal freshness.",
-    details: {
-      ingredients: "Ginger Root, Lemon Peel",
-      weight: "40 g (20 x 2 g)",
-      note: "Also Available in 25 Tea Bag Option",
-    },
+    category: "CEYLON TEA",
   },
   {
     id: "irish-breakfast",
     name: "Irish Breakfast",
     description: "20 Tea Bags",
-    image: "/tea11.png",
-    category: "Black Tea",
-    longDescription: "A compact pack for daily use. Bold, malty and satisfying.",
-    details: {
-      ingredients: "Strong Assam and Ceylon Tea",
-      weight: "40 g (20 x 2 g)",
-      note: "Also Available in 25 Tea Bag Option",
-    },
+    image: "/tea10.png",
+    category: "CEYLON TEA",
   },
   {
     id: "cardamom-cinnamon-chai",
     name: "Cardamom & Cinnamon Chai",
     description: "20 Tea Bags",
-    image: "/tea12.png",
-    category: "Chai",
-    longDescription: "Same flavorful chai with a warm spice blend, now in a 20-bag format.",
-    details: {
-      ingredients: "Ceylon Black Tea, Cardamom, Cinnamon",
-      weight: "40 g (20 x 2 g)",
-      note: "Also Available in 25 Tea Bag Option",
-    },
+    image: "/tea11.png",
+    category: "CEYLON TEA",
   },
-]
+  {
+    id: "lemon-ginger",
+    name: "Lemon & Ginger",
+    description: "20 Tea Bags",
+    image: "/tea12.png",
+    category: "CEYLON TEA",
+  },
+];
+
 
 export default function TeaGrid() {
   const [selectedFilter, setSelectedFilter] = useState("Popularity")
@@ -192,9 +117,7 @@ export default function TeaGrid() {
         (product) =>
           product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
           product.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          product.longDescription.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          product.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          product.details.ingredients.toLowerCase().includes(searchQuery.toLowerCase()),
+          product.category.toLowerCase().includes(searchQuery.toLowerCase()) ,
       )
     }
 

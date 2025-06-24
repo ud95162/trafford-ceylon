@@ -1,3 +1,5 @@
+// app/faq/page.tsx
+
 "use client"
 import React, { useState } from "react";
 
@@ -56,7 +58,7 @@ const faqsDataAbout = [
       "Trafford Ceylon tea has a caffeine content of approx. 28mg per 8 oz prepared tea. This content is much less than the caffeine in a cup of coffee, and as such, it is healthier to drink tea than to drink coffee. Tea when consumed is said to increase awareness and stimulation and provides a calming effect to your system.",
   },
   {
-    title: "re your tea ags reusa e.",
+    title: "Are your tea ags reusable.",
     details: "Each tea bag is good for one brew.",
   },
   {
